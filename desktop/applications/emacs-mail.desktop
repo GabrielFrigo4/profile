@@ -4,7 +4,7 @@ Name=Emacs (Mail)
 GenericName=Email Client
 Comment=Compose mail in GNU Emacs
 Icon=emacs
-Exec=emacsclient --create-frame --alternate-editor="" --eval "(compose-mail)"
+Exec=sh -c "PATH=\\"\\$HOME/.local/bin:\\$HOME/.local/share/shell/.scripts:/usr/local/share/shell/.scripts:\\$PATH\\"; if command -v emacs-client > \\"/dev/null\\" 2>&1; then exec emacs-client --eval '(compose-mail)'; fi; emacsclient -e t > /dev/null 2>&1 || emacs --no-site-file --daemon > /dev/null 2>&1 || true; exec emacsclient --create-frame --alternate-editor=\\"\\" --eval '(compose-mail)'"
 Terminal=false
 Categories=Network;Email;
 NoDisplay=true

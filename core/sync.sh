@@ -10,6 +10,18 @@ set -eu
 ### ================================
 ### SUBCOMANDOS DE LINHA
 ### ================================
+_profile_normalize_pulled() {
+	_pf="$1"
+	case "${_pf}" in *.json|*.jsonc|*.yml|*.yaml) [ -f "${_pf}" ] || return 0 ;; *) return 0 ;; esac
+	LC_ALL=C grep -q "$(printf '\r')" "${_pf}" 2> "/dev/null" && { _tn="${_pf}.lf.tmp.$$"; tr -d '\r' < "${_pf}" > "${_tn}" && mv "${_tn}" "${_pf}" || rm -f "${_tn}"; }
+	command -v prettier > "/dev/null" 2>&1 || return 0
+	_pb="$(command -v prettier)"
+	case "${_pb}" in
+		*.ps1|*.PS1) command -v pwsh > "/dev/null" 2>&1 && pwsh -NoProfile -ExecutionPolicy Bypass -File "${_pb}" --write "${_pf}" > "/dev/null" 2>&1 || true ;;
+		*) prettier --write "${_pf}" > "/dev/null" 2>&1 || true ;;
+	esac
+}
+
 _profile_item() {
 	_source_path="$1" _target_path="$2" _action_mode="${3:-sync}" _is_dry_run="${4:-0}" _use_backup="${5:-0}" _timestamp="${6:-}" _copy_only="${7:-0}"
 	[ ! -e "${_source_path}" ] && return 0
@@ -34,7 +46,7 @@ _profile_item() {
 			return 0
 		fi
 		if [ -f "${_source_path}" ] && [ -f "${_target_path}" ]; then
-			! cmp -s "${_source_path}" "${_target_path}" 2> "/dev/null" && { [ "${_is_dry_run}" -eq 1 ] && _ui_sub "[DRY-RUN PULL] ${_target_path} -> ${_source_path}" || { cp -f "${_target_path}" "${_source_path}"; _ui_ok "[RECONCILED] ${_source_path} <- ${_target_path}"; }; }
+			! cmp -s "${_source_path}" "${_target_path}" 2> "/dev/null" && { [ "${_is_dry_run}" -eq 1 ] && _ui_sub "[DRY-RUN PULL] ${_target_path} -> ${_source_path}" || { cp -f "${_target_path}" "${_source_path}"; _profile_normalize_pulled "${_source_path}"; _ui_ok "[RECONCILED] ${_source_path} <- ${_target_path}"; }; }
 		fi
 		return 0
 	fi

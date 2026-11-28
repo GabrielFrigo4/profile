@@ -68,13 +68,6 @@
 				"hidden": false,
 				"name": "Debian",
 				"source": "Microsoft.WSL"
-			},
-			{
-				"commandline": "C:\\msys64\\msys2_shell.cmd -defterm -here -no-start -ucrt64",
-				"guid": "{17da3cac-b318-431e-8a3e-7fcdefe6d114}",
-				"hidden": false,
-				"name": "MSYS2 UCRT64",
-				"startingDirectory": "%USERPROFILE%"
 			}
 		]
 	},
