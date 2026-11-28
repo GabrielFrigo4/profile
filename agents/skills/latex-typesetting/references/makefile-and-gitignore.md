@@ -12,25 +12,26 @@
 
 MAKEFLAGS += --no-print-directory -s
 
-LATEXMK = latexmk
-OUTDIR  = build
-TARGET  = relatorio
+LATEXMK  = latexmk
+LUALATEX = lualatex
+OUTDIR   = build
+TARGET   = relatorio
 
 .PHONY: all clean distclean
 
 all: $(OUTDIR)/$(TARGET).pdf
-	printf "%s\n" "✅ [LaTeX]: Documento compilado em $(OUTDIR)/$(TARGET).pdf"
+	printf "%s\n" "✅ [LuaLaTeX]: Documento compilado em $(OUTDIR)/$(TARGET).pdf"
 
 $(OUTDIR)/$(TARGET).pdf: $(TARGET).tex
 	mkdir -p $(OUTDIR)
 	printf "%s" "-> Compilando $(TARGET).pdf... "
 	if command -v $(LATEXMK) > "/dev/null" 2>&1; then \
-		$(LATEXMK) -pdf -silent -interaction=nonstopmode -outdir=$(OUTDIR) $(TARGET).tex > "/dev/null" 2>&1; \
+		$(LATEXMK) -lualatex -silent -interaction=nonstopmode -outdir=$(OUTDIR) $(TARGET).tex > "/dev/null" 2>&1; \
 	else \
-		pdflatex -interaction=batchmode -output-directory=$(OUTDIR) $(TARGET).tex > "/dev/null" 2>&1 || true; \
+		$(LUALATEX) -interaction=batchmode -output-directory=$(OUTDIR) $(TARGET).tex > "/dev/null" 2>&1 || true; \
 		bibtex $(OUTDIR)/$(TARGET) > "/dev/null" 2>&1 || true; \
-		pdflatex -interaction=batchmode -output-directory=$(OUTDIR) $(TARGET).tex > "/dev/null" 2>&1 || true; \
-		pdflatex -interaction=batchmode -output-directory=$(OUTDIR) $(TARGET).tex > "/dev/null" 2>&1 || true; \
+		$(LUALATEX) -interaction=batchmode -output-directory=$(OUTDIR) $(TARGET).tex > "/dev/null" 2>&1 || true; \
+		$(LUALATEX) -interaction=batchmode -output-directory=$(OUTDIR) $(TARGET).tex > "/dev/null" 2>&1 || true; \
 	fi
 	printf "%s\n" "[OK]"
 
