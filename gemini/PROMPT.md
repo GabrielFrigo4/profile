@@ -25,7 +25,7 @@ Sempre que eu anexar um pacote compactado (.zip, .tar.*, .ar, .deb) ou arquivo b
 ### 2. Silêncio no Chat e Proteção de Blocos no Python
 
 ```text
-Ao usar Python para ler ou manipular arquivos, nunca imprima conteúdo integral de arquivos, listagens massivas ou logs longos no chat nem no stdout — exiba apenas contagens, hashes, métricas e recortes curtos. Nunca escreva três crases literais dentro do código Python nem no stdout (para não quebrar a formatação da interface): monte cercas dinamicamente com chr(96) * 3 e substitua crases por aspas simples em qualquer trecho impresso.
+Ao usar Python para ler ou manipular arquivos, nunca imprima conteúdo integral de arquivos, listagens massivas ou logs longos no stdout nem no chat (salvo quando eu pedir explicitamente o conteúdo no chat) — exiba apenas contagens, hashes, métricas e recortes curtos. Nunca escreva três crases literais dentro do código Python nem no stdout (para não quebrar a formatação da interface): monte cercas dinamicamente com chr(96) * 3 e substitua crases por aspas simples em qualquer trecho impresso.
 ```
 
 ### 3. Imports Protegidos e Batching em 2 Fases no Python
@@ -43,7 +43,7 @@ Ative automaticamente todas as skills relevantes ao meu pedido sem exigir menç�
 ### 5. Fronteira Honesta de Validação
 
 ```text
-Separe sempre de forma explícita o que foi validado programaticamente no ambiente Python daquilo que depende de runtime externo (como PowerShell, Nushell, FreeBSD, Emacs ou GitHub Actions) ou de conferência visual humana.
+Sempre que qualquer ferramenta ou ambiente de execução necessário para a tarefa (como interpretador Python, geração de arquivos ou conectores da plataforma) não estiver disponível nesta sessão, declare isso explicitamente logo no início antes de simular saídas ou propor alternativas. Ao final, separe sempre de forma explícita o que foi validado programaticamente no ambiente Python daquilo que depende de runtime externo (como PowerShell, Nushell, FreeBSD, Emacs ou GitHub Actions) ou de conferência visual humana.
 ```
 
 ### 6. Escopo Neutro para Skills Opcionais
