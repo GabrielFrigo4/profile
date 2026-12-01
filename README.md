@@ -84,7 +84,7 @@ Diferente do **Setup** (que exige `sudo`/`root` para instalar pacotes no sistema
 - **[`tools/`](tools/README.md)** — **Formatadores & Linters Globais:** `.clang-format`, `.editorconfig`, `.prettierrc`, `.stylua.toml`, `clangd.yaml`, `ruff.toml` e configurações Mermaid.
 - **[`browsers/`](browsers/README.md)** — **Navegadores:** Ajustes e perfis de navegadores (Firefox e Chromium).
 - **[`agents/`](agents/README.md)** — **Artefatos de IA Locais (Skills & Rules):** Catálogo de 19 skills cognitivas e 4 regras canônicas transversais para Google Antigravity/Gemini CLI com sincronização automatizada em `~/.gemini/config/`.
-- **[`gemini/`](gemini/README.md)** — **Gemini Web Skills (Núcleo + Cartuchos):** Catálogo versionado de 7 skills componíveis (`SKILL.md` + `references/`) projetadas para o ambiente Gemini Web.
+- **[`gemini/`](gemini/README.md)** — **Gemini Web Skills (Núcleo + Cartuchos):** Pré-prompt global ([`PROMPT.md`](gemini/PROMPT.md)) e catálogo versionado de 7 skills componíveis (25 cartuchos em `references/`) projetadas para o ambiente Gemini Web.
 - **[`.scripts/audit/`](.scripts/audit/README.md)** — Suíte de validação estática de integridade, formatos e links.
 - **[`docs/`](docs/README.md)** — Documentação técnica completa da estação de trabalho e arquitetura.
 

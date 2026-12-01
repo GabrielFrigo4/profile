@@ -23,7 +23,7 @@ Antes de criar qualquer arquivo, posicione-o na pasta correta:
 | **Linters & Tools**   | `tools/`     | Arquivos de configuração globais de formatação e LSP.    | `.clang-format`, `.prettierrc`, `.stylua.toml` |
 | **Navegadores**       | `browsers/`  | Ajustes de navegadores no host.                          | Firefox Wayland e clipboard                    |
 | **Habilidades de IA** | `agents/`    | Skills portáteis (`skills/`) e rules (`rules/`) globais. | `SKILL.md` com YAML Frontmatter                |
-| **Gemini Web Skills** | `gemini/`    | Skills componíveis do Gemini Web (Núcleo + Cartuchos).   | `SKILL.md` + `references/` (fora do sync XDG)  |
+| **Gemini Web Skills** | `gemini/`    | Pré-prompt global + 7 skills do Gemini Web (25 refs).    | `PROMPT.md`, `SKILL.md` + `references/`        |
 | **Sincronização**     | `core/`      | Scripts em shell para orquestrar e sincronizar dotfiles. | `core/sync.sh`, `sh profile.sh sync`           |
 | **Documentação**      | `docs/`      | Manuais de arquitetura e integração do ecossistema.      | `ARCHITECTURE.md`, `PROFILE.md`, `VAULT.md`    |
 

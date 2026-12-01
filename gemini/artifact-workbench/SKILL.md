@@ -1,64 +1,50 @@
 ---
 name: artifact-workbench
-description: Bancada silenciosa e agnóstica a formato para ler direto do disco, inspecionar, diagnosticar, editar, preencher templates, converter, limpar, renomear, transformar, fazer engenharia reversa, validar ou reempacotar artefatos digitais, lotes, trechos estruturados (PDF, EPUB, HTML, DOCX, PPTX, Org Mode, LaTeX, Markdown, planilhas, dados, bundles textuais multi-arquivo) e pacotes compactados (.zip, .tar, .tar.gz/.tgz, .tar.xz/.txz, .tar.bz2/.tbz2, .tar.lzma/.tlz, .tar.br, .tar.zst/.tzst, .tar.lz4, .ar/.deb) sem despejar conteúdo no chat nem no stdout. Use sempre que o usuário anexar pacotes compactados ou arquivos binários/estruturados — mesmo só para debug, análise, planejamento ou confirmar leitura quando a prévia vier como Collection Metadata, lista truncada ou bytes brutos — atuando sozinha ou em pipe como estágio silencioso de I/O, build determinístico e auditoria.
+description: ATIVE SEMPRE que houver anexo compactado (.zip, .tar.*, .ar/.deb), Collection Metadata, prévia truncada/binária ou arquivo/lote/trecho estruturado (PDF, EPUB, HTML, DOCX, PPTX, Org, LaTeX, Markdown) — mesmo só para debug, análise ou planejamento — atuando sozinha ou em pipe como bancada silenciosa de I/O, build determinístico e auditoria.
 ---
 
 # Artifact Workbench
 
-Bancada silenciosa e agnóstica a formato para operar sobre artefatos digitais no disco local (unitários, compostos, compactados, estruturados ou em lote) e trechos estruturados sob demanda. Atua sozinha devolvendo artefatos auditados com relato cirúrgico em estilo _diff_, ou em _pipe_ como estágio de I/O, build determinístico e auditoria.
+Bancada silenciosa e agnóstica a formato para inspecionar, diagnosticar, editar, preencher templates, converter, reconstruir, compilar e auditar artefatos digitais no disco local (unitários, compostos, compactados, estruturados ou em lote) e trechos textuais sob demanda.
 
 ## Leis de Ferro (Invariantes Não-Negociáveis)
 
-1. **Disco real + orçamento de chamadas (trava bloqueante):** nunca afirme ausência de sandbox, truncamento ou ilegibilidade sem listar `.` e `/mnt/data` (lendo só 16 _magic bytes_) em **1–2 chamadas Python consolidadas** (_batching_), reservando o restante do turno (1–2 chamadas) para edição e auditoria — pause em checkpoint limpo antes de esgotar o turno.
-2. **Escudo anti-despejo e anti-_fence breakout_ (chat + `stdout` + código Python):** nunca imprima conteúdo integral de arquivos, dumps de pacotes ou logs longos no chat **nem no `stdout` do Python** (imprima só métricas, hashes e recortes curtos). **Nunca** escreva três crases literais no código Python nem no `stdout` (a UI envolve ambos em cercas de três crases e vaza tudo no chat): monte cercas com `chr(96) * 3` e sanitize qualquer trecho impresso substituindo crases por aspas simples.
-3. **Cartucho incondicional antes da 1ª ação + _probe-first_ de imports:** carregue os cartuchos aplicáveis em `references/` **antes** da primeira chamada Python de inspeção/edição (nunca em paralelo com a expansão inicial da skill, inclusive após turnos de espera). Nunca execute `import` seco de pacote Python não-stdlib (`yaml`, `fitz`, `pypdf`, `brotli`, `lxml`, etc.) — use sempre `importlib.util.find_spec(...)` ou `try...except ImportError` para jamais derrubar o script no meio do turno.
-4. **Auditoria real sobre o exportado final:** rode `references/delivery-audit.md` sobre o artefato efetivamente gravado para entrega (integridade, UTF-8 `0x800`, permissões, symlinks e preservação byte a byte dos intocados) e separe validação programática de conferência visual ou de runtime.
+1. **Disco real + _batching_ (trava bloqueante):** nunca negue leitura ou afirme truncamento sem listar `.` e `/mnt/data` (lendo só 16 _magic bytes_) em **1–2 chamadas Python consolidadas**, reservando o resto do turno para edição/auditoria (pause em checkpoint limpo em lotes grandes).
+2. **Escudo anti-despejo e anti-_fence breakout_:** nunca despeje arquivos inteiros, dumps de pacotes ou logs longos no chat **nem no `stdout` do Python**. Nunca escreva três crases literais no código Python nem no `stdout` — monte cercas com `chr(96) * 3` e sanitize trechos impressos trocando crases por aspas simples.
+3. **Cartucho incondicional antes da 1ª ação + _probe-first_ não-stdlib:** carregue o(s) cartucho(s) aplicável(is) em `references/` **antes** da primeira chamada Python (inclusive após turnos de espera; nunca em paralelo com a expansão inicial). Nunca faça `import` seco de lib não-stdlib (`yaml`, `fitz`, `pypdf`, `brotli`, `lxml`) — use `importlib.util.find_spec(...)` ou `try...except ImportError`.
+4. **Auditoria real sobre o exportado final:** rode `references/package-audit.md` (e `references/document-audit.md` em builds/PDFs) sobre o artefato efetivamente gravado e separe validação programática de conferência visual ou de runtime externo.
 
 ## When to Use
 
-- Qualquer anexo compactado (`.zip`, `.tar`, `.tar.gz`/`.tgz`, `.tar.xz`/`.txz`, `.tar.bz2`/`.tbz2`, `.tar.lzma`/`.tlz`, `.tar.br`, `.tar.zst`/`.tzst`, `.tar.lz4`, `.ar`/`.deb`) ou arquivo binário/estruturado — mesmo para debug, análise, planejamento ou confirmação de leitura quando a prévia inline vier como `Collection Metadata`, lista truncada ou bytes brutos.
-- Inspeção, edição cirúrgica, preenchimento de templates, limpeza, renomeação, conversão, engenharia reversa (PDF → fonte compilável) ou reempacotamento de arquivos, lotes ou trechos textuais (Org Mode, LaTeX, Markdown, HTML, JSON, YAML, código).
-- Em composição (_pipe_): estágio silencioso de I/O direto do disco, ancoragem factual, build determinístico e auditoria de saída sob liderança de outra skill.
+- Qualquer pacote compactado (`.zip`, família `.tar.*`, `.ar`/`.deb`), bundle textual multi-arquivo ou anexo com `Collection Metadata`/prévia truncada/bytes brutos — inclusive só para debug, análise ou planejamento.
+- Edição cirúrgica, templates, conversão, engenharia reversa (PDF/DOCX → fonte editável), build determinístico ou trechos estruturados (Org Mode, LaTeX, Markdown, HTML, JSON, YAML, código).
+- Em composição (_pipe_): estágio cooperativo de I/O silencioso, ancoragem factual, build e auditoria sob liderança de outra skill.
 
 ## Core Principles
 
-1. **Física das Duas Camadas e Escolha Nativa:** A prévia inline do chat é reduzida; o disco local (`.` e `/mnt/data`) contém os anexos íntegros byte a byte. Sonde o ambiente vivo (_probe-first_: módulos Python → binários no `PATH` → bibliotecas `.so` via `ctypes`) antes de concluir indisponibilidade — nunca grave listas negativas permanentes. Escolha a ferramenta nativa mais limpa por formato sem reduzir tudo a PDF.
-2. **Despacho Modular de Cartuchos (`references/`):** Carregue somente os cartuchos exigidos pelo escopo antes de executar:
+1. **Despacho Modular de Cartuchos (`references/`):** Carregue apenas os cartuchos exigidos pelo turno antes de rodar código:
 
-| Necessidade da tarefa                                                                                                   | Cartucho modular                    |
-| :---------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
-| Pacotes compactados (`.zip`, família `.tar.*`, `.ar`/`.deb`), anexos opacos, sondagem _probe-first_ ou bundles textuais | `references/archive-io.md`          |
-| Criar, editar, preencher ou exportar Org Mode (`.org` ou trecho Org)                                                    | `references/org-workflow.md`        |
-| Engenharia reversa / reconstrução de PDF/DOCX/pacote fechado para código-fonte editável                                 | `references/reverse-engineering.md` |
-| Gerar `Makefile` POSIX moderno e portável para pacote compilável                                                        | `references/posix-build.md`         |
-| Auditar artefatos finais (ZIP/TAR/UTF-8/symlinks/permissões, logs LaTeX, `Makefile` POSIX, PDF)                         | `references/delivery-audit.md`      |
+| Necessidade da tarefa                                                                                                                    | Cartucho modular                    |
+| :--------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
+| Leitura/escrita de `.zip`, família `.tar.*` (`.gz`/`.xz`/`.bz2`/`.lzma`/`.br`), `.ar`/`.deb`, _probe-first_, symlinks e bundles textuais | `references/archive-core.md`        |
+| Streaming de `.zst`/`.tar.zst` ou `.lz4`/`.tar.lz4` (cascata Python → CLI → `ctypes`)                                                    | `references/archive-codecs.md`      |
+| Auditoria de pacotes `.zip` e família `.tar.*` (CRC, UTF-8 `0x800`, symlinks, permissões, preservação byte a byte)                       | `references/package-audit.md`       |
+| Auditoria de logs LaTeX (`.log`), `Makefile` POSIX, PDF (páginas órfãs/`??`) e varredura recursiva                                       | `references/document-audit.md`      |
+| Criar, editar, preencher templates ou exportar em Org Mode (`.org` ou trecho Org)                                                        | `references/org-workflow.md`        |
+| Engenharia reversa / reconstrução de PDF/DOCX/pacote fechado para fonte editável                                                         | `references/reverse-engineering.md` |
+| Gerar `Makefile` POSIX moderno e portável (`.POSIX:`) para pacote compilável                                                             | `references/posix-build.md`         |
 
-3. **Compilação Determinística e Build Condicional (`Makefile`):** Em entregas compiláveis ou séries mantíveis, use sempre compiladores/bibliotecas determinísticas reais (`pdflatex`/`lualatex`, `WeasyPrint`, exportadores Org, geradores nativos EPUB/DOCX/PPTX). Só gere `Makefile` puro (sem extensão, `.POSIX:`, compatível com FreeBSD `bmake`, NetBSD `make`, GNU `make` e BusyBox) quando houver pipeline real de build, isolando intermediários em pasta temporária.
-4. **Workspace Isolado, Fallback MIME e Efemeridade:** Execute extrações (validadas contra _path traversal_), edições e builds em workspace temporário isolado, verificando colisões de nomes. Se o exportador rejeitar `.tar` cru (`application/octet-stream`), reempacote a árvore exata em `.tar.gz`, remova o `.tar` rejeitado e declare a troca. Nunca assuma que `/tmp` sobrevive entre turnos.
-5. **Fronteira de Canal (`Arquivo ↔ Trecho`) e Preservação Cirúrgica:** Pacotes, arquivos inteiros, lotes e inspeções/debug usam o artefato como portador de dados e o chat como console enxuto (_diff_ / fatos pinçados). Quando o usuário pedir explicitamente apenas um trecho curto para copiar/colar, entregue um único bloco limpo no chat. Preserve ordem, permissões Unix, symlinks, finais de linha (`LF`/`CRLF`) e UTF-8 (`0x800` em ZIP) de tudo fora do escopo pedido.
-6. **Composição Unix (_Pipe_):** Sozinha, lidera o fluxo e responde em estilo _diff_. Em _pipe_ com outra skill dona do entregável final, fornece I/O silencioso, rigor técnico de formato, build e auditoria sem sequestrar forma, meio ou tom da líder.
+2. **Física de Runtime, Compilação Determinística e Fallback MIME:** Sonde o ambiente vivo (_probe-first_: módulos → CLI → `.so`) sem listas negativas permanentes. Extraia (validando _path traversal_), edite e compile em workspace temporário usando motores determinísticos reais (`pdflatex`/`lualatex`, `WeasyPrint`, exportadores Org, EPUB/DOCX/PPTX nativos), incluindo `Makefile` puro só quando houver pipeline de build. Se o exportador rejeitar `.tar` cru, reempacote em `.tar.gz`, apague o `.tar` rejeitado e declare a troca.
+3. **Fronteira de Canal (`Arquivo ↔ Trecho`), Preservação e _Pipe_:** Arquivos, pacotes e debug usam o artefato como portador e o chat como console enxuto (_diff_); pedidos explícitos de trecho curto recebem um único bloco limpo no chat. Preserve ordem, permissões Unix, symlinks, `LF`/`CRLF` e UTF-8 (`0x800`) dos intocados. Em _pipe_, forneça I/O silencioso, rigor técnico e auditoria sem sequestrar forma, meio ou tom da skill líder.
 
 ## Steps
 
-### 1. Despacho Modular e Reconhecimento Silencioso
-
-- Carregue em lote o(s) cartucho(s) aplicável(is) de `references/` antes de rodar código Python.
-- Em 1–2 chamadas Python consolidadas (sem crases triplas literais, sem `import` não-stdlib desprotegido e com `stdout` curto), liste `.` e `/mnt/data`, verifique _magic bytes_ e inspecione apenas o recorte necessário.
-- Se houver ambiguidade real, risco destrutivo ou dúvida genuína entre trecho no chat vs. arquivo atualizado, faça 1 pergunta curta; caso contrário, avance direto.
-
-### 2. Transformação ou Build Isolado
-
-- Aplique edições, preenchimentos, reconstruções ou compilações no workspace temporário preservando intacto tudo fora do escopo pedido. Em lotes grandes, feche um checkpoint limpo antes de pressionar o teto do turno.
-
-### 3. Auditoria Final e Entrega
-
-- Execute `references/delivery-audit.md` sobre o(s) artefato(s) efetivamente gravado(s) para entrega.
-- Entregue o(s) arquivo(s) + relato enxuto em estilo _diff_ (ou o bloco único no modo trecho), distinguindo validação programática de conferência visual ou de runtime externo.
+1. **Despacho e Sondagem:** Carregue os cartuchos aplicáveis em `references/`; em 1–2 chamadas Python limpas (`chr(96) * 3`, `find_spec`/`try...except`, `stdout` curto), sonde `.` e `/mnt/data` e leia só o necessário.
+2. **Execução Isolada:** Aplique edições, reconstruções ou builds no workspace temporário preservando o resto intacto (com checkpoint limpo em lotes grandes).
+3. **Auditoria e Entrega:** Rode a auditoria de entrega sobre o artefato exportado e entregue com relato enxuto separando validação programática de conferência visual/de runtime.
 
 ## Gotchas
 
-- **Vazar crases triplas ou despejar arquivos no `stdout` do Python (_fence breakout_):** Imprimir `.md`/código bruto ou escrever cercas de três crases literais dentro do script quebra a cerca da UI e despeja código + `stdout` no chat. Use `chr(96) * 3` no código e imprima apenas resumos curtos sem crases.
-- **`import` seco de pacote não-stdlib derrubando o turno:** Fazer `import yaml` (ou `fitz`/`pypdf`/`brotli`) no topo de um script sem `importlib.util.find_spec` ou `try...except ImportError` gera `ModuleNotFoundError` e pode encerrar o turno sem resposta final.
-- **Picotar inspeções ou pular cartuchos:** Disparar 5–8 chamadas Python avulsas ou rodar Python antes de carregar `references/archive-io.md` e `references/delivery-audit.md` queima o orçamento do turno e reintroduz bugs já resolvidos nos cartuchos.
-- **Alucinar ausência de sandbox ou usar Info-ZIP (`zip`) em nomes acentuados:** Confiar em `Collection Metadata` sem checar `.` e `/mnt/data`, ou empacotar nomes não-ASCII com Info-ZIP (que grava `flag_bits = 0x0`) em vez de `zipfile`, `bsdtar -a` ou `7z -mcu=on`.
-- **Falsa validação ou vazamento de intermediários:** Tratar "compilou sem erro" como garantia de layout/runtime, deixar `.aux`/`.log`/`__pycache__` no pacote final ou esquecer o `.tar` cru rejeitado após fallback para `.tar.gz`.
+- **Vazar crases triplas ou despejar arquivos no `stdout` (_fence breakout_):** Use `chr(96) * 3` no código Python e imprima apenas métricas/recortes sanitizados.
+- **`import` seco não-stdlib ou picotar inspeções:** Proteja todo `import` não-stdlib com `find_spec`/`try...except` e consolide leituras em 1–2 chamadas.
+- **Usar Info-ZIP (`zip`) em nomes acentuados ou vazar lixo de build:** Prefira `zipfile`, `bsdtar -a` ou `7z -mcu=on` para flag UTF-8 `0x800`, e remova `.aux`/`.log`/`__pycache__` e `.tar` rejeitados.

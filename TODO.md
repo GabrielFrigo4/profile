@@ -14,7 +14,7 @@
 | **Desktop & Toolkits (GTK 3/4)** | 🟢 Estável  | CSS com CSD preservado, tema adaptativo por DE (`dark`/`light`), `kde-portals.conf` e atalhos `.desktop` XDG  |
 | **Linters & Formatadores**       | 🟢 Estável  | `.clang-format`, `.prettierrc`, `.stylua.toml`, `.editorconfig`, `clangd.yaml` e `ruff.toml`                  |
 | **Portable AI Agents**           | 🟢 Estável  | 19 skills portáteis atemporais e 4 rules globais (`<= 128` linhas em todos os `SKILL.md`)                     |
-| **Gemini Web Skills**            | 🟢 Estável  | 7 skills modulares em `gemini/` no padrão Núcleo + Cartuchos (`<= 128` linhas em todos os `SKILL.md`)         |
+| **Gemini Web Skills**            | 🟢 Estável  | `PROMPT.md` global + 7 skills enxutas (`<= 6 KB`, 25 cartuchos em `references/`) auditadas em `skills.py`     |
 | **Sistemas & TTY**               | 🟢 Estável  | Runbooks `crossplatform-systems` e `terminal-typography-tty` desacoplados e portáteis                         |
 | **Sincronização & Links**        | 🟢 Estável  | Motor unificado `profile.sh` + `core/extensions.sh` com auto-cura, idempotência e paridade XDG                |
 | **Quality Gates**                | 🟢 Aprovado | Linters de monólitos, nanos, banners, comentários, links, formatos, skills (`0` avisos) e tone 100% aprovados |

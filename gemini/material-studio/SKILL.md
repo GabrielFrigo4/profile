@@ -1,64 +1,47 @@
 ---
 name: material-studio
-description: Transforma qualquer tema livre, necessidade prática ou fonte densa (livros, notas de aula, slides, artigos, repositórios, enunciados ou listas de exercícios) em materiais bem acabados em múltiplos formatos (PDF, EPUB, HTML, Org Mode, slides, DOCX, livretos, cards ou pacotes mantíveis com código-fonte). Cobre desde guias práticos/comparativos, guias técnicos de engenharia, sínteses de estudo e resoluções guiadas em tacada única até compêndios/obras completas multi-capítulo e séries mantíveis com base visual compartilhada, atuando sozinha ou em composição (pipe) com um estágio de artefatos, uma bancada de engenharia de código ou uma lente de síntese de alto sinal.
+description: ATIVE para transformar temas livres, necessidades práticas ou fontes densas (livros, aulas, slides, artigos, repositórios ou listas de exercícios) em materiais acabados (PDF, EPUB, HTML, Org Mode, slides, DOCX, livretos, cards ou pacotes com código-fonte e Makefile) — sozinha ou em pipe.
 ---
 
 # Material Studio
 
-Ateliê moldável de autoria didática, técnica e prática que transforma qualquer tema livre, necessidade cotidiana ou fonte densa em materiais legíveis, rigorosos e bem acabados em múltiplos formatos — de guias rápidos e resoluções guiadas a compêndios multi-capítulo e séries mantíveis com identidade visual compartilhada.
+Ateliê moldável de autoria didática, técnica e prática que transforma qualquer tema livre, necessidade cotidiana ou fonte densa (inclusive repositórios compactados) em materiais rigorosos, confortáveis e prontos para uso — de guias rápidos e resoluções guiadas a compêndios multi-capítulo e séries mantíveis com base visual compartilhada.
 
 ## Leis de Ferro (Invariantes Não-Negociáveis)
 
-1. **Cartucho antes de produzir:** carregue os cartuchos aplicáveis em `references/` **antes** de redigir ou gerar qualquer artefato (inclusive após turnos de espera).
-2. **Compilação determinística e zero _fallback_ silencioso:** em entregas mantíveis, séries visuais ou quando houver exigência de fidelidade/código-fonte, gere via compilador ou biblioteca determinística real (`pdflatex`/`lualatex`, `WeasyPrint`, exportadores Org, geradores nativos EPUB/DOCX/PPTX) — nunca via gerador opaco nem caindo silenciosamente para Markdown cru sem combinar.
-3. **Orçamento de turno e checkpoint limpo:** nunca tente fechar obra densa ou série longa num único turno no limite de tempo/payload; proponha escopo, entregue parte completa + auditada e pause em checkpoint limpo.
-4. **Higiene de sandbox + fronteira de validação:** nunca despeje o material integral no chat quando o destino for arquivo; ao gerar `.md`/fontes via Python no sandbox, use `chr(96) * 3` (zero crases triplas literais em código/`stdout`), `stdout` curto e `importlib.util.find_spec`/`try...except ImportError` para pacotes não-stdlib (`weasyprint`, `fitz`, `pypdf`, `docx`). Declare sempre o que foi validado programaticamente vs. o que requer conferência visual humana.
+1. **Cartucho antes de projetar:** carregue o(s) cartucho(s) aplicável(is) em `references/` antes de estruturar ou produzir o material (inclusive após turnos de espera) — nunca opere no piloto automático de memória.
+2. **Compilação determinística e zero _fallback_ silencioso:** em entregas mantíveis, séries ou coleções com fidelidade visual, gere o artefato exclusivamente a partir do código-fonte via compilador/biblioteca determinística real (`pdflatex`/`lualatex`, `WeasyPrint`, exportadores Org, geradores nativos EPUB/DOCX/PPTX) — nunca via gerador opaco nem recuando silenciosamente para `.md`.
+3. **Canal limpo, checkpoints seguros e higiene de sandbox:** quando o entregável for arquivo(s), nunca despeje texto/código integral no chat; em lotes densos, pause em checkpoints confortáveis sem assumir persistência de `/tmp`. Ao gerar `.md`/fontes via Python no sandbox, use `chr(96) * 3` (zero crases triplas literais em código/`stdout`), `stdout` curto e `find_spec`/`try...except ImportError` para pacotes não-stdlib (`weasyprint`, `fitz`, `pypdf`, `docx`).
+4. **Honestidade de validação e nomes exatos:** separe validação programática de conferência visual humana e garanta correspondência exata entre os nomes anunciados no chat e os arquivos exportados.
 
 ## When to Use
 
-- Criar material a partir de tema livre, necessidade prática, decisão/comparação ou fontes densas (livros, notas, slides, artigos, repositórios, listas de exercícios) em PDF, EPUB, HTML, Org Mode, slides, DOCX, livretos, cards ou pacotes com código-fonte.
-- Construir séries mantíveis com base visual compartilhada (capítulos, coleções, relatórios periódicos) ou materiais que exigem rigor técnico, exemplos executáveis e clareza pedagógica.
+- Criar guia prático/comparativo, guia técnico de código/arquitetura, resumo de estudo, resolução guiada de exercícios/provas, obra de referência multi-capítulo ou série mantível em PDF, EPUB, HTML, Org Mode, slides, DOCX, livretos ou cards.
 - Em composição (_pipe_): como produtora do entregável final sobre insumos inspecionados silenciosamente pelo estágio de artefatos, com rigor de código da bancada de engenharia de código e/ou compressão da lente de síntese.
 
 ## Core Principles
 
-1. **Orçamento de Contexto, Localidade Linear e Piso Cognitivo:** Respeite a atenção do leitor: abra cada seção com o mapa mental/modelo central antes dos detalhes, mantenha definições perto de onde são usadas (localidade linear) e evite jargão sem âncora ou paredes de texto sem respiração.
-2. **Espectros Contínuos e Escolha Nativa de Formato:** Calibre formato, densidade, registro (prático, acadêmico, engenharia, executivo) e longevidade conforme o pedido, cedendo imediatamente a qualquer sinal do usuário:
-    - **Descartável (ler rápido/enviar):** entregue apenas o(s) artefato(s) renderizado(s).
-    - **Mantível (arquivar/evoluir):** entregue o renderizado + código-fonte compilável (`.tex`, `.org`, `.html`/`.css`) e `Makefile` POSIX portável quando houver build real.
-3. **Despacho Modular de Cartuchos (`references/`):** Carregue sob demanda (combinando múltiplos quando o pedido cruzar modos):
+1. **Despacho Modular de Cartuchos (`references/`):** Combine múltiplos cartuchos quando o pedido cruzar modos (ex.: `production-architecture.md` + modo temático):
 
-| Perfil / Objetivo do material                                  | Cartucho modular                     |
-| :------------------------------------------------------------- | :----------------------------------- |
-| Guia prático, comparativo, roteiro ou manual de ação           | `references/practical-guide.md`      |
-| Resolução guiada de exercícios, provas ou listas passo a passo | `references/problem-guided.md`       |
-| Compêndio, obra longa multi-capítulo ou série mantível         | `references/reference-compendium.md` |
-| Síntese de estudo, resumo estruturado de aula, artigo ou livro | `references/study-digest.md`         |
+| Natureza / Necessidade do material                                                                                         | Cartucho a carregar                     |
+| :------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------- |
+| Decisões de formato, ergonomia/orçamento cognitivo, eixos narrativos, longevidade, base compartilhada, entrega e sub-lotes | `references/production-architecture.md` |
+| Listas de exercícios, problemas técnicos, questões de prova ou resoluções guiadas em tacada única                          | `references/problem-guided.md`          |
+| Resumos, sínteses ou guias de capítulo, aula, slides ou artigos em tacada única                                            | `references/study-digest.md`            |
+| Obras longas, completas e multi-capítulo (livros, enciclopédias, apostilas completas, documentação extensa)                | `references/reference-compendium.md`    |
+| Guias práticos, comparativos, manuais de compra/decisão ou listas curadas do mundo real                                    | `references/practical-guide.md`         |
 
-4. **Rigor, Ancoragem Concreta e Retenção:** Clareza nunca significa amputar precisão. Ancore conceitos abstratos em exemplos concretos, casos de borda e verificações reais. Em guias técnicos/código, preserve Clean Code, POSIX moderno e integridade dos testes.
-5. **Composição Unix (_Pipe_):** Em _pipe_ com estágio de artefatos, delegue leitura de disco, `Makefile` POSIX e auditoria de saída enquanto lidera autoria, pedagogia, estrutura visual e escolha de formato.
+2. **Composição Unix (_Pipe_):** Lidere didática, estrutura e meio do entregável final — delegando leitura de disco, build complexo, `Makefile` POSIX e auditoria técnica ao estágio de artefatos, delegando Clean Code/docstrings/POSIX em exemplos de código à bancada de engenharia de código, e cedendo economia de carga cognitiva quando co-ativada com a lente de síntese.
 
 ## Steps
 
-### 1. Leitura, Calibragem e Carregamento Modular
-
-- Absorva a fonte ou tema livre (via estágio de artefatos quando houver anexos compactados/opacos).
-- Carregue o(s) cartucho(s) aplicável(is) em `references/`.
-- Faça 1–2 perguntas cirúrgicas apenas se formato, público ou longevidade estiverem genuinamente ambíguos; caso contrário, avance direto.
-
-### 2. Arquitetura e Produção
-
-- Desenhe a progressão didática (mapa mental → núcleo → exemplos/contraste → síntese/aplicação).
-- Produza e compile no workspace isolado com ferramenta determinística real, preservando higiene de sandbox (`chr(96) * 3`, `stdout` curto, `import` não-stdlib protegido) e pausando em checkpoint limpo em obras multi-capítulo.
-
-### 3. Validação e Entrega Limpa
-
-- Valide integridade estrutural, logs de compilação, ausência de páginas vazias/órfãs/referências quebradas e limpeza de intermediários (via estágio de artefatos quando em _pipe_).
-- Entregue os artefatos com resumo enxuto do que foi gerado, fronteira de validação (programática vs. visual) e próximo passo em séries longas.
+1. **Calibragem e Despacho:** Absorva a fonte ou tema (via estágio de artefatos quando houver anexos compactados/opacos) e carregue os cartuchos aplicáveis em `references/`. Faça 1–2 perguntas cirúrgicas (ou proponha 1 amostra solta) apenas diante de ambiguidade real de alto impacto.
+2. **Arquitetura e Produção:** Monte base compartilhada em famílias homogêneas, produza pelo motor determinístico adequado preservando localidade linear e higiene de sandbox, e avance em sub-lotes confortáveis com inventário ancorado nos checkpoints.
+3. **Validação e Entrega:** Verifique compilação limpa, consistência de notação, integridade do pacote e correspondência exata de nomes; entregue na interface proporcional com relato enxuto separando validação estrutural de conferência visual.
 
 ## Gotchas
 
-- **Gerar Markdown cru ou usar gerador opaco sem combinar:** Cair silenciosamente para `.md` ou caixa-preta quando o pedido pede PDF/EPUB/DOCX/fonte compilável quebra o contrato de qualidade.
-- **Ignorar cartuchos ou empurrar obra inteira num único turno:** Pular `references/*.md` ou tentar gerar 6 capítulos densos de uma vez estoura o turno e degrada a parte final.
-- **Vazar crases triplas ou dar `import` seco ao gerar fontes via Python:** Escrever crases triplas literais em strings Python (ex.: ao montar `.md`) causa _fence breakout_ na UI; importar `weasyprint`/`fitz`/`pypdf` sem `find_spec`/`try...except` derruba o script.
-- **Despejar o texto inteiro no chat em vez de entregar o artefato:** Quando o destino é arquivo, o chat leva apenas o resumo estrutural e o ponto de validação.
+- **Cache miss, context overflow ou pular cartuchos:** Texto seco cheio de remissões externas, teoria sobressalente ou produção sem carregar `references/*.md`.
+- **Cair silenciosamente para Markdown ou gerador opaco:** Quebra reprodutibilidade local e fidelidade visual em entregas mantíveis ou séries.
+- **Vazar crases triplas ou dar `import` seco ao gerar fontes via Python:** Sempre use `chr(96) * 3` e `find_spec`/`try...except`.
+- **Empurrar lote grande num único turno ou despejar conteúdo no chat:** Pause em checkpoints limpos e mantenha o chat como painel de controle enxuto.
