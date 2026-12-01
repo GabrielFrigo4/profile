@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# template:sync
 # ----------------------------------------------------------------
 # Recipe: Markdown Relative Documentation Links Integrity Auditor
 # ----------------------------------------------------------------
