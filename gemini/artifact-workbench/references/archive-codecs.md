@@ -1,4 +1,4 @@
-# Cartucho — Codecs Avançados via Cascata e FFI (`Zstd` e `LZ4`)
+# Módulo — Codecs Avançados via Cascata e FFI (`Zstd` e `LZ4`)
 
 Especialização modular da `artifact-workbench` para leitura e escrita determinística de Zstandard (`.zst`, `.tar.zst`/`.tzst`) e LZ4 Frame (`.lz4`, `.tar.lz4`) usando cascata módulo Python → CLI → biblioteca compartilhada do sistema (`libzstd.so.1` / `liblz4.so.1` via `ctypes`). Complementa `references/archive-core.md` (onde vive `decompress_stream_bytes()` e `open_tar_any()`).
 

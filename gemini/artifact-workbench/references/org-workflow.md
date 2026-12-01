@@ -1,24 +1,24 @@
-# Cartucho — Fluxo e Idiomatismo em Org Mode
+# Módulo — Fluxo e Idiomatismo em Org Mode
 
-Especialização modular da `artifact-workbench` para criar, preencher templates, editar, converter, estruturar ou preparar para exportação/compilação arquivos `.org` e trechos Org Mode. Assume os princípios universais do `SKILL.md` já ativos (incluindo o escudo anti-despejo para arquivos inteiros e o modo trecho para fragmentos solicitados no chat) e foca exclusivamente nos invariantes e no repertório idiomático do ecossistema Emacs / Org Mode — sem engessar casos de uso específicos.
+Especialização modular da `artifact-workbench` para criar, preencher templates, editar, converter, estruturar ou preparar para exportação/compilação arquivos `.org` e trechos Org Mode. Assume os princípios universais do `SKILL.md` já ativos (incluindo a restrição contra saída integral para arquivos inteiros e o modo trecho para fragmentos solicitados no chat) e foca exclusivamente nos invariantes e no repertório idiomático do ecossistema Emacs / Org Mode — sem restringir casos de uso específicos.
 
 ## 1. Invariantes de Sintaxe Org Pura (Zero Vazamento de Markdown)
 
-Org Mode tem sintaxe própria que não tolera mistura silenciosa com Markdown. Todo texto produzido ou convertido para Org deve obedecer estritamente aos seguintes invariantes:
+Org Mode tem sintaxe própria que não tolera mistura silenciosa com Markdown. Todo texto produzido ou convertido para Org deve obedecer exclusivamente aos seguintes invariantes:
 
 - **Hierarquia:** use asteriscos seguidos de espaço (`*`, `**`, `***`) para headings — nunca `#`.
 - **Ênfase inline:** use `*negrito*`, `/itálico/`, `_sublinhado_`, `+tachado+`, `~código~` e `=verbatim=` — nunca `**negrito**` ou crases.
 - **Links:** use `[[destino][rótulo]]` (ou `[[destino]]` sem rótulo) — nunca `[rótulo](url)`.
 - **Blocos estruturados:** use `#+begin_src <lang>` / `#+end_src`, `#+begin_example` / `#+end_example`, `#+begin_quote` / `#+end_quote` — nunca cercas de crases triplas.
 - **Tabelas:** alinhe colunas com `| célula |` e linha separadora `|-` (ou `|---+---|`).
-- **Matemática (LaTeX nativo):** preserve rigorosamente expressões, limites, subscritos e operadores usando delimitadores LaTeX nativos do Org (`\(...\)`, `\[...\]` ou `$...$`/`$$...$$`), mantendo o estilo já adotado no arquivo ou pedido pelo usuário.
+- **Matemática (LaTeX nativo):** preserve fielmente expressões, limites, subscritos e operadores usando delimitadores LaTeX nativos do Org (`\(...\)`, `\[...\]` ou `$...$`/`$$...$$`), mantendo o estilo já adotado no arquivo ou pedido pelo usuário.
 - **Escape estrutural em blocos literais:** dentro de `#+begin_example` ou `#+begin_src`, qualquer linha que comece com `*` ou `#+` deve ser escapada com vírgula inicial (`,*`, `,#+`) para não quebrar a árvore de headings ou diretivas no Emacs.
 
 ## 2. Contrato de Template e Preservação Estrutural
 
 Quando o usuário enviar um arquivo ou esqueleto `.org` (seja de estudo, registro, projeto, lista ou automação), trate a estrutura recebida como um contrato:
 
-- **Preenchimento cirúrgico:** preencha apenas os espaços/slots previstos pelo template ou pedidos pelo usuário, preservando intactos a ordem das seções, cabeçalhos `#+keywords`, tags, macros, `#+NAME:`, comentários e drawers (`:PROPERTIES:`, `:LOGBOOK:`) existentes.
+- **Preenchimento pontual:** preencha apenas os espaços/slots previstos pelo template ou pedidos pelo usuário, preservando intactos a ordem das seções, cabeçalhos `#+keywords`, tags, macros, `#+NAME:`, comentários e drawers (`:PROPERTIES:`, `:LOGBOOK:`) existentes.
 - **Zero invenção editorial:** não adicione introduções, seções didáticas, resumos ou notas fora do escopo solicitado (exceto quando em composição _pipe_ com uma skill produtora de material didático que lidera a estrutura).
 - **Blocos literais para dados brutos:** conteúdo que não pode ser reinterpretado como marcação nem ter espaços/quebras colapsados (entradas/saídas literais, logs, saídas de terminal, amostras brutas de texto) deve ir em `#+begin_example` ... `#+end_example`, nunca em parágrafo corrido.
 
@@ -76,7 +76,7 @@ Quando o usuário quiser transformar um `.org` em um documento bem acabado (PDF 
 - **Metadados e idioma:** defina `#+TITLE:`, `#+AUTHOR:`, `#+DATE:` e `#+LANGUAGE:` (ex.: `pt_BR` ou `en`).
 - **Controle de exportação (`#+OPTIONS:`):** ajuste explicitamente sumário (`toc:t` ou `toc:nil`), numeração (`num:t` ou `num:nil`) e, como boa prática quase universal em documentos técnicos, defina `^:{}` para impedir que sublinhados em identificadores (como `max_value` ou `foo_bar`) virem subscritos indesejados fora de chaves ou matemática.
 - **Polimento para PDF via LaTeX:** combine `#+LATEX_COMPILER:` (`lualatex` ou `xelatex` para fontes modernas e UTF-8 nativo; `pdflatex` para máxima portabilidade padrão), `#+LATEX_CLASS:` e `#+LATEX_HEADER:` enxutos para margens (`geometry`), idioma (`babel`), microtipografia (`microtype`), hiperlinks discretos (`hyperref`) e blocos de código legíveis (`listings` ou `minted`, lembrando que `minted` exige `-shell-escape` no compilador).
-- **Compilação e auditoria no ambiente:** quando o pedido incluir gerar o PDF/HTML final diretamente, compile de forma determinística no workspace isolado (via `emacs --batch` + exportador Org, `pandoc` ou pipeline LaTeX equivalente disponível no ambiente), garanta que o `.org` fonte continua íntegro e recompilável localmente no Emacs do usuário e passe o artefato final por `references/delivery-audit.md`.
+- **Compilação e auditoria no ambiente:** quando o pedido incluir gerar o PDF/HTML final diretamente, compile de forma determinística no workspace isolado (via `emacs --batch` + exportador Org, `pandoc` ou pipeline LaTeX equivalente disponível no ambiente), garanta que o `.org` fonte continua íntegro e recompilável localmente no Emacs do usuário e passe o artefato final por `references/document-audit.md`.
 
 Exemplo de cabeçalho limpo para exportação de `.org` para PDF via LaTeX:
 

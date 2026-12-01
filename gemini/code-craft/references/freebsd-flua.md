@@ -1,15 +1,15 @@
-# Cartucho — Automação Nativa no FreeBSD com `flua`
+# Módulo — Automação Nativa no FreeBSD com `flua`
 
 Especialização modular da `code-craft` para escrever scripts administrativos, ferramentas de sistema e automação de jails no FreeBSD usando **`/usr/libexec/flua`** (o interpretador Lua 5.4 embutido no base system). Assume os princípios universais do `SKILL.md` já ativos — reconhecendo `flua` como exceção nativa e legítima ao POSIX puro sempre que o alvo for o ecossistema FreeBSD.
 
 ## 1. Papel do `flua` e Convenção Oficial (`style.lua(9)`)
 
-O **`flua`** (`/usr/libexec/flua`) é o interpretador **Lua 5.4** mantido oficialmente no base system do FreeBSD, dispensando instalação de ports ou pacotes de terceiros para automação estruturada do sistema operacional. Embora tenha nascido da adoção de Lua no ecossistema do FreeBSD, hoje evolui continuamente em userland como alternativa mais segura, expressiva e estruturada a scripts `/bin/sh` complexos — especialmente para gerenciar jails, ler/emitir configurações UCL/JSON/YAML e executar subprocessos sem fragilidade de _word splitting_ ou _shell injection_.
+O **`flua`** (`/usr/libexec/flua`) é o interpretador **Lua 5.4** mantido oficialmente no base system do FreeBSD, dispensando instalação de ports ou pacotes de terceiros para automação estruturada do sistema operacional. Embora tenha projetado da adoção de Lua no ecossistema do FreeBSD, hoje evolui continuamente em userland como alternativa mais segura, expressiva e estruturada a scripts `/bin/sh` complexos — especialmente para gerenciar jails, ler/emitir configurações UCL/JSON/YAML e executar subprocessos sem fragilidade de _word splitting_ ou _shell injection_.
 
 Ao escrever código em `flua`, combine o Clean Code integral do `SKILL.md` com a convenção oficial `style.lua(9)` do FreeBSD:
 
 - **Shebang explícito:** use sempre `#!/usr/libexec/flua` (nunca `#!/usr/bin/env lua`, que falha em um FreeBSD base sem ports).
-- **Escopo estritamente `local`:** declare toda variável e função auxiliar como `local` para não poluir o ambiente global `_G`.
+- **Escopo exclusivamente `local`:** declare toda variável e função auxiliar como `local` para não poluir o ambiente global `_G`.
 - **Nomes descritivos e tratamento explícito de erro:** capture e verifique o par `result, error_message` retornado pelas bibliotecas nativas do base system em vez de assumir sucesso silencioso.
 
 ## 2. Módulos do Base System e Postura _Probe-First_
@@ -41,7 +41,7 @@ O `flua` recebe novos módulos e expansões entre releases do FreeBSD (14.x, 15.
 - **Zero concatenação de comando em shell:** para invocar utilitários externos a partir do `flua`, prefira `fbsd.exec` (ou APIs nativas como `jail.attach` + execução controlada) passando uma tabela de argumentos separados, evitando `os.execute` com strings concatenadas.
 - **Privilégios e fronteira de validação:** operações de criação, remoção e `jail.attach` exigem privilégios adequados (`root` ou permissões delegadas no host/jail). Como o sandbox não roda kernel FreeBSD nem `/usr/libexec/flua`, sinalize sempre que a execução real das chamadas `jail(3lua)` precisa ser validada no host FreeBSD.
 
-Exemplo em `flua` seguindo Clean Code integral, carregamento defensivo com `pcall`, variáveis estritamente `local` e saída estruturada via `ucl`:
+Exemplo em `flua` seguindo Clean Code integral, carregamento defensivo com `pcall`, variáveis exclusivamente `local` e saída estruturada via `ucl`:
 
 ```lua
 #!/usr/libexec/flua

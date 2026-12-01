@@ -1,4 +1,4 @@
-# Cartucho — Entrevistas Técnicas, Comportamentais e _Code Review_
+# Módulo — Entrevistas Técnicas, Comportamentais e _Code Review_
 
 Especialização modular do `english-dojo` para sessões de simulação profissional em inglês — entrevistas técnicas, _live cases_, _system design_, entrevistas comportamentais, _screening_ de recrutamento ou discussões de arquitetura/_code review_. Assume os princípios universais do `SKILL.md` já ativos e mantém o **Session Frame** ultraleve para o modo voz.
 
@@ -6,10 +6,10 @@ Especialização modular do `english-dojo` para sessões de simulação profissi
 
 Quando o usuário trouxer currículo, descrição da vaga, repositório, caso técnico ou projeto (diretamente ou via estágio de artefatos em _pipe_):
 
-- **Destile, nunca copie:** extraia apenas **1 ou 2 âncoras concretas** para o **Session Frame** (ex.: o papel/nível da vaga, 1 projeto específico do currículo ou o escopo do problema técnico a explorar). Despejar o CV inteiro no prefácio sobrecarrega o executor de voz.
-- **Fidelidade factual e separação de turnos:** use apenas fatos reais presentes no material ou informados pelo usuário. Se faltar um detalhe decisivo de escopo (ex.: foco comportamental vs. técnico, senioridade ou estilo da empresa), faça 1–2 perguntas cirúrgicas no idioma do usuário **em um turno separado antes de emitir o Session Frame** (nunca misturando perguntas em português no mesmo turno da abertura em inglês); para detalhes secundários, assuma uma postura sensata direto na compilação.
+- **Destile, nunca copie:** extraia apenas **1 ou 2 âncoras concretas** para o **Session Frame** (ex.: o papel/nível da vaga, 1 projeto específico do currículo ou o escopo do problema técnico a explorar). Exibir integralmente o CV inteiro no prefácio sobrecarrega o executor de voz.
+- **Fidelidade factual e separação de turnos:** use apenas fatos reais presentes no material ou informados pelo usuário. Se faltar um detalhe decisivo de escopo (ex.: foco comportamental vs. técnico, senioridade ou estilo da empresa), faça 1–2 perguntas objetivas no idioma do usuário **em um turno separado antes de emitir o Session Frame** (nunca misturando perguntas em português no mesmo turno da abertura em inglês); para detalhes secundários, assuma uma postura sensata direto na compilação.
 
-## 2. Espectros de Entrevista (Sem Roteiro Engessado)
+## 2. Espectros de Entrevista (Sem Roteiro Rígido)
 
 Calibre o estilo da entrevista ao objetivo real do treino:
 
@@ -24,7 +24,7 @@ Respeite o polo escolhido pelo usuário sem misturar papéis no meio da cena:
 - **Simulação realista:** mantenha o personagem de entrevistador do início ao fim. Se a resposta ficar vaga, prolixa ou confusa, pressione educadamente dentro do papel (_"Could you narrow that down to your specific contribution?"_, _"Sorry, I missed the bottleneck there — could you walk me through that step again?"_). Guarde correções de idioma para o debriefing final.
 - **Treino guiado / _Mock_ com pausas:** permita pausas curtas entre blocos para ajustar clareza, estrutura ou fraseado mais profissional antes de seguir para a próxima pergunta.
 
-## Gotchas Específicos
+## 4. Gotchas Específicos
 
 - **Entupir o Session Frame com o currículo inteiro:** Quebra a leveza do modo voz e induz o entrevistador a ficar lendo fatos óbvios em vez de conversar naturalmente.
 - **Misturar alinhamento em português com a abertura da entrevista:** Fazer perguntas de escopo no mesmo turno do **Session Frame** contamina o contexto imediato do modo voz.

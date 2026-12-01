@@ -1,12 +1,12 @@
-# Cartucho — Emacs Lisp (Elisp) Idiomático e Moderno
+# Módulo — Emacs Lisp (Elisp) Idiomático e Moderno
 
-Especialização modular da `code-craft` para escrever, refatorar e revisar código em **Emacs Lisp** — tanto em configurações pessoais (`init.el`) quanto em pacotes e bibliotecas reutilizáveis (`.el`). Assume os princípios universais do `SKILL.md` já ativos (Clean Code integral, zero abreviações crípticas, zero comentários-muleta e docstrings idiomáticas de contrato) e foca nas convenções nativas do ecossistema Emacs moderno.
+Especialização modular da `code-craft` para escrever, refatorar e revisar código em **Emacs Lisp** — tanto em configurações pessoais (`init.el`) quanto em pacotes e bibliotecas reutilizáveis (`.el`). Assume os princípios universais do `SKILL.md` já ativos (Clean Code integral, zero abreviações crípticas, zero comentários redundantes e docstrings idiomáticas de contrato) e foca nas convenções nativas do ecossistema Emacs moderno.
 
 ## 1. Escopo Léxico Obrigatório (`lexical-binding: t`)
 
 Todo arquivo `.el` deve iniciar com a diretiva de variável local de arquivo `lexical-binding: t` na primeira linha (`;;; <arquivo>.el --- <resumo> -*- lexical-binding: t; -*-`). Sem essa diretiva, o Emacs recorre ao escopo dinâmico legado, que introduz bugs sutis em closures, timers e hooks e impede otimizações do byte-compiler e da compilação nativa (`native-comp`).
 
-Essa linha de cabeçalho — assim como `;;;###autoload` e `;;; <arquivo>.el ends here` em pacotes — é uma **diretiva semântica executável/estrutural** interpretada pelo Emacs e pelo empacotador, nunca um comentário-muleta. Em snippets isolados voltados para colar em `init.el`, presuma ou lembre explicitamente de manter `lexical-binding: t` no topo do arquivo.
+Essa linha de cabeçalho — assim como `;;;###autoload` e `;;; <arquivo>.el ends here` em pacotes — é uma **diretiva semântica executável/estrutural** interpretada pelo Emacs e pelo empacotador, nunca um comentário redundante. Em snippets isolados voltados para colar em `init.el`, presuma ou lembre explicitamente de manter `lexical-binding: t` no topo do arquivo.
 
 ## 2. Espectro `Configuração Pessoal (init.el) ↔ Pacote Reutilizável`
 
@@ -37,7 +37,7 @@ Em Emacs Lisp, docstrings não são texto acessório: elas alimentam diretamente
 - **Bibliotecas modernas da distribuição padrão:** use `cl-lib` (`cl-defun`, `cl-loop`, `cl-defstruct`), `subr-x` (`string-trim`, `string-empty-p`, `when-let*`, `if-let*`), `seq` e `pcase`/`pcase-let` — nunca o pacote legado obsoleto `cl`.
 - **Preservação de estado de edição:** envolva movimentação de cursor, narrowing e troca de buffer em `save-excursion`, `save-restriction`, `with-current-buffer` e `with-temp-buffer` para nunca vazar cursor, região ou buffer ativo.
 - **Keymaps e hooks limpos:** prefira `keymap-set` / `keymap-global-set` (Emacs 29+) em vez de combinações verbosas com `define-key` + `kbd` quando o alvo for Emacs moderno; registre sempre funções nomeadas em `add-hook` (nunca `lambda` anônima) para permitir `remove-hook` limpo e rastreamento claro no `*Help*`.
-- **Erros de usuário vs. bugs internos:** use `user-error` para entradas inválidas ou pré-condições de uso (sem disparar stack trace quando `debug-on-error` está ligado) e `error` apenas para falhas reais de invariante.
+- **Erros de usuário vs. bugs internos:** use `user-error` para entradas inválidas ou pré-condições de uso (sem acionar stack trace quando `debug-on-error` está ligado) e `error` apenas para falhas reais de invariante.
 
 Exemplo completo de módulo `.el` aderente a `lexical-binding: t`, Clean Code integral, prefixo de namespace e regras do `checkdoc`:
 

@@ -1,8 +1,8 @@
-# Cartucho — Engenharia Reversa e Reconstrução Fiel
+# Módulo — Engenharia Reversa e Reconstrução Fiel
 
 Especialização modular da `artifact-workbench` para reconstruir artefatos fechados ou compilados (como PDFs, DOCX complexos, apresentações ou pacotes prontos) em código-fonte editável e mantível (LaTeX, HTML/CSS, Org Mode, Markdown/Pandoc, etc.) preservando fidelidade visual, geométrica e textual. Assume os princípios universais do `SKILL.md` já ativos.
 
-## 1. Extração Forense Silenciosa (Antes de Escrever 1 Linha)
+## 1. Extração Estrutural Silenciosa (Antes de Escrever 1 Linha)
 
 Nunca reconstrua no "olhômetro". Extraia em workspace isolado as métricas reais do artefato original:
 
@@ -27,10 +27,10 @@ Nunca reconstrua no "olhômetro". Extraia em workspace isolado as métricas reai
 Antes de encerrar a reconstrução:
 
 1. **Paridade textual:** compare o texto normalizado extraído do original vs. reconstruído para detectar parágrafos omitidos, notas perdidas ou caracteres corrompidos.
-2. **Paridade geométrica:** confira contagem de páginas, dimensões de página, ausência de `??` e _overfulls_ severos (seguindo `references/delivery-audit.md`).
+2. **Paridade geométrica:** confira contagem de páginas, dimensões de página, ausência de `??` e _overfulls_ severos (seguindo `references/document-audit.md`).
 3. **Conferência visual honesta:** se o ambiente permitir renderizar páginas lado a lado, inspecione visualmente desvios de alinhamento, quebra de página e paleta; caso contrário, declare exatamente o que foi verificado programaticamente e aponte o que depende de inspeção humana.
 
-## Gotchas Específicos
+## 5. Gotchas Específicos
 
 - **Margens e cores "de cabeça":** Aproximar azul/cinza ou margens sem medir gera um PDF que parece "quase igual", mas destoa imediatamente ao lado da coleção original.
 - **Confiar cegamente na extração de texto de fórmulas:** Extratores de PDF frequentemente corrompem expoentes, letras gregas e matrizes; revise toda expressão matemática após a extração.

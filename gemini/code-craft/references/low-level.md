@@ -1,20 +1,20 @@
-# Cartucho — Baixo Nível, Compiladores C e Assemblers
+# Módulo — Baixo Nível, Compiladores C e Assemblers
 
-Especialização modular da `code-craft` para programação em C, seleção de toolchains de compilação C e experimentos ou módulos em Assembly. Assume os princípios universais do `SKILL.md` já ativos (Clean Code integral, zero abreviações crípticas, zero comentários-muleta e padrão POSIX mais moderno por padrão) e concentra-se nos pilares canônicos consolidados desse universo.
+Especialização modular da `code-craft` para programação em C, seleção de toolchains de compilação C e experimentos ou módulos em Assembly. Assume os princípios universais do `SKILL.md` já ativos (Clean Code integral, zero abreviações crípticas, zero comentários redundantes e padrão POSIX mais moderno por padrão) e concentra-se nos pilares canônicos consolidados desse universo.
 
 ## 1. Pilares Canônicos de Compiladores C
 
 Diferente de ferramentas passageiras, o ecossistema C orbita três compiladores canônicos estáveis. Ao sugerir flags, diagnóstico ou ajustes de build, adapte ao compilador alvo sem assumir extensões proprietárias em silêncio:
 
-| Compilador | Driver / CLI                    | Perfil técnico e flags recomendadas                                                                                                                                    |
-| :--------- | :------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Clang**  | `clang` (`clang-cl` no Windows) | Diagnósticos nítidos, suporte nativo de primeira linha no FreeBSD/macOS/Linux e sanitizers maduros (`-std=c17 -Wall -Wextra -Wpedantic -fsanitize=address,undefined`). |
-| **GCC**    | `gcc`                           | Padrão amplo em Linux, MSYS2 e sistemas embarcados; otimizações maduras e cobertura extensa de arquiteturas (`-std=c17 -Wall -Wextra -Wpedantic`).                     |
-| **MSVC**   | `cl`                            | Compilador nativo do ecossistema Windows/Visual Studio (`/std:c17 /W4 /utf-8 /permissive-`, podendo ativar `/fsanitize=address` em depuração).                         |
+| Compilador | Driver / CLI                    | Perfil técnico e flags recomendadas                                                                                                                                              |
+| :--------- | :------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Clang**  | `clang` (`clang-cl` no Windows) | Diagnósticos nítidos, suporte nativo na primeira tentativa linha no FreeBSD/macOS/Linux e sanitizers maduros (`-std=c17 -Wall -Wextra -Wpedantic -fsanitize=address,undefined`). |
+| **GCC**    | `gcc`                           | Padrão amplo em Linux, MSYS2 e sistemas embarcados; otimizações maduras e cobertura extensa de arquiteturas (`-std=c17 -Wall -Wextra -Wpedantic`).                               |
+| **MSVC**   | `cl`                            | Compilador nativo do ecossistema Windows/Visual Studio (`/std:c17 /W4 /utf-8 /permissive-`, podendo ativar `/fsanitize=address` em depuração).                                   |
 
 ### Portabilidade C + POSIX Moderno com Fronteiras Limpas
 
-Escreva código C aderente ao padrão C moderno e às APIs POSIX mais recentes por padrão, sem depender de extensões GNU-C (`typeof` antigo, _statement expressions_, VLAs implícitos) quando o código precisar compilar também em MSVC ou Clang estrito. Sempre que um recurso específico de sistema operacional for indispensável (Win32, `kqueue` no FreeBSD, `epoll`/`io_uring` no Linux), isole a adaptação em funções pequenas atrás de macros de plataforma claras (`#if defined(_WIN32)`, `#if defined(__FreeBSD__)`) mantendo o núcleo do código 100% portável.
+Escreva código C aderente ao padrão C moderno e às APIs POSIX mais recentes por padrão, sem depender de extensões GNU-C (`typeof` antigo, _statement expressions_, VLAs implícitos) quando o código precisar compilar também em MSVC ou Clang restrito. Sempre que um recurso específico de sistema operacional for indispensável (Win32, `kqueue` no FreeBSD, `epoll`/`io_uring` no Linux), isole a adaptação em funções pequenas atrás de macros de plataforma claras (`#if defined(_WIN32)`, `#if defined(__FreeBSD__)`) mantendo o núcleo do código 100% portável.
 
 Exemplo em C com Clean Code integral, tratamento explícito de erro e zero comentários internos:
 
@@ -90,7 +90,7 @@ Antes de escrever qualquer código em Assembly, confirme (ou declare explicitame
 
 - **Arquitetura:** ex.: `x86-64` ou `aarch64`.
 - **Sistema operacional e ABI:** **System V AMD64 ABI** (FreeBSD, Linux, macOS — argumentos inteiros em `rdi`, `rsi`, `rdx`, `rcx`, `r8`, `r9`; retorno em `rax`) vs. **Microsoft x64 ABI** (Windows — argumentos inteiros em `rcx`, `rdx`, `r8`, `r9`, exigindo _shadow space_ de 32 bytes na pilha reservado pelo chamador).
-- **Alinhamento de pilha e registradores preservados:** garanta alinhamento de 16 bytes em `rsp` antes de qualquer `call` (exigido por instruções vetoriais da `libc` e APIs do sistema) e preserve rigorosamente todos os registradores _callee-saved_ da ABI ativa.
+- **Alinhamento de pilha e registradores preservados:** garanta alinhamento de 16 bytes em `rsp` antes de qualquer `call` (exigido por instruções vetoriais da `libc` e APIs do sistema) e preserve fielmente todos os registradores _callee-saved_ da ABI ativa.
 - **Interface de entrada:** defina se o experimento chama `libc` (mais portável entre sistemas operacionais e ideal para linkar com C) ou invoca syscalls diretas do kernel (amarradas ao SO específico, onde números de syscall diferem entre FreeBSD e Linux).
 - **Clean Code em Assembly:** use rótulos descritivos (`sum_loop`, `sum_done`, `parse_error`) em vez de `L1`/`L2`, nomeie constantes de tamanho/syscall/descritor em vez de números mágicos soltos e mantenha prólogo, corpo e epílogo nítidos.
 
@@ -119,7 +119,7 @@ sum_done:
 ## 4. Gotchas Específicos
 
 - **Misturar convenções de chamada (System V vs. Win64):** Passar argumentos em `rdi`/`rsi` num binário Windows ou esquecer o _shadow space_ de 32 bytes na Microsoft x64 ABI provoca falha imediata de execução.
-- **Desalinhar a pilha antes de `call`:** Chamar funções da `libc` (como `printf`) com `rsp` desalinhado fora de múltiplo de 16 bytes dispara falha de segmentação em instruções SSE/AVX.
+- **Desalinhar a pilha antes de `call`:** Chamar funções da `libc` (como `printf`) com `rsp` desalinhado fora de múltiplo de 16 bytes causa falha de segmentação em instruções SSE/AVX.
 - **Reaproveitar números de syscall entre Linux e FreeBSD:** Tabelas e convenções de syscall variam entre kernels; quando a intenção for portabilidade ou aprendizado geral, linke com `libc` ou declare explicitamente o kernel alvo.
 - **Ignorar warnings ou extensões GNU em C:** Compilar sem `-Wall -Wextra -Wpedantic` (ou `/W4` no MSVC) esconde bugs reais de sinal, alinhamento e ponteiros; usar extensões exclusivas de GCC sem aviso quebra o build no MSVC.
 - **Sintaxe misturada em GAS:** Esquecer `.intel_syntax noprefix` faz o GAS interpretar registradores sem `%` como símbolos de memória e inverter a ordem origem/destino dos operandos.

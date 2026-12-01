@@ -1,12 +1,12 @@
 # Guia de Build Portável — Makefile POSIX Moderno
 
-Cartucho de referência da `artifact-workbench` para projetar e gerar arquivos `Makefile` limpos, portáveis e determinísticos em pacotes mantíveis ou coleções compiláveis. Assume os princípios universais do `SKILL.md` já ativos e foca exclusivamente em portabilidade POSIX moderna, Clean Code nas variáveis/receitas, higiene de diretórios e estrutura modular.
+Módulo de referência da `artifact-workbench` para projetar e gerar arquivos `Makefile` limpos, portáveis e determinísticos em pacotes mantíveis ou coleções compiláveis. Assume os princípios universais do `SKILL.md` já ativos e foca exclusivamente em portabilidade POSIX moderna, Clean Code nas variáveis/receitas, higiene de diretórios e estrutura modular.
 
 No pacote final entregue ao usuário, o arquivo gerado deve se chamar sempre **`Makefile`** (exatamente assim, sem nenhuma extensão).
 
 ## 1. Por que POSIX `make` Moderno e Portável
 
-Muitos `Makefile` escritos no Linux usam extensões proprietárias do GNU `make` que quebram imediatamente no FreeBSD `bmake`, no NetBSD `make`, no macOS ou no BusyBox `make`. Para garantir reprodutibilidade em qualquer sistema Unix sob o padrão POSIX mais moderno (sem engessar ano específico), toda receita deve respeitar estes invariantes — salvo quando o usuário pedir explicitamente uma extensão específica de plataforma:
+Muitos `Makefile` escritos no Linux usam extensões proprietárias do GNU `make` que quebram imediatamente no FreeBSD `bmake`, no NetBSD `make`, no macOS ou no BusyBox `make`. Para garantir reprodutibilidade em qualquer sistema Unix sob o padrão POSIX mais moderno (sem fixar ano específico), toda receita deve respeitar estes invariantes — salvo quando o usuário pedir explicitamente uma extensão específica de plataforma:
 
 - **Obrigatório:** iniciar o arquivo com a diretiva `.POSIX:` na primeira linha, usar atribuição simples (`=`) para compatibilidade universal (inclusive com implementações minimalistas como BusyBox `make`), iterar lotes via `for` em `/bin/sh` portável (compatível com `dash`, `sh` do FreeBSD e `sh` do NetBSD) e dobrar o cifrão (`$$variable`) em variáveis de shell dentro das receitas.
 - **Proibido (extensões fora do padrão POSIX):** `$(shell ...)`, condicionais (`ifeq`, `ifneq`, `ifdef`, `ifndef`), blocos `define`, atribuição `:=` (o equivalente padronizado no POSIX moderno é `::=`) e _pattern rules_ com `%`.
@@ -19,7 +19,7 @@ Abaixo estão os quatro blocos que compõem um `Makefile` limpo para compilaçã
 
 ### Cabeçalho e Variáveis de Configuração
 
-Define o padrão POSIX, o motor de compilação (`pdflatex` ou `lualatex`), flags não interativas para evitar travamentos em caso de erro, o diretório temporário que isola arquivos auxiliares (`BUILD_DIRECTORY`), o destino dos artefatos finais (`OUTPUT_DIRECTORY`), a lista de nomes-base sem extensão (`DOCUMENTS`) e, quando houver série homogênea, o diretório da base compartilhada (`SHARED_DIRECTORY`, deixado vazio em documentos independentes).
+Define o padrão POSIX, o motor de compilação (`pdflatex` ou `lualatex`), flags não interativas para evitar bloqueios em caso de erro, o diretório temporário que isola arquivos auxiliares (`BUILD_DIRECTORY`), o destino dos artefatos finais (`OUTPUT_DIRECTORY`), a lista de nomes-base sem extensão (`DOCUMENTS`) e, quando houver série homogênea, o diretório da base compartilhada (`SHARED_DIRECTORY`, deixado vazio em documentos independentes).
 
 ```makefile
 .POSIX:
@@ -98,4 +98,4 @@ O mesmo esqueleto POSIX se adapta facilmente quando o pacote não usa LaTeX:
 - **Colocar extensão no arquivo final:** O arquivo entregue no pacote compilável deve ser sempre `Makefile` puro, nunca `Makefile.txt` ou `Makefile.posix`.
 - **Esquecer os dois pontos finais no `TEXINPUTS`:** Escrever `TEXINPUTS=".:$(SHARED_DIRECTORY)"` sem o `:` final (ou `:$${TEXINPUTS:-}`) sobrescreve os caminhos padrão do TeX e impede o compilador de encontrar pacotes instalados no sistema.
 - **Misturar espaços com TAB nas receitas:** Produz `missing separator` imediato ao rodar `make`.
-- **Pular a validação antes de empacotar:** Sempre valide o `Makefile` gerado seguindo `references/delivery-audit.md` e execute uma rodada real de `make && make clean` no workspace isolado antes de fechar o pacote final.
+- **Pular a validação antes de empacotar:** Sempre valide o `Makefile` gerado seguindo `references/document-audit.md` e execute uma rodada real de `make && make clean` no workspace isolado antes de fechar o pacote final.

@@ -1,15 +1,15 @@
-# Cartucho — I/O Core de Pacotes Compactados e Anexos Opacos
+# Módulo — I/O Core de Pacotes Compactados e Anexos Opacos
 
 Especialização modular da `artifact-workbench` para descoberta real no disco, higiene de sandbox, leitura/escrita UTF-8 segura de `.zip` e família `.tar.*`, sondagem empírica (_probe-first_), extração segura, symlinks, fallback MIME e bundles textuais multi-arquivo. Para rotinas de streaming FFI (`ctypes`) de Zstandard (`.zst`/`.tar.zst`) e LZ4 Frame (`.lz4`/`.tar.lz4`), carregue também `references/archive-codecs.md`.
 
-## 1. Física das Duas Camadas (Disco Real > Prévia Inline) e _Batching_
+## 1. Separação de Camadas de Entrada (Disco Real > Prévia Inline) e _Batching_
 
 Quando o usuário envia um anexo neste ambiente, o conteúdo chega por duas camadas independentes:
 
 - **Camada de prévia inline no chat:** representação reduzida gerada pela plataforma para proteger a janela de contexto. Em `.zip`, aparece apenas um índice `Collection Metadata` (truncado em pacotes grandes); em `.tar.gz`, `.tar.xz`, `.tar.bz2`, `.tar.lzma`, `.tar.br`, `.tar.zst` ou `.tar.lz4`, aparecem bytes brutos ilegíveis.
 - **Camada de disco local no ambiente de execução:** o arquivo original completo, byte a byte, gravado no diretório de trabalho (`.` e `/mnt/data`) desde o momento do upload.
 
-Nunca trate a prévia inline como verdade sobre o que chegou — **inclusive em turnos de análise ou planejamento sem edição, ou quando a skill foi ativada turnos antes durante uma espera**. O primeiro gesto obrigatório diante de qualquer anexo compactado, truncado ou binário é listar o disco local lendo apenas os primeiros 16 _magic bytes_ (sem carregar o arquivo inteiro em RAM) e ordenando do mais recente (`modified_time`) para o mais antigo — combinando essa descoberta com a leitura seletiva dos arquivos-alvo na mesma chamada Python (_batching_) para não desperdiçar orçamento de ferramentas em chamadas picotadas.
+Nunca trate a prévia inline como verdade sobre o que chegou — **inclusive em turnos de análise ou planejamento sem edição, ou quando a skill foi ativada turnos antes durante uma espera**. O primeiro gesto obrigatório diante de qualquer anexo compactado, truncado ou binário é listar o disco local lendo apenas os primeiros 16 _magic bytes_ (sem carregar o arquivo inteiro em RAM) e ordenando do mais recente (`modified_time`) para o mais antigo — combinando essa descoberta com a leitura seletiva dos arquivos-alvo na mesma chamada Python (_batching_) para não desperdiçar orçamento de ferramentas em chamadas fragmentadas.
 
 ```python
 from pathlib import Path
@@ -47,20 +47,20 @@ def list_disk_attachments() -> list[tuple[str, int, float, bytes]]:
 
 ### Higiene de Sandbox (Anti-_Fence Breakout_, `stdout` Compacto e Imports Protegidos)
 
-A interface envolve tanto o código Python enviado quanto o `stdout` retornado em blocos de três crases. Qualquer sequência literal de três crases no código Python (ex.: regex buscando blocos cercados ou strings gerando Markdown) ou no `stdout` (imprimir arquivos `.md` brutos) quebra a cerca da UI e despeja código e saída no chat:
+A interface envolve tanto o código Python enviado quanto o `stdout` retornado em blocos de três crases. Qualquer sequência literal de três crases no código Python (ex.: regex buscando blocos cercados ou strings gerando Markdown) ou no `stdout` (imprimir arquivos `.md` brutos) quebra a cerca da UI e exibe integralmente código e saída no chat:
 
 - **Código Python:** nunca escreva três crases literais — monte cercas dinamicamente com `FENCE = chr(96) * 3`.
 - **`stdout` enxuto e sanitizado:** imprima apenas inventário, contagens, hashes ou recortes curtos, sanitizando crases com `.replace(chr(96), "'")`.
-- **Imports não-stdlib protegidos:** nunca execute `import` seco de biblioteca não-stdlib (`yaml`, `fitz`, `pypdf`, `brotli`, `lxml`, etc.) no topo de scripts — use sempre `importlib.util.find_spec(...)` ou `try...except ImportError` para jamais derrubar o turno com `ModuleNotFoundError`.
+- **Imports não-stdlib protegidos:** nunca execute `import` direto de biblioteca não-stdlib (`yaml`, `fitz`, `pypdf`, `brotli`, `lxml`, etc.) no topo de scripts — use sempre `importlib.util.find_spec(...)` ou `try...except ImportError` para nunca interromper o turno com `ModuleNotFoundError`.
 
-## 2. Formatos de Primeira Classe Validados (Ida e Volta)
+## 2. Formatos Prioritários Validados (Ida e Volta)
 
 Estes formatos são suportados para leitura e escrita determinística com preservação de estrutura e metadados:
 
 | Família / Extensões                                                                           | Motor nativo ou de sistema                                                                                                                                     | Observações técnicas                                                                                                                                                                                                             |
 | :-------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `.zip` e contêineres ZIP (`.epub`, `.docx`, `.xlsx`, `.pptx`, `.odt`, `.whl`, `.jar`, `.apk`) | Escrita preferencial: `zipfile` → `bsdtar -a` → `7z`/`7zz -mcu=on` (CLI `zip` Info-ZIP apenas para ASCII puro ou último recurso); leitura: `zipfile` / `unzip` | Info-ZIP `zip` grava `flag_bits = 0x0` em nomes não-ASCII mesmo sob `LC_ALL=C.UTF-8`, corrompendo acentos entre plataformas; `zipfile` grava automaticamente a flag UTF-8 (`0x800`) em nomes não-ASCII.                          |
-| `.tar`                                                                                        | `tarfile` (`r:` / `w:`) e CLI `tar`                                                                                                                            | Em exportação, se o exportador rejeitar `.tar` cru, aplicar fallback automático para `.tar.gz` e remover o `.tar` rejeitado.                                                                                                     |
+| `.tar`                                                                                        | `tarfile` (`r:` / `w:`) e CLI `tar`                                                                                                                            | Em exportação, se o exportador rejeitar `.tar` sem compressão, aplicar fallback automático para `.tar.gz` e remover o `.tar` rejeitado.                                                                                          |
 | `.tar.gz` / `.tgz` / `.gz`                                                                    | `tarfile` + `gzip` e CLI `gzip`/`gunzip`                                                                                                                       | Fallback universal padrão para entrega TAR comprimida.                                                                                                                                                                           |
 | `.tar.bz2` / `.tbz2` / `.bz2`                                                                 | `tarfile` + `bz2`                                                                                                                                              | Suporte nativo na biblioteca padrão Python.                                                                                                                                                                                      |
 | `.tar.xz` / `.txz` / `.xz`                                                                    | `tarfile` + `lzma` (`FORMAT_XZ`)                                                                                                                               | Melhor taxa de compressão nativa na biblioteca padrão.                                                                                                                                                                           |
@@ -221,26 +221,26 @@ def is_noise_member(member_name: str) -> bool:
     return any(segment in NOISE_DIRECTORY_NAMES for segment in path_segments)
 ```
 
-### Extração Segura, Symlinks e Edição Cirúrgica
+### Extração Segura, Symlinks e Edição Pontual
 
 - **Inspeção sem extração desnecessária (preferencial):** para apenas ler, buscar ou auditar arquivos em `.zip` ou `.tar.*`, leia os membros diretamente em memória (`zip_archive.read` / `tar_archive.extractfile`) em vez de descompactar tudo no disco — mais rápido e imune a ruído de permissões e links.
 - **Extração segura e cuidado com symlinks:** quando precisar extrair para um workspace temporário isolado, valide cada caminho contra _path traversal_ (`../` ou raiz absoluta) e use `extractall(destination_directory, filter="data")` no TAR; lembre-se de que `filter="data"` bloqueia ou altera symlinks que apontem para fora da árvore (comuns em repositórios de _dotfiles_), então, ao editar pacotes com symlinks legítimos, prefira reconstruir o TAR preservando `TarInfo` em memória ou copiando membros intocados direto do `TarFile` original.
-- **Preservação cirúrgica:** ao alterar apenas parte de um pacote, preserve ordem das entradas, permissões (`mode`), finais de linha (`LF` vs. `CRLF`), symlinks e integridade byte a byte de todos os arquivos intocados — validando depois com `references/delivery-audit.md`.
-- **Fallback automático para `.tar` cru na exportação:** quando o usuário solicitar entrega em `.tar` sem compressão e o exportador do ambiente rejeitar o tipo MIME (`application/octet-stream`), reempacote a mesma árvore exata em **`.tar.gz`**, **remova o `.tar` cru rejeitado** do diretório de saída para não poluir ou travar o exportador e informe a troca transparentemente no relato final.
+- **Preservação pontual:** ao alterar apenas parte de um pacote, preserve ordem das entradas, permissões (`mode`), finais de linha (`LF` vs. `CRLF`), symlinks e integridade byte a byte de todos os arquivos intocados — validando depois com `references/package-audit.md`.
+- **Fallback automático para `.tar` sem compressão na exportação:** quando o usuário solicitar entrega em `.tar` sem compressão e o exportador do ambiente rejeitar o tipo MIME (`application/octet-stream`), reempacote a mesma árvore exata em **`.tar.gz`**, **remova o `.tar` sem compressão rejeitado** do diretório de saída para não poluir ou bloquear o exportador e informe a troca transparentemente no relato final.
 
 ## 5. Bundles Textuais Multi-Arquivo Concatenados
 
-Além dos pacotes binários/estruturados de primeira classe, o usuário pode enviar (ou solicitar) **bundles textuais concatenados** — arquivos em texto puro (`.txt`, `.md`, `.xml` ou similares) que agregam múltiplos arquivos de um repositório usando cabeçalhos de caminho, separadores visuais ou tags delimitadoras voltados para leitura direta em janela de contexto.
+Além dos pacotes binários/estruturados na primeira tentativa classe, o usuário pode enviar (ou solicitar) **bundles textuais concatenados** — arquivos em texto puro (`.txt`, `.md`, `.xml` ou similares) que agregam múltiplos arquivos de um repositório usando cabeçalhos de caminho, separadores visuais ou tags delimitadoras voltados para leitura direta em janela de contexto.
 
-- **Na leitura:** trate como coleção estruturada normal — detecte o padrão delimitador real no arquivo em disco, parseie silenciosamente os caminhos e conteúdos sem despejá-los no chat e reconstrua uma árvore temporária no workspace se precisar rodar análise ou gerar _diff_.
-- **Na entrega:** mantenha `.zip` e a família `.tar.*` como cidadãos de primeira classe para ida e volta fiel (pois preservam permissões, binários, symlinks e finais de linha exatos), gerando bundle textual concatenado apenas quando o usuário pedir explicitamente esse tipo de saída.
+- **Na leitura:** trate como coleção estruturada normal — detecte o padrão delimitador real no arquivo em disco, parseie silenciosamente os caminhos e conteúdos sem exibi-los integralmente no chat e reconstrua uma árvore temporária no workspace se precisar rodar análise ou gerar _diff_.
+- **Na entrega:** mantenha `.zip` e a família `.tar.*` como formatos prioritários para ida e volta fiel (pois preservam permissões, binários, symlinks e finais de linha exatos), gerando bundle textual concatenado apenas quando o usuário pedir explicitamente esse tipo de saída.
 
 ## 6. Gotchas Específicos
 
 - **Carregar arquivo gigante em RAM só para checar cabeçalho:** Chamar `read_bytes()[:16]` em pacotes de dezenas ou centenas de MB desperdiça memória; abra em modo binário e leia apenas `file_handle.read(16)`.
 - **Acreditar no `Collection Metadata` sem checar o disco (ou após turnos de espera):** Ver a lista truncada de um `.zip` na conversa e assumir que o conteúdo não chegou — mesmo em turnos de análise/planejamento — quando o pacote completo já está gravado em `.` e `/mnt/data`.
-- **Picotar inspeções e queimar o orçamento de ferramentas:** Abrir um `.zip` em 5–6 chamadas Python separadas para ler um arquivo por vez costuma esgotar o limite de ferramentas antes da edição e auditoria; consolide sondagem + leituras seletivas em 1–2 chamadas.
+- **Fragmentar inspeções e esgotar o orçamento de chamadas:** Abrir um `.zip` em 5–6 chamadas Python separadas para ler um arquivo por vez costuma esgotar o limite de ferramentas antes da edição e auditoria; consolide sondagem + leituras seletivas em 1–2 chamadas.
 - **Gravar ZIP com nomes não-ASCII via Info-ZIP (`zip`):** O binário `zip` do sistema pode gravar `flag_bits = 0x0` em nomes acentuados mesmo sob `LC_ALL=C.UTF-8`, corrompendo nomes na extração multiplataforma; prefira `zipfile`, `bsdtar -a` ou `7z -mcu=on` para escrita.
-- **Esquecer o `.tar` rejeitado no diretório de saída:** Após converter `.tar` → `.tar.gz` por bloqueio MIME, apague o `.tar` cru antes de encerrar o turno para não disparar nova falha de exportação.
+- **Esquecer o `.tar` rejeitado no diretório de saída:** Após converter `.tar` → `.tar.gz` por bloqueio MIME, apague o `.tar` sem compressão antes de encerrar o turno para não causar nova falha de exportação.
 - **Confiar apenas na extensão do arquivo ou varrer `.git/` sem filtro:** Inspecione _magic bytes_ primeiro e ignore diretórios de ruído (`.git/`, `node_modules/`, `__pycache__`) ao explorar pacotes de repositórios.
-- **Alterar permissões, symlinks ou quebras de linha de arquivos intocados:** Reescrever um pacote trocando `CRLF ↔ LF` ou perdendo links gera ruído no `git diff` do usuário; valide sempre o artefato final com `references/delivery-audit.md`.
+- **Alterar permissões, symlinks ou quebras de linha de arquivos intocados:** Reescrever um pacote trocando `CRLF ↔ LF` ou perdendo links gera ruído no `git diff` do usuário; valide sempre o artefato final com `references/package-audit.md`.

@@ -1,8 +1,8 @@
-# Cartucho — Auditoria de Documentos, Compilação LaTeX, `Makefile` e PDF
+# Módulo — Auditoria de Documentos, Compilação LaTeX, `Makefile` e PDF
 
 Especialização modular da `artifact-workbench` para auditar artefatos compilados e de build: logs LaTeX (`.log`), conformidade POSIX moderna de `Makefile`, integridade estrutural e geométrica de PDFs (páginas vazias/órfãs, referências `??`, margens) e varredura recursiva de entregas. Utiliza `AuditReport`, `audit_zip`, `audit_tar` e `is_tar_archive` definidos em `references/package-audit.md`.
 
-## 4. Logs LaTeX e Conformidade POSIX de `Makefile`
+## 1. Logs LaTeX e Conformidade POSIX de `Makefile`
 
 ### Auditoria de `.log` (Compilação LaTeX)
 
@@ -97,7 +97,7 @@ def audit_makefile(makefile_path: Path, report: AuditReport) -> None:
         report.add_info(makefile_label, "Makefile compativel com POSIX portavel (checagem estatica)")
 ```
 
-## 5. Checagem Estrutural e Geométrica de PDF
+## 2. Checagem Estrutural e Geométrica de PDF
 
 Usa `PyMuPDF` (`fitz`) quando disponível ou cai automaticamente para `pypdf`. Confere páginas completamente vazias (zero texto e zero imagem → `[FAIL]`), páginas possivelmente órfãs com texto abaixo de `minimum_characters` sem imagens (`[WARN]`), dimensões de página mistas (`[WARN]`) e ocorrências de `??` (`[WARN]` contextual, para diferenciar referências quebradas de operadores de código).
 
@@ -183,7 +183,7 @@ def audit_pdf(pdf_path: Path, report: AuditReport, minimum_characters: int = 120
     )
 ```
 
-## 6. Varredura Recursiva de Entregas
+## 3. Varredura Recursiva de Entregas
 
 Percorre arquivos soltos ou diretórios prontos para empacotamento, validando tamanho não nulo, alertando sobre `.log` ou intermediários vazados no diretório e despachando cada arquivo para o auditor correspondente (ZIP, família TAR, PDF, log LaTeX ou `Makefile`).
 
@@ -234,7 +234,7 @@ def audit_path(target_path: Path, report: AuditReport, minimum_characters: int =
         report.add_info(str(target_path), f"arquivo presente ({target_path.stat().st_size} bytes)")
 ```
 
-## 7. Gotchas Específicos de Documentos e Build
+## 4. Gotchas Específicos de Documentos e Build
 
 - **Tratar `??` em documentação técnica como erro automático:** Operadores de coalescência nula (`??` em C#, TypeScript, PHP) aparecem no texto do PDF; confirme sempre no contexto ou no `.log` do LaTeX antes de reprovar.
 - **Confundir `OK` programático com revisão visual ou de runtime:** Mesmo com zero `FAIL` e zero `WARN`, colisões sutis de figuras, quebras de tabela, contraste ou execução em interpretadores locais ausentes do sandbox só são confirmados no ambiente real — declare essa fronteira com clareza ao usuário.

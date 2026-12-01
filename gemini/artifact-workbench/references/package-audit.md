@@ -1,13 +1,13 @@
-# Cartucho — Auditoria de Pacotes (ZIP e Família TAR)
+# Módulo — Auditoria de Pacotes (ZIP e Família TAR)
 
-Especialização modular da `artifact-workbench` para auditar programaticamente pacotes compactados (`.zip`, `.tar`, `.tar.gz`/`.tgz`, `.tar.bz2`/`.tbz2`, `.tar.xz`/`.txz`, `.tar.lzma`/`.tlz`, `.tar.br`, `.tar.zst`/`.tzst`, `.tar.lz4`): CRC, flag UTF-8 `0x800`, segurança contra _path traversal_ e symlinks inseguros, lixo de build, permissões Unix e preservação byte a byte dos arquivos intocados. Para auditoria de `.log` LaTeX, `Makefile` POSIX, PDF e varredura recursiva de pastas de build, carregue também `references/document-audit.md`.
+Especialização modular da `artifact-workbench` para auditar programaticamente pacotes compactados (`.zip`, `.tar`, `.tar.gz`/`.tgz`, `.tar.bz2`/`.tbz2`, `.tar.xz`/`.txz`, `.tar.lzma`/`.tlz`, `.tar.br`, `.tar.zst`/`.tzst`, `.tar.lz4`): CRC, flag UTF-8 `0x800`, segurança contra _path traversal_ e symlinks inseguros, arquivos temporários de build, permissões Unix e preservação byte a byte dos arquivos intocados. Para auditoria de `.log` LaTeX, `Makefile` POSIX, PDF e varredura recursiva de pastas de build, carregue também `references/document-audit.md`.
 
 ## 1. Filosofia e Níveis de Severidade
 
 "Compilou sem erro" ou "empacotou sem exceção" não prova que a entrega está íntegra. A auditoria separa o diagnóstico em três níveis claros e distingue sempre **checagem programática** de **conferência visual ou de runtime no ambiente alvo**:
 
-- **`[FAIL]` (bloqueante):** corrupção de ZIP (`testzip()`) ou stream/cabeçalho inválido na família TAR, caminho ou destino de symlink/hardlink inseguro (`..`, raiz absoluta ou letra de drive), arquivo vazio novo ou truncado (0 bytes, poupando arquivos legítimos já vazios no original como `__init__.py` ou `.gitkeep`), nomes não-ASCII sem flag UTF-8 em ZIP, arquivo original desaparecido ou divergência não solicitada de conteúdo/permissão fora do escopo durante reempacotamento cirúrgico, erro fatal (`! `) ou referência indefinida em log LaTeX, extensão não-POSIX em `Makefile` (`$(shell ...)`, `ifeq`, `define`, `:=`, _pattern rule_ `%`) ou página totalmente vazia em PDF.
-- **`[WARN]` (alerta para revisão):** lixo/intermediários de build presentes em pasta ou pacote, `Overfull \hbox` abaixo de `15pt` ou `Overfull \vbox`, ocorrência de `??` no texto extraído do PDF (pode ser referência quebrada ou operador legítimo de linguagens como C#/JS), página possivelmente órfã (pouco texto e sem imagens), dimensões de página mistas, ausência de `.POSIX:` no topo do `Makefile` ou uso de operadores POSIX modernos (`+=`, `?=`, `::=`, `!=`) que podem falhar em `make` legado/BusyBox.
+- **`[FAIL]` (bloqueante):** corrupção de ZIP (`testzip()`) ou stream/cabeçalho inválido na família TAR, caminho ou destino de symlink/hardlink inseguro (`..`, raiz absoluta ou letra de drive), arquivo vazio novo ou truncado (0 bytes, poupando arquivos legítimos já vazios no original como `__init__.py` ou `.gitkeep`), nomes não-ASCII sem flag UTF-8 em ZIP, arquivo original desaparecido ou divergência não solicitada de conteúdo/permissão fora do escopo durante reempacotamento seletivo, erro fatal (`! `) ou referência indefinida em log LaTeX, extensão não-POSIX em `Makefile` (`$(shell ...)`, `ifeq`, `define`, `:=`, _pattern rule_ `%`) ou página totalmente vazia em PDF.
+- **`[WARN]` (alerta para revisão):** arquivos temporários/intermediários de build presentes em pasta ou pacote, `Overfull \hbox` abaixo de `15pt` ou `Overfull \vbox`, ocorrência de `??` no texto extraído do PDF (pode ser referência quebrada ou operador legítimo de linguagens como C#/JS), página possivelmente órfã (pouco texto e sem imagens), dimensões de página mistas, ausência de `.POSIX:` no topo do `Makefile` ou uso de operadores POSIX modernos (`+=`, `?=`, `::=`, `!=`) que podem falhar em `make` legado/BusyBox.
 - **`[OK]` (confirmado):** integridade estrutural verificada no recorte auditado, sempre anotando quando o acabamento visual do PDF ou a execução em runtime externo ainda depende de conferência humana.
 
 Execute as verificações pertinentes em um script temporário no workspace isolado (removido antes do empacotamento), combinando apenas os módulos aplicáveis aos formatos da entrega.
@@ -204,7 +204,7 @@ def audit_zip(
 
 ### Auditoria da Família TAR (`.tar`, `.tar.gz`/`.tgz`, `.tar.bz2`/`.tbz2`, `.tar.xz`/`.txz`, `.tar.lzma`/`.tlz`, `.tar.br`, `.tar.zst`/`.tzst`, `.tar.lz4`)
 
-Abre o pacote pela camada real de descompressão — passando **`opener=open_tar_any`** de `references/archive-io.md` para cobrir toda a família, ou usando o fallback embutido abaixo para `.tar`, `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.lzma`/`.tlz` e `.tar.br` (alertando explicitamente caso `.tar.zst`/`.tar.lz4` seja auditado sem `opener=open_tar_any`). Lê integralmente cada arquivo regular para provar que o stream não está truncado, distingue a semântica de symlinks (relativos ao diretório-pai do membro) de hardlinks (sempre relativos à raiz do arquivo TAR), detecta arquivos vazios novos/truncados, lixo vazado, arquivos desaparecidos (`expected_removed`) e preservação byte a byte e de permissões dos demais itens (`original_hashes`, `original_modes` e `expected_changed`).
+Abre o pacote pela camada real de descompressão — passando **`opener=open_tar_any`** de `references/archive-core.md` (com `references/archive-codecs.md` para `.zst`/`.lz4`) para cobrir toda a família, ou usando o fallback embutido abaixo para `.tar`, `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.lzma`/`.tlz` e `.tar.br` (alertando explicitamente caso `.tar.zst`/`.tar.lz4` seja auditado sem `opener=open_tar_any`). Lê integralmente cada arquivo regular para provar que o stream não está truncado, distingue a semântica de symlinks (relativos ao diretório-pai do membro) de hardlinks (sempre relativos à raiz do arquivo TAR), detecta arquivos vazios novos/truncados, arquivos temporários remanescentes, arquivos desaparecidos (`expected_removed`) e preservação byte a byte e de permissões dos demais itens (`original_hashes`, `original_modes` e `expected_changed`).
 
 ```python
 import io
@@ -235,7 +235,7 @@ def _open_tar_default(archive_path: Path) -> tarfile.TarFile:
         decompressed_bytes = brotli.decompress(archive_path.read_bytes())
         return tarfile.open(fileobj=io.BytesIO(decompressed_bytes), mode="r:")
     if lowercase_name.endswith((".tar.zst", ".tzst", ".tar.lz4")):
-        raise ValueError("passe opener=open_tar_any (de references/archive-io.md) para auditar .tar.zst/.tar.lz4")
+        raise ValueError("passe opener=open_tar_any (de references/archive-core.md + references/archive-codecs.md) para auditar .tar.zst/.tar.lz4")
     return tarfile.open(archive_path, "r:*")
 
 
@@ -344,5 +344,5 @@ def audit_tar(
 ## 4. Gotchas Específicos de Pacotes
 
 - **Auditar só os arquivos temporários e esquecer o exportado final:** Rode a auditoria sobre o artefato efetivamente entregue (inclusive o `.zip` ou `.tar.*` final já fechado), confirmando nomes exatos, ausência de arquivos perdidos ou extras e preservação byte a byte, de permissões e de symlinks dos arquivos intocados.
-- **Esquecer `opener=open_tar_any` em `.tar.zst`/`.tar.lz4`:** Quando auditar pacotes Zstd ou LZ4, importe `open_tar_any` de `references/archive-io.md` e passe-o via `opener=` em `audit_tar()` ou `tar_opener=` em `audit_path()`.
+- **Esquecer `opener=open_tar_any` em `.tar.zst`/`.tar.lz4`:** Quando auditar pacotes Zstd ou LZ4, importe `open_tar_any` de `references/archive-core.md` (com `references/archive-codecs.md` para `.zst`/`.lz4`) e passe-o via `opener=` em `audit_tar()` ou `tar_opener=` em `audit_path()`.
 - **Vazar o próprio script de auditoria no pacote:** Se montar um script temporário em Python no workspace para rodar essas checagens, mantenha-o fora da pasta empacotada para entrega.
