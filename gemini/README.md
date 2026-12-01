@@ -14,7 +14,7 @@
 
 ## 🌐 Camada 0 — Pré-Prompt Global ([`PROMPT.md`](./PROMPT.md))
 
-O arquivo [`PROMPT.md`](./PROMPT.md) reúne **6 blocos modulares autocontidos** para adicionar item por item em **Suas instruções para o Gemini (`+ Adicionar`)**. Ele fixa exclusivamente **regras de ambiente de execução e ergonomia** (disco real acima de `Collection Metadata`, higiene anti-_fence breakout_ com `chr(96) * 3`, _probe-first_ para imports não-stdlib, ativação automática multi-skill e carregamento de módulos) — mantendo **100% opcionais** todas as preferências de estilo, brevidade ou linguagem governadas pelas skills.
+O arquivo [`PROMPT.md`](./PROMPT.md) reúne **6 blocos modulares autocontidos** para adicionar item por item em **Suas instruções para o Gemini (`+ Adicionar`)**. Ele fixa exclusivamente **regras de ambiente de execução e ergonomia** (verificação de runtime Python com contingência sem sandbox, disco real acima de `Collection Metadata`, higiene anti-_fence breakout_ com `chr(96) * 3`, _batching_ em 2 fases, continuidade pós-expansão e isolamento de módulos em _pipe_) — mantendo **100% opcionais** todas as preferências de estilo, brevidade ou linguagem governadas pelas skills.
 
 ---
 
