@@ -31,7 +31,7 @@ Essas diretrizes são de aplicação obrigatória para qualquer modificação ou
     - `~/.local/share/<ferramenta>/` para dados persistentes.
 - NUNCA polua a raiz de `$HOME` com diretórios fora do padrão.
 
-## 4. Progressive Disclosure para Skills de IA (`agents/skills/`)
+## 4. Progressive Disclosure para Skills de IA (`agents/skills/` & `gemini/`)
 
 - Toda nova skill portátil para IA DEVE conter:
     - Cabeçalho `YAML Frontmatter` conciso (`name` idêntico ao diretório e `description` rica para ativação sob demanda).

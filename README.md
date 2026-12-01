@@ -54,8 +54,11 @@ flowchart TD
         SK["🧠 Portable AI Agents (19 Skills & 4 Rules)"]
     end
 
+    GW["✨ Gemini Web Skills (7 Skills Modulares em gemini/)"]
+
     PR_REPO --> SYNC
     SYNC -->|"Symlinks (dotfiles) + Cópia adaptativa (GTK/Cursor)"| TARGETS
+    PR_REPO -.->|"Catálogo versionado (Núcleo + Cartuchos)"| GW
 ```
 
 ---
@@ -80,7 +83,8 @@ Diferente do **Setup** (que exige `sudo`/`root` para instalar pacotes no sistema
 - **[`terminals/`](terminals/README.md)** — **Emuladores & Multiplexadores:** Foot, XTerm, Konsole, Windows Terminal, Tmux, Zellij e Terminfo (os runtimes de shells alternativos pertencem ao Universal Shell).
 - **[`tools/`](tools/README.md)** — **Formatadores & Linters Globais:** `.clang-format`, `.editorconfig`, `.prettierrc`, `.stylua.toml`, `clangd.yaml`, `ruff.toml` e configurações Mermaid.
 - **[`browsers/`](browsers/README.md)** — **Navegadores:** Ajustes e perfis de navegadores (Firefox e Chromium).
-- **[`agents/`](agents/README.md)** — **Artefatos de IA (Skills & Rules):** Catálogo de skills cognitivas e regras canônicas transversais para Google Antigravity/Gemini com sincronização automatizada.
+- **[`agents/`](agents/README.md)** — **Artefatos de IA Locais (Skills & Rules):** Catálogo de 19 skills cognitivas e 4 regras canônicas transversais para Google Antigravity/Gemini CLI com sincronização automatizada em `~/.gemini/config/`.
+- **[`gemini/`](gemini/README.md)** — **Gemini Web Skills (Núcleo + Cartuchos):** Catálogo versionado de 7 skills componíveis (`SKILL.md` + `references/`) projetadas para o ambiente Gemini Web.
 - **[`.scripts/audit/`](.scripts/audit/README.md)** — Suíte de validação estática de integridade, formatos e links.
 - **[`docs/`](docs/README.md)** — Documentação técnica completa da estação de trabalho e arquitetura.
 

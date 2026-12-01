@@ -79,7 +79,7 @@ def main():
 
     repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
     skills_dirs = []
-    for cand in ("agents/skills", ".agents/skills", "skills"):
+    for cand in ("agents/skills", ".agents/skills", "gemini", "skills"):
         target_candidate = os.path.join(repo_root, cand)
         if os.path.isdir(target_candidate):
             skills_dirs.append(target_candidate)

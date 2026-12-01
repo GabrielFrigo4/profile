@@ -23,6 +23,7 @@ Antes de criar qualquer arquivo, posicione-o na pasta correta:
 | **Linters & Tools**   | `tools/`     | Arquivos de configuração globais de formatação e LSP.    | `.clang-format`, `.prettierrc`, `.stylua.toml` |
 | **Navegadores**       | `browsers/`  | Ajustes de navegadores no host.                          | Firefox Wayland e clipboard                    |
 | **Habilidades de IA** | `agents/`    | Skills portáteis (`skills/`) e rules (`rules/`) globais. | `SKILL.md` com YAML Frontmatter                |
+| **Gemini Web Skills** | `gemini/`    | Skills componíveis do Gemini Web (Núcleo + Cartuchos).   | `SKILL.md` + `references/` (fora do sync XDG)  |
 | **Sincronização**     | `core/`      | Scripts em shell para orquestrar e sincronizar dotfiles. | `core/sync.sh`, `sh profile.sh sync`           |
 | **Documentação**      | `docs/`      | Manuais de arquitetura e integração do ecossistema.      | `ARCHITECTURE.md`, `PROFILE.md`, `VAULT.md`    |
 
@@ -37,7 +38,7 @@ Antes de criar qualquer arquivo, posicione-o na pasta correta:
 3. **Conformidade XDG:**
     - Todos os destinos devem seguir a especificação XDG Base Directory (`~/.config/`).
 4. **README em Domínios Principais:**
-    - Todo diretório de domínio (`editors/`, `terminals/`, `tools/`, `browsers/`, `agents/`, `docs/`) DEVE conter um `README.md` conciso com catálogo de arquivos e instruções de sincronização.
+    - Todo diretório de domínio (`editors/`, `terminals/`, `tools/`, `browsers/`, `agents/`, `gemini/`, `docs/`) DEVE conter um `README.md` conciso com catálogo de arquivos e instruções de sincronização ou uso.
 
 ---
 

@@ -12,8 +12,9 @@ O repositório **[Profile](https://github.com/GabrielFrigo4/profile)** é o sant
 
 1. **[`desktop/`](../desktop/):** Templates adaptativos GTK 3/4 (light/dark por DE), CSS com preservação de cantos arredondados CSD e atalhos `.desktop` em [`desktop/applications/`](../desktop/applications/) sincronizados para `~/.local/share/applications/`.
 2. **[`editors/`](../editors/README.md), [`terminals/`](../terminals/README.md), [`tools/`](../tools/README.md):** Arquivos declarativos puros (`settings.json`, `.clang-format`, `.stylua.toml`, `foot.ini`).
-3. **[`agents/`](../agents/README.md):** Runbooks de IA (`skills/`) e regras transversais de governança (`rules/`) para assistentes autônomos.
-4. **[`profile.sh`](../profile.sh):** Interface unificada de componente para sincronização atômica (`profile.sh sync`), testes e auditoria.
+3. **[`agents/`](../agents/README.md):** Runbooks de IA (`skills/`) e regras transversais de governança (`rules/`) sincronizados em `~/.gemini/config/` para assistentes locais.
+4. **[`gemini/`](../gemini/README.md):** Catálogo versionado de 7 skills componíveis (Núcleo + Cartuchos) projetadas para o Gemini Web.
+5. **[`profile.sh`](../profile.sh):** Interface unificada de componente para sincronização atômica (`profile.sh sync`), testes e auditoria.
 
 ---
 
