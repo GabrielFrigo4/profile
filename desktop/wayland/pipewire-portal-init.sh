@@ -244,6 +244,8 @@ _ensure_xdg_portals() {
 ### ================================
 _main() {
 	_discover_wayland_session
+	[ -n "${WAYLAND_DISPLAY:-}" ] || return 0
+	command -v systemctl > "/dev/null" 2>&1 && systemctl --user is-active --quiet pipewire.service 2> "/dev/null" && return 0
 	_purge_orphan_portals
 	_ensure_pipewire_stack "${1:-}"
 	_ensure_xdg_portals

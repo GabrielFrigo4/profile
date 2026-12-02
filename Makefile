@@ -7,7 +7,7 @@ MAKEFLAGS += --no-print-directory -s
 # Makefile: Profile Dotfiles
 # ----------------------------------------------------------------
 
-.PHONY: help hooks audit sync test format prettier fix-banners ci clean
+.PHONY: help hooks audit sync sync-editors test format prettier fix-banners ci clean
 
 ### ================================
 ### HELP & DOCUMENTATION
@@ -22,6 +22,7 @@ help:
 	cmd "hooks"          "Configura e aplica permissões canônicas em .githooks"; \
 	sec "Sincronização & Instalação:"; \
 	cmd "sync"           "Sincroniza dotfiles, editores e skills no sistema"; \
+	cmd "sync-editors"   "Gera settings.json de VS Code/VSCodium/Antigravity a partir de common/"; \
 	sec "Qualidade & Auditoria:"; \
 	cmd "test"           "Valida sintaxe POSIX dos scripts utilitários"; \
 	cmd "audit"          "Executa auditoria estática completa (JSON/YAML/TOML/links)"; \
@@ -51,9 +52,15 @@ audit:
 sync:
 	sh profile.sh sync
 
+sync-editors:
+	python3 editors/sync-settings.py
+	echo "  ✅ Editores sincronizados a partir de editors/common/settings.json"
+
 test:
 	echo "🧪 Validando sintaxe POSIX dos scripts..."
 	find . -name "*.sh" -not -path "*/Open Source/*" -not -path "*/OSS/*" -not -path "*/.git/*" -exec sh -n {} +
+	echo "🧩 Verificando paridade de editors/*/settings.json com editors/common/settings.json..."
+	python3 editors/sync-settings.py --check
 	echo "🎨 Verificando conformidade GTK 3/4 e limpeza de temas legados..."
 	test ! -e desktop/themes/Emacs-Doom-Dark
 	test ! -f editors/emacs/emacs.desktop
