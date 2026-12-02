@@ -31,6 +31,10 @@ Essas diretrizes são de aplicação obrigatória para qualquer modificação ou
     - `~/.local/share/<ferramenta>/` para dados persistentes.
 - NUNCA polua a raiz de `$HOME` com diretórios fora do padrão.
 
+## 3a. Decisões Arquiteturais Intencionais
+
+- **`files.watcherExclude: { "**/*": true }` Multi-SO:** É proibido substituir `{"**/*": true}` por listas parciais de exclusão (`node_modules`, `build`, `target`) nos `settings.json` de VS Code, VSCodium e Antigravity. A desativação total dos _watchers_ é intencional para estabilidade no FreeBSD, imunidade à explosão de descritores e por o Parcel watcher do editor não respeitar `.gitignore` nativamente.
+
 ## 4. Progressive Disclosure para Skills de IA (`agents/skills/` & `gemini/`)
 
 - Toda nova skill portátil para IA DEVE conter:

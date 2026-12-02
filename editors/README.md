@@ -38,6 +38,9 @@ sh profile.sh extensions install
 
 Copie o conteúdo do `settings.json` desejado diretamente para o diretório correspondente do seu sistema operacional.
 
+> [!NOTE]
+> **Decisão Intencional — `"files.watcherExclude": { "**/*": true }`:** Os `settings.json` de VS Code, VSCodium e Antigravity desabilitam _file watchers_ de disco globalmente de forma deliberada em todas as plataformas. Isso evita listas manuais infinitas de diretórios de build por linguagem (`target/`, `build/`, `node_modules/`), contorna a limitação do Parcel watcher do editor que ignora `.gitignore` e garante estabilidade no FreeBSD (`kqueue` / limites de descritores).
+
 ### 3. Configurações Standalone de Terminal (Emacs & Vim)
 
 Copie [`lite.el`](emacs/lite.el) para `~/.emacs` ou [`lite.vim`](vim/lite.vim) para `~/.vimrc` em ambientes onde você deseja um editor leve sem dependências de plugins externos.
