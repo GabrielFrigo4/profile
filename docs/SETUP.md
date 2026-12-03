@@ -8,7 +8,7 @@
 
 O repositório **[Setup](https://github.com/GabrielFrigo4/setup)** é o pilar de infraestrutura do sistema hospedeiro (_Clean Host_). Ele é responsável por todas as tarefas que exigem **privilégios administrativos (`root` / `sudo` / `doas` / Admin)**:
 
-- Instalação e atualização de pacotes do sistema via `dnf`, `apt`, `pkg` e `winget`.
+- Instalação e atualização de pacotes do sistema via `dnf`, `apt`, `pkg`, `pkg_add`, `pkgin`, `pacman`, `apk`, `zypper`, `xbps-install`, `brew`, `winget` e `scoop`.
 - Configuração de drivers de hardware, subsistema de som, aceleração gráfica e Wayland.
 - Provisionamento de subsistemas de containers (**Incus**, **Podman**, **Docker**) e **FreeBSD Jails**.
 - Automações de inicialização do kernel, sysctl e storage ZFS.

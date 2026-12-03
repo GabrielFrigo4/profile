@@ -6,7 +6,7 @@
 
 ## 🎯 Finalidade
 
-Este diretório provê uma configuração minimalista, rápida e autocontida para o **GNU Emacs**, focada em inicialização instantânea, edição de texto eficiente e compatibilidade multiplataforma (Linux, FreeBSD, macOS e Windows).
+Este diretório provê uma configuração minimalista, rápida e autocontida para o **GNU Emacs**, focada em inicialização instantânea, edição de texto eficiente e compatibilidade multiplataforma (Linux, FreeBSD, OpenBSD, NetBSD, macOS e Windows).
 
 ---
 

@@ -10,7 +10,7 @@ Sempre que um script de setup, configuração de Git ou ferramenta de terminal p
 
 O Vault deve ser clonado e posicionado no caminho canônico XDG:
 
-### UNIX (Linux, FreeBSD, macOS, MSYS2)
+### UNIX (Linux, BSDs, macOS, MSYS2)
 
 ```sh
 git clone "https://github.com/GabrielFrigo4/vault" "${HOME}/.local/share/vault"
