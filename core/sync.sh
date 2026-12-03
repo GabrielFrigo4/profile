@@ -42,7 +42,7 @@ _profile_item() {
 	if [ "${_action_mode}" = "pull" ]; then
 		{ [ ! -e "${_target_path}" ] || [ -L "${_target_path}" ]; } && return 0
 		if [ -d "${_source_path}" ] && [ -d "${_target_path}" ]; then
-			! diff -rq "${_source_path}" "${_target_path}" > "/dev/null" 2>&1 && { [ "${_is_dry_run}" -eq 1 ] && _ui_sub "[DRY-RUN PULL] ${_target_path} -> ${_source_path}" || { cp -rf "${_target_path}/." "${_source_path}/"; _ui_ok "[RECONCILED-DIR] ${_source_path} <- ${_target_path}"; }; }
+			! diff -rq "${_source_path}" "${_target_path}" > "/dev/null" 2>&1 && { [ "${_is_dry_run}" -eq 1 ] && _ui_sub "[DRY-RUN PULL] ${_target_path} -> ${_source_path}" || { cp -Rf "${_target_path}/." "${_source_path}/"; _ui_ok "[RECONCILED-DIR] ${_source_path} <- ${_target_path}"; }; }
 			return 0
 		fi
 		if [ -f "${_source_path}" ] && [ -f "${_target_path}" ]; then
@@ -72,7 +72,7 @@ _profile_item() {
 	fi
 
 	if [ "${_copy_only}" -eq 1 ]; then
-		cp -rf "${_source_path}" "${_target_path}"
+		cp -Rf "${_source_path}" "${_target_path}"
 		[ -f "${_target_path}" ] && chmod 0644 "${_target_path}" 2> "/dev/null" || true
 		_ui_ok "[COPY] ${_target_path}"
 		return 0
@@ -82,7 +82,7 @@ _profile_item() {
 	if ln -sf "${_source_path}" "${_target_path}" 2> "/dev/null"; then
 		_ui_ok "[LINK] ${_target_path}"
 	else
-		cp -rf "${_source_path}" "${_target_path}"
+		cp -Rf "${_source_path}" "${_target_path}"
 		_ui_warn "[COPY] ${_target_path} (Modo de Desenvolvedor desativado)"
 	fi
 }
@@ -212,9 +212,7 @@ _profile_sync() {
 	_sync_copy "editors/vscode/settings.json" "${_editor_dir}/Code/User/settings.json"
 	[ "${_os_type}" != "Darwin" ] && [ "${_is_windows}" -eq 0 ] && _sync_copy "editors/vscode/settings.json" "${_config_dir}/Code - OSS/User/settings.json"
 	_sync_copy "editors/vscodium/settings.json" "${_editor_dir}/VSCodium/User/settings.json" && _sync_copy "editors/antigravity/settings.json" "${_editor_dir}/Antigravity/User/settings.json"
-	if [ -d "${_editor_dir}/Antigravity IDE/User" ] || [ -L "${_editor_dir}/Antigravity IDE/User/settings.json" ]; then
-		_sync_copy "editors/antigravity/settings.json" "${_editor_dir}/Antigravity IDE/User/settings.json"
-	fi
+	{ [ -d "${_editor_dir}/Antigravity IDE/User" ] || [ -L "${_editor_dir}/Antigravity IDE/User/settings.json" ]; } && _sync_copy "editors/antigravity/settings.json" "${_editor_dir}/Antigravity IDE/User/settings.json"
 	_vimfiles_dir=""
 	if [ -d "${_win_home}/vimfiles" ]; then _vimfiles_dir="${_win_home}/vimfiles"; elif [ -d "${HOME}/vimfiles" ]; then _vimfiles_dir="${HOME}/vimfiles"; fi
 	if [ "${_is_windows}" -eq 1 ] && [ "${_mode}" != "pull" ] && [ -n "${_vimfiles_dir}" ]; then
@@ -230,20 +228,20 @@ _profile_sync() {
 		_sync_copy "terminals/windows-terminal/settings.json" "${_win_localappdata}/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json"
 		_sync "terminals/zellij/config.kdl" "${_win_appdata}/zellij/config.kdl"
 	else
-		_sync "terminals/zellij/config.kdl" "${_config_dir}/zellij/config.kdl" && _sync "terminals/foot/foot.ini" "${_config_dir}/foot/foot.ini"
-		for _xresources_file in .Xresources .Xdefaults; do _sync "terminals/xterm/Xresources" "${HOME}/${_xresources_file}"; done
-		for _konsole_profile in Bash Shell Zsh; do _sync_copy "terminals/konsole/${_konsole_profile}.profile" "${_data_dir}/konsole/${_konsole_profile}.profile"; done
-		[ -f "${_PROFILE_ROOT}/terminals/terminfo/linux.terminfo" ] && command -v tic > "/dev/null" 2>&1 && tic -o "${HOME}/.terminfo" "${_PROFILE_ROOT}/terminals/terminfo/linux.terminfo" 2> "/dev/null" || true
-		[ -n "${DISPLAY:-}" ] && [ -f "${HOME}/.Xresources" ] && command -v xrdb > "/dev/null" 2>&1 && xrdb -merge "${HOME}/.Xresources" 2> "/dev/null" || true
-		_display_sync_all
-		_desktop_sync_all
+		_sync "terminals/zellij/config.kdl" "${_config_dir}/zellij/config.kdl"
+		if [ "${_os_type}" != "Darwin" ]; then
+			_sync "terminals/foot/foot.ini" "${_config_dir}/foot/foot.ini"
+			for _xresources_file in .Xresources .Xdefaults; do _sync "terminals/xterm/Xresources" "${HOME}/${_xresources_file}"; done
+			for _konsole_profile in Bash Shell Zsh; do _sync_copy "terminals/konsole/${_konsole_profile}.profile" "${_data_dir}/konsole/${_konsole_profile}.profile"; done
+			[ -f "${_PROFILE_ROOT}/terminals/terminfo/linux.terminfo" ] && command -v tic > "/dev/null" 2>&1 && tic -o "${HOME}/.terminfo" "${_PROFILE_ROOT}/terminals/terminfo/linux.terminfo" 2> "/dev/null" || true
+			[ -n "${DISPLAY:-}" ] && [ -f "${HOME}/.Xresources" ] && command -v xrdb > "/dev/null" 2>&1 && xrdb -merge "${HOME}/.Xresources" 2> "/dev/null" || true
+			_display_sync_all; _desktop_sync_all
+		fi
 	fi
 
 	_ui_step "Agentes de IA (Skills & Rules para Antigravity & Gemini)..."
 	_sync "agents/skills" "${HOME}/.gemini/config/skills" && _sync "agents/rules" "${HOME}/.gemini/config/rules"
-	if [ "${_is_windows}" -eq 1 ] && [ "${_win_home}" != "${HOME}" ]; then
-		_sync "agents/skills" "${_win_home}/.gemini/config/skills" && _sync "agents/rules" "${_win_home}/.gemini/config/rules"
-	fi
+	[ "${_is_windows}" -eq 1 ] && [ "${_win_home}" != "${HOME}" ] && { _sync "agents/skills" "${_win_home}/.gemini/config/skills"; _sync "agents/rules" "${_win_home}/.gemini/config/rules"; }
 
 	if [ "${_with_extensions}" -eq 1 ] && command -v _profile_extensions > "/dev/null" 2>&1; then
 		_extension_flags="install"

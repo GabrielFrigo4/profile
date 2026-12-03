@@ -36,3 +36,34 @@ jobs:
 
             - name: Run Profile Domain Tests
               run: make test
+
+    macos:
+        name: 🍎 macOS Sync & Syntax
+        runs-on: macos-latest
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+
+            - name: Validate POSIX Syntax & Dry-Run Sync
+              run: |
+                  sh -n profile.sh install.sh core/*.sh
+                  sh profile.sh sync --dry-run
+
+    windows:
+        name: 🪟 Windows (MSYS2) Sync & Syntax
+        runs-on: windows-latest
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+
+            - name: Setup MSYS2
+              uses: msys2/setup-msys2@v2
+              with:
+                  msystem: UCRT64
+                  update: true
+
+            - name: Validate POSIX Syntax & Dry-Run Sync in MSYS2
+              shell: msys2 {0}
+              run: |
+                  sh -n profile.sh install.sh core/*.sh
+                  sh profile.sh sync --dry-run
