@@ -11,7 +11,11 @@ Um Livro Matriz sobrevive a refatorações de código sem ficar obsoleto na sema
 - **Fronteira Rígida Teoria × Código Volátil:** eternize no corpo do livro os **princípios, contratos, invariantes, trade-offs, fórmulas, fronteiras arquiteturais e evidências validadas**; **proíba** hardcodar nomes voláteis de arquivos-fonte (`.py`, `.kt`, `.ts`, `.db`, `.json`), nomes internos de classes, caminhos de diretórios locais ou imports de frameworks no texto principal.
 - **Apêndice em Pseudocódigo Conceitual Limpo:** quando o livro precisar ilustrar algoritmos ou fluxos, coloque-os em apêndice como pseudocódigo conceitual limpo, desacoplado de bibliotecas voláteis e sem comentários narrativos redundantes (em _pipe_ com `code-craft`).
 - **Regra Anti-Backlog:** nunca polua títulos de capítulos ou seções com tags de status (_"[PENDENTE]"_, _"[EM DESENVOLVIMENTO]"_). Concentre o estado de maturidade em uma única tabela de abertura (_Mapa de Maturidade_).
-- **Histórico Limpo:** separe explicitamente **Versão** de **Data** e atualize o Livro Matriz apenas em marcos reais consolidados (com data de compilação dinâmica no motor LaTeX, sem sobrescrever datas históricas de fatos).
+- **Os 4 Vetos Permanentes de Antifragilidade:**
+    1. _Zero bastidor editorial ou changelog:_ nunca inclua tabelas de histórico de versões (`v1`/`v2`/`v3`), notas de diagramação, receitas de `make` ou nuvem (`Google Drive`) no miolo do livro (isso pertence ao Git/`README`).
+    2. _Zero detalhes voláteis de implementação:_ nomes literais de arquivos, repositórios na prosa, classes, funções ou refatorações ficam nos repositórios.
+    3. _Zero contagens vivas mutáveis fora de experimentos datados:_ preserve números de benchmarks concluídos e datados, mas nunca chumbe na prosa totais mutáveis de bancos em crescimento (ex.: quantos nós/passagens existem hoje).
+    4. _Fonte única para horizonte aberto:_ nunca espalhe status efêmeros ("contato futuro", "ainda não conversado") pelo prefácio ou capítulos; concentre decisões vivas em uma única seção assumidamente móvel (Quadro-Radar).
 
 ## 2. Arquitetura de Compêndio Multi-Capítulo
 

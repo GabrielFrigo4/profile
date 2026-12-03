@@ -13,7 +13,7 @@ Todo documento LaTeX gerado adota **`lualatex`** como motor padrão (dispensando
     - Notas de rodapé íntegras: `\interfootnotelinepenalty=10000`.
     - Proteção anti-órfão em títulos de seção: `\needspace{4\baselineskip}` antes de `\section` e `\needspace{3\baselineskip}` antes de `\subsection` (com `\nopagebreak` antes da régua horizontal).
     - Listagens copiáveis: em `listings`, mapeie `literate={-}{{-}}1 {=}{{=}}1` para evitar corrupção de operadores ao copiar do PDF.
-    - Rótulos integrados em banners: aceite `#1` opcional de `\label{...}` diretamente nos macros de banner de capítulo/apêndice para eliminar `undefined references`.
+    - Auto-numeração de banners e referências dinâmicas: faça `\chapterbanner` prefixar automaticamente `Capítulo \thechapter` após `\refstepcounter{chapter}` (nunca passe número literal de capítulo no argumento do banner) e referencie capítulos/seções sempre via `\label{...}`/`\ref{...}` (nunca `Seção~8.2` hardcoded), garantindo renumeração segura sem dessincronização.
     - Rodapé sem dependência frágil: use `\AtEndDocument{\label{DocLastPage}}` quando `lastpage.sty` não estiver instalado.
 
 ## 2. Os 4 Temas Visuais Genéricos (Nomes Agnósticos a Assunto)

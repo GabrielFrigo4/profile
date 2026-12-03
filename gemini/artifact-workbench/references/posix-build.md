@@ -6,11 +6,9 @@ Módulo de referência da `artifact-workbench` para projetar e montar arquivos `
 
 - **Motor LaTeX padrão obrigatório:** utilize **`lualatex`** como compilador padrão (suporte nativo a PDF 2.0, Unicode via `fontspec` e blocos `\directlua{}`). Adote `pdflatex` somente sob solicitação explícita do usuário ou ausência irrecuperável de `lualatex`.
 - **Invariantes POSIX obrigatórios:** inicie com `.POSIX:`, itere lotes via `for` em `/bin/sh` portável (`dash`, FreeBSD `sh`, NetBSD `sh`), use `set -e`, dobre cifrões (`$$var`) em variáveis de shell e utilize **TAB real** em todas as receitas.
-- **Proibido (extensões GNU):** `$(shell ...)`, condicionais `ifeq`/`ifneq`/`ifdef`/`ifndef`, blocos `define`, atribuição `:=` e _pattern rules_ com `%`.
+- **Proibido (extensões GNU):** `$(shell ...)`, `MAKEFLAGS += --no-print-directory` (flag exclusiva do GNU `make` que quebra no FreeBSD `bmake`; `.SILENT:` já silencia receitas de forma portável), condicionais `ifeq`/`ifneq`/`ifdef`/`ifndef`, blocos `define`, atribuição `:=` e _pattern rules_ com `%`.
 - **Proibido em receitas coloridas:** escapes octais (`\033`, `\001`); utilize sempre `_e=$$(awk 'BEGIN{printf "%c",27}')` ou sequência hexadecimal `\x1b` em `printf` para compatibilidade com auditores estáticos.
-- **Dois perfis de compatibilidade de operadores:**
-    - _Perfil Padrão (POSIX moderno — FreeBSD `bmake`, NetBSD `make`, GNU `make`):_ permite `.SILENT:`, `MAKEFLAGS += --no-print-directory -s`, `?=` e `!=` (ex.: leitura de `VERSION`), com catálogo `help` colorido e feedback conciso por alvo.
-    - _Perfil Minimalista (BusyBox `make` / legado):_ restrinja-se a atribuição simples `=` e `@printf` sem `+=`/`?=`/`!=`.
+- **Portabilidade universal de operadores:** utilize `.POSIX:`, `.SILENT:` e atribuição simples (`=`) por padrão para compatibilidade simultânea com FreeBSD `bmake`, NetBSD `make`, GNU `make` e BusyBox `make` (evitando `+=`, `?=` e `!=` quando `=` resolve limpo).
 
 ## 2. Anatomia Modular do `Makefile` em Blocos Combináveis
 
@@ -24,16 +22,14 @@ Define a diretiva `.POSIX:`, silenciamento de eco, metadados do projeto, motor `
 .POSIX:
 .SILENT:
 
-MAKEFLAGS += --no-print-directory -s
-
 # ----------------------------------------------------------------
 # Makefile: {{PROJECT_NAME}}
 # ----------------------------------------------------------------
 
 .PHONY: help all build build-latex unit check audit clean distclean
 
-APP         ?= {{APP_NAME}}
-VERSION     != cat VERSION 2> "/dev/null" || echo "1.0.0"
+APP         = {{APP_NAME}}
+VERSION     = 1.0.0
 SRC_DIR     = src
 STYLE_DIR   = style
 BUILD_DIR   = build
@@ -126,4 +122,5 @@ distclean: clean
 - **Esquecer os dois pontos finais em `TEXINPUTS`:** escrever `TEXINPUTS=".:$(STYLE_DIR)"` sem `:$${TEXINPUTS:-}` bloqueia a resolução dos pacotes instalados no sistema.
 - **Espaços no lugar de TAB:** qualquer linha de receita indentada com espaços gera `missing separator` em `make`.
 - **Escapes octais em cores ANSI:** nunca use `\033` ou `\001`; utilize `_e=$$(awk 'BEGIN{printf "%c",27}')` ou `\x1b`.
+- **Usar `MAKEFLAGS += --no-print-directory` ou `?=`/`!=` sem necessidade:** `--no-print-directory` é flag exclusiva do GNU `make` e quebra no FreeBSD `bmake`; `.SILENT:` + `=` puro resolve de forma 100% portável.
 - **Compilar com `pdflatex` por padrão:** quebre a inércia legada e use sempre `lualatex`, validando `make && make check && make clean` antes de empacotar.

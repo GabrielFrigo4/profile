@@ -57,6 +57,7 @@ NON_POSIX_MAKE_PATTERNS = [
     (r"^\s*define\s+", "bloco define GNU"),
     (r"^\s*[A-Za-z0-9_.-]+\s*:=", "atribuicao := nao-POSIX"),
     (r"^[^#\t]*%[^#\t]*:", "pattern rule (%) nao-POSIX"),
+    (r"--no-print-directory", "flag GNU --no-print-directory (quebra em bmake)"),
 ]
 
 
@@ -90,7 +91,10 @@ Ao auditar o PDF final (`PyMuPDF` ou `pypdf`):
 1. **Páginas vazias (`[FAIL]`) e páginas-toco (`[WARN]`):** detecte páginas sem texto/imagem e páginas com preenchimento muito baixo (`< 120` caracteres sem figura, ou `< 25%` de ocupação vertical em builds HTML/Chromium).
 2. **Marcadores residuais e vazamento de sintaxe:** verifique `??`, `R\$` literal, marcadores `[TBD]`/`[XX]` e (quando o estilo pedir português natural sem travessões) ocorrência de `—` em prosa.
 3. **Acoplamento volátil (opcional, para Livros Matriz):** quando o documento for obra viva desacoplada (`reference-compendium.md`), varra ocorrências indevidas de extensões voláteis (`.py`, `.kt`, `.ts`, `.db`, `.json`) no corpo principal.
-4. **Cobertura visual em PNG (Regime 3 — VM):** gere folha de contato com `pdftoppm -png -r 130` e `PIL` cobrindo todas as páginas críticas (inclusive páginas além da 15ª e a página final) e inspecione visualmente colisões de texto, faixas sobrepostas, cortes de equação e alinhamento da capa.
+4. **Protocolo Empírico de Inspeção Visual em PNG (Regime 3 — VM):**
+    - **Onde salvar e caminho:** salve os PNGs em subpasta dedicada de prévias no workspace persistente e passe sempre **caminho absoluto completo** ao leitor de imagem (caminhos relativos são rejeitados).
+    - **Separação estrita de turnos (obrigatória):** **nunca** abra um PNG no mesmo turno do comando shell que o criou (gera condição de corrida `path does not exist`). Feche o turno de build + `pdftoppm` (`125–140 DPI`) + montagem do contact sheet (`2×2` ou `4×2`, até ~`2700×2000 px` e `< 2,5 MB`), confirme os arquivos no `stdout` e abra os PNGs apenas no **turno seguinte** (usando página avulsa para texto miúdo/equações).
+    - **Cobertura e fallback honesto:** cubra capa, sumário, todas as páginas com diagramas/SVGs/TikZ e a última página (contornando cortes de 15 páginas). Se o leitor visual falhar mesmo no padrão canônico, nunca simule inspeção visual: declare explicitamente que a validação foi apenas programática e liste as páginas pendentes.
 
 ## 4. Gotchas Específicos
 
