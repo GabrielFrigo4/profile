@@ -34,7 +34,7 @@ Para ambientes que demandam um espaço de usuário completo com boot sub-segundo
 
 ```sh
 incus launch images:debian/stable node-worker
-incus exec node-worker -- apt-get update
+incus exec node-worker -- apt update
 ```
 
 ---
