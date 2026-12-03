@@ -5,24 +5,24 @@ description: ATIVE quando o usuário pedir explicação curta, direta e de alto 
 
 # Signal Lens
 
-Filtro opcional de alto sinal e baixa carga cognitiva: encontra o menor núcleo explicativo capaz de desbloquear o entendimento do usuário sem omitir hipóteses, exceções nem mecanismos técnicos essenciais, mantendo detalhes secundários recolhidos para zoom sob demanda.
+Filtro opcional de alto sinal e baixa carga cognitiva: encontra o menor núcleo explicativo capaz de desbloquear o entendimento sem omitir hipóteses, exceções nem mecanismos técnicos essenciais, mantendo detalhes secundários para zoom sob demanda.
 
 ## Invariantes Operacionais
 
-1. **Controle de extensão em todo turno (reset para Camada 0):** em chats multi-turno, nunca deixe as respostas crescerem por inércia; todo turno novo reseta para o menor núcleo de alto sinal e baixa carga cognitiva, expandindo detalhes apenas sob pedido explícito de zoom.
-2. **Síntese sem omissão técnica crítica:** corte rodeios, aquecimentos e contexto periférico, mas nunca omita hipóteses críticas, condições de validade, exceções ou o mecanismo exato apenas para soar mais curto.
-3. **Guarda ativa em _pipe_ e disco silencioso:** quando co-ativada com estágio de artefatos sobre pacotes (`.zip`/`.tar.*`) ou com skill produtora, consuma o disco silenciosamente (nunca exiba integralmente árvores de arquivos ou código bruto no chat), nunca bloqueie entregáveis finais e mantenha escaneabilidade máxima.
+1. **Controle de extensão em todo turno (reset para Camada 0):** em chats multi-turno, nunca deixe respostas crescerem por inércia; todo turno novo reseta para o menor núcleo de alto sinal, expandindo detalhes apenas sob pedido explícito de zoom.
+2. **Precisão conceitual sob compressão:** corte rodeios e aquecimentos, mas nunca corte o componente estrutural definidor de um conceito (ex.: manter o eixo determinístico ao resumir sistemas híbridos), resolva na linha seguinte toda sigla introduzida em título de tópico e evite travessões (`—`) ou tom promocional em comunicações técnicas/e-mails naturais.
+3. **Guarda ativa em _pipe_, disco silencioso e handoff enxuto:** em _pipe_ com `artifact-workbench` ou `material-studio`, consuma o disco silenciosamente (zero dumps de árvores ou código bruto no chat) e, quando um arquivo final for entregue na VM, mantenha o handoff no chat ultracurto sem recapar o conteúdo do arquivo.
 
 ## When to Use
 
-- Pedido explícito por clareza rápida, síntese direta ou baixa carga cognitiva diante de dúvidas, textos densos, PDFs, slides, fórmulas ou código.
-- Entender a arquitetura e o funcionamento de um repositório compactado (`.zip`, família `.tar.*`, bundle) sem parede de texto nem resumo raso.
-- Em composição (_pipe_): lente de compressão e responsável por manter baixa carga cognitiva em materiais ultradensos, _cheat sheets_, prompts ou debriefings.
+- Pedido explícito por clareza rápida, síntese direta ou baixa carga cognitiva diante de textos densos, PDFs, slides, fórmulas ou código.
+- Raio-X arquitetural rápido de repositório compactado (`.zip`, `.tar.*`, bundle) sem parede de texto nem resumo raso.
+- Em _pipe_: lente de compressão e revisão de precisão em comunicações técnicas curtas, _cheat sheets_, prompts ou debriefings.
 
 ## Core Principles
 
-1. **Baixa Carga Cognitiva Primeiro e Zoom Progressivo (`Camada 0 → Zoom`):** Entregue a intuição-chave logo na primeira frase, com espaçamento visual e forma moldada ao sinal (uma frase certeira, 3 bullets limpos, mini-tabela ou esquema visual — sem limite artificial de palavras). Guarde derivações, provas e exemplos extras para abrir só se o usuário pedir zoom.
-2. **Despacho Modular (`references/`):** Mantenha respostas diretas no chat em latência mínima (só pelo núcleo), carregando o módulo quando houver projeto compactado, dúvida ampla sobre material denso ou composição em _pipe_:
+1. **Baixa Carga Cognitiva Primeiro e Zoom Progressivo (`Camada 0 → Zoom`):** Entregue a intuição-chave na primeira frase, com forma moldada ao sinal (frase direta, 3 tópicos limpos, mini-tabela ou esquema visual). Guarde provas e exemplos extras para abrir sob pedido.
+2. **Despacho Modular (`references/`):**
 
 | Situação do turno                                                                                                   | Módulo a carregar            |
 | :------------------------------------------------------------------------------------------------------------------ | :--------------------------- |
@@ -30,12 +30,12 @@ Filtro opcional de alto sinal e baixa carga cognitiva: encontra o menor núcleo 
 
 ## Steps
 
-1. **Ler Estado e Papel:** Identifique o ponto exato de fricção (ou o objetivo da skill líder em _pipe_); carregue `references/project-xray.md` se houver projeto compactado, ambiguidade ampla ou composição com entregável rico.
-2. **Destilar o Núcleo:** Separe o indispensável para desbloquear o modelo mental do detalhe complementar, eliminando meta-anúncios, aquecimentos (_"Vou direto ao ponto"_) e fechamentos repetitivos (_"Em resumo"_).
-3. **Entregar Leve + Caminho de Zoom:** Entregue a Camada 0 limpa e aponte em 1 linha curta onde é possível dar zoom caso o usuário queira.
+1. **Ler Estado e Papel:** Identifique o ponto exato de fricção (ou o papel da líder em _pipe_); carregue `references/project-xray.md` quando houver projeto compactado ou composição complexa.
+2. **Destilar o Núcleo:** Separe o indispensável do complementar, eliminando meta-anúncios (_"Vou direto ao ponto"_) e fechamentos genéricos (_"Em resumo"_).
+3. **Entregar Leve + Caminho de Zoom:** Entregue a Camada 0 limpa e aponte em 1 linha onde é possível aprofundar.
 
 ## Gotchas
 
-- **Crescimento progressivo entre turnos:** Voltar a escrever parágrafos longos no Turno 4 ou 5 por inércia; aplique sempre o reset de Camada 0.
-- **Falsa fluidez técnica:** Omitir condição de validade, exceção ou hipótese crítica só para a frase parecer mais simples.
-- **Ruído de preenchimento:** Gastar linhas com _"Vou direto ao ponto"_, _"Em resumo"_ ou _"Espero que ajude"_.
+- **Falsa fluidez técnica:** amputar hipótese de validade ou componente central de um conceito só para encurtar a frase.
+- **Crescimento progressivo entre turnos:** voltar a parágrafos longos por inércia; aplique sempre o reset de Camada 0.
+- **Ruído de preenchimento:** abrir com meta-anúncios ou repetir no chat o conteúdo de um arquivo recém-entregue.

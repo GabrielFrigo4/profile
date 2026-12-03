@@ -34,3 +34,20 @@ Aplique este protocolo **sempre que estivermos olhando, criando, atualizando ou 
 - **Auditar pela prévia, ignorar padrões da casa ou fabricar ruído artificial:** Emitir parecer lendo só a `description` ou a memória da conversa sem abrir os arquivos salvos no armazenamento; desdenhar desvios objetivos de padrão (como mistura de ASCII `->`/`--` na prosa) como "mero detalhe cosmético"; ou, no extremo oposto, inventar trocas subjetivas de fraseado quando a skill já está 100% aderente.
 - **Mutar em modo auditoria antes de alinhar o raio-X:** Começar a editar skills durante uma revisão detalhada sem apresentar primeiro o diagnóstico classificado por severidade ao usuário.
 - **Confiar na leitura visual sem rodar teste real:** Salvar ou aprovar rotinas de I/O, parsing ou auditoria sem executá-las contra casos de borda no sandbox deixa passar bugs sutis que só aparecem sob estresse.
+
+## 7. Revisão Adversarial de Decisões Arquiteturais e Dual-Mode (Obrigatória)
+
+Antes de fechar qualquer plano de evolução, criação ou fusão de módulos/skills, execute um passe explícito de **revisão adversarial** sobre suas próprias decisões respondendo a 4 perguntas objetivas:
+
+1. **Teste de Tensão de Eixos (Ortogonalidade):** dois conceitos agrupados no mesmo módulo possuem regras que puxam em direções opostas (ex.: _desacoplado de código volátil_ vs. _acoplado linha a linha a um repositório_, ou _tema visual fixo_ vs. _estratégia pedagógica_)? Se houver tensão, **separe imediatamente** em módulos ortogonais.
+2. **Teste do "Por que isso e não outra maneira?":** para cada escolha relevante (agrupar vs. dividir, núcleo vs. `references/`, padrão vs. opt-in, 1 módulo vs. 2 módulos por motor), nomeie explicitamente a alternativa rejeitada e o motivo técnico objetivo. Se a alternativa rejeitada for mais limpa ou gerar menos acoplamento, troque antes de escrever.
+3. **Teste de Carga Cognitiva no Despacho:** carregar este módulo para o Caso A traz mais de ~30% de instruções irrelevantes ou ruidosas do Caso B? Se sim, o fatiamento está grosso demais e precisa ser dividido.
+4. **Teste de Regressão Cross-Regime (3 Regimes):** a mudança preserva 100% das proteções no **Regime 1 (Chat sem execução)** e no **Regime 2 (Sandbox Python restrito)** enquanto desbloqueia as capacidades do **Regime 3 (Work / VM completa)**? Nenhuma regra de VM pode apagar proteções do Chat Normal.
+
+## 8. Paridade com Auditor Estático Local (`skills.py`)
+
+Sempre verifique compatibilidade com o auditor canônico do repositório (`Profile/.scripts/audit/skills.py`):
+
+- Frontmatter YAML delimitado por `---` com `name` idêntico ao nome do diretório e `description` presente.
+- Contagem de linhas do `SKILL.md` entre `17` e `128` linhas (teto duro `256`) e tamanho `<= 6 KB` (`6.144 B`).
+- Zero escapes octais (`\033` ou `\001`) em blocos de código dentro de `SKILL.md` ou `references/*.md`.

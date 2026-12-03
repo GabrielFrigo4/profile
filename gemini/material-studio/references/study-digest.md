@@ -1,25 +1,26 @@
-# Módulo — Síntese de Estudo em Leitura Única Contínua
+# Módulo — Fichas de Definições e Resumos Autocontidos
 
-Especialização modular da `material-studio` para transformar capítulos, notas de aula, slides, artigos ou tópicos técnicos densos em guias de estudo ou resumos autocontidos pensados para absorção corrida em uma única leitura. Assume os princípios universais do `SKILL.md` e adiciona apenas o repertório próprio deste modo.
+Especialização modular da `material-studio` para transformar capítulos, notas de aula, slides ou artigos densos em unidades de estudo rápido e consulta precisa. Suporta dois sub-modos complementares (ambos compatíveis com qualquer tema visual, incluindo `slate-cards` e `cobalt-pills` sob pedido).
 
-## Filosofia: Visão Coesa Sem Virar Transcrição
+## Sub-modo A — Glossário e Fichas de Definições Rastreadas
 
-- **Mapa antes do terreno:** situe o leitor em poucas linhas (que problema o tema resolve e como os conceitos principais se encaixam) antes de entrar em definições ou demonstrações.
-- **Compressão fiel, sem omissão essencial:** reduza o volume da fonte cortando redundâncias e rodeios, mas preserve intactas as definições formais, hipóteses de validade, restrições de domínio e notação consistente.
-- **Fluxo linear _just-in-time_:** introduza símbolos, pré-requisitos intermediários e termos técnicos exatamente no momento em que passam a ser usados.
+Ideal para consolidar notação, definições formais, teoremas e proposições de uma disciplina ou especificação sem prosa paralela:
 
-## Ingredientes Combináveis (Adapte ao Tema e ao Piso)
+1. **Capítulo 0 / Tabela de Notações Unificadas:** consolide símbolos explícitos e implícitos usados ao longo de toda a coleção (`longtable` limpa, 2 colunas: _Símbolo_ e _Significado e convenção_).
+2. **Fichas Atômicas Rastreadas:** cada definição, teorema ou propriedade ocupa um cartão autocontido com **título preciso** e **referência exata da fonte** (seção/página).
+3. **Zero Omissão de Hipóteses:** preserve integralmente domínio, condições de validade, quantificadores e exceções; nunca simplifique um teorema cortando sua hipótese.
 
-1. **Panorama de Abertura:** Em 1 parágrafo curto ou esquema visual enxuto, responda o que o tema faz, onde se encaixa na disciplina e qual é a ideia central que conecta as seções.
-2. **Núcleo Conceitual Calibrado:** Percorra os conceitos em ordem lógica natural, traduzindo fórmulas ou jargões para intuição clara antes ou logo após a formalização — sem gastar espaço em fundamentos elementares já dominados pelo leitor.
-3. **Mapa Comparativo de Ferramentas/Conceitos:** Sempre que o assunto reunir múltiplos métodos, teoremas, modelos ou estruturas, inclua uma tabela curta comparando **quando usar cada um**, qual condição exige e **por que NÃO escolher a alternativa tentadora** no caso errado.
-4. **Exemplos Canônicos Mínimos:** Ancore cada conceito abstrato relevante num micro-exemplo concreto (numérico, visual ou de código curto) que torne o mecanismo imediatamente observável.
-5. **Erros Recorrentes e Pontos Cegos:** Destaque os 2 ou 3 erros conceituais mais comuns (como esquecer independência, inverter implicação, confundir hipóteses ou aplicar fórmula fora do domínio).
-6. **Síntese Final Ultracompacta (Micro-Resumo em Tópicos):** Encerre com um bloco ultracompacto em bullets curtos reunindo ideias-chave, condições decisivas e condições de ativação de reconhecimento para revisão relâmpago.
+## Sub-modo B — Resumo Autocontido (Leitura de 10–15 Minutos)
+
+Ideal para absorção corrida de um capítulo inteiro em uma única leitura sem abrir o livro-texto:
+
+1. **`Mapa do capítulo` no Topo:** 1 bloco curto de abertura situando o leitor (que problema o capítulo resolve, quais pilares conecta e qual é a ideia central).
+2. **Definições _Just-in-Time_ + Intuição:** alterne formalização limpa com tradução intuitiva imediata e caixas motivadoras (_"Por que X é onipresente?"_).
+3. **Tabelas de Propriedades e Comparação de Ferramentas:** condense regras derivadas e trade-offs entre métodos em tabelas enxutas (_Propriedade / Enunciado / Uso prático_).
+4. **Exemplos Canônicos Mínimos:** ancore cada conceito abstrato em 1 micro-exemplo numérico, probabilístico ou executável curto.
+5. **Fechamento Ultracompacto:** encerre com pontos decisivos e erros recorrentes para revisão relâmpago.
 
 ## Gotchas Específicos
 
-- **Resumo excessivamente longo (transcrição disfarçada):** Copiar ou parafrasear a fonte inteira em vez de destilar a estrutura real causa _context overflow_ e inviabiliza o propósito da leitura única contínua.
-- **Corte raso de hipóteses:** Simplificar enunciados de teoremas ou regras omitindo suas condições de validade gera entendimento falso que quebra imediatamente de aplicar.
-- **Conceitos em ilhas isoladas:** Listar definições em sequência sem mostrar como uma puxa a outra nem quando escolher entre elas obriga o leitor a montar o quebra-cabeça sozinho.
-- **Exemplos genéricos ou ausentes:** Deixar fórmulas e definições soltas sem um micro-caso concreto impede a fixação intuitiva.
+- **Transcrição disfarçada:** copiar o capítulo inteiro em vez de destilar a estrutura causa _context overflow_.
+- **Conceitos isolados sem ponte:** listar definições sem mostrar quando escolher cada ferramenta obriga o leitor a pesquisar fora.

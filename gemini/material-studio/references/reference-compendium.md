@@ -1,26 +1,26 @@
-# Módulo — Compêndio e Obra Completa de Consulta
+# Módulo — Compêndio de Consulta e Livro Matriz Antifrágil
 
-Especialização modular da `material-studio` para materiais longos, profundos e multi-capítulo feitos para consulta contínua — como livros técnicos, apostilas completas de disciplina, enciclopédias temáticas, manuais exaustivos ou documentação abrangente. Assume os princípios universais do `SKILL.md` e especializa a arquitetura para escala e longevidade.
+Especialização modular da `material-studio` para obras longas, multi-capítulo e de alta longevidade: livros técnicos, documentação arquitetural viva (**Livro Matriz**) e manuais de referência.
 
-## Filosofia: Profundidade Sistêmica com Acesso Aleatório
+**Fronteira crítica de escopo:** este módulo governa obras **desacopladas de implementação volátil**. Quando o objetivo for explicar um repositório concreto linha por linha com ponteiros `arquivo:linha` e roteiro de arguição oral, **não use este módulo** — carregue `references/code-walkthrough.md`.
 
-- **Feito para consultar, não apenas ler de cabo a rabo:** enquanto materiais de leitura única contínua otimizam uma leitura linear curta, uma obra de consulta otimiza **completude rigorosa** e **acesso direto** — o leitor deve conseguir pular para o Capítulo 5 ou para a Seção 3.2 e encontrar o que precisa sem reler o livro inteiro.
-- **Redondo sem ser proarquivos temporários:** cubra definições completas, demonstrações/contratos, casos de borda, variantes e contexto estrutural, mantendo alta densidade de sinal (extenso por completude real, nunca por enchimento burocrático).
-- **Arquitetura antes da redação:** nunca comece a gerar capítulos soltos sem antes fechar a estrutura central da obra (sumário, fronteiras de cada capítulo e convenções unificadas).
+## 1. Filosofia do Livro Matriz Antifrágil
 
-## Ingredientes Combináveis (Adapte à Escala da Obra)
+Um Livro Matriz sobrevive a refatorações de código sem ficar obsoleto na semana seguinte:
 
-1. **Mapa da Obra e Navegabilidade:** Inclua sumário hierárquico claro, guia rápido de como navegar pelos capítulos (incluindo pré-requisitos ou dependências entre blocos, quando existirem) e, em obras densas, um **glossário de termos ou tabela de notação unificada**.
-2. **Base Visual e Convenções Globais:** Construa todos os capítulos sobre uma base compartilhada única (`Template.tex`, CSS comum, etc.), bloqueando desde o início notação, nomenclatura, níveis de título, estilo de exemplos e numeração de teoremas/figuras/tabelas.
-3. **Capítulos com Autonomia Parcial e Referências Cruzadas Limpas:** Escreva cada capítulo como unidade coerente e consultável, usando referências cruzadas internas precisas (ex.: _"Seção 2.3"_) quando outro bloco aprofundar um pré-requisito — evitando tanto repetir páginas inteiras quanto deixar pontas soltas.
-4. **Cobertura de Profundidade e Casos de Borda:** Inclua explicação intuitiva, formalização completa, exemplos canônicos, contraexemplos marcantes e exceções relevantes — além de sínteses de fechamento em cada capítulo para facilitar retomada rápida.
-5. **Produção Segura em Fases (Piloto → Lotes por Capítulo):**
-    - Em obras grandes, valide primeiro o **sumário + 1 capítulo-piloto** (ou amostra visual) antes de escalar o restante.
-    - Avance em sub-lotes confortáveis por capítulo/seção, mantendo o inventário de progresso e a tabela de convenções ancorados nos checkpoints entre turnos.
+- **Fronteira Rígida Teoria × Código Volátil:** eternize no corpo do livro os **princípios, contratos, invariantes, trade-offs, fórmulas, fronteiras arquiteturais e evidências validadas**; **proíba** hardcodar nomes voláteis de arquivos-fonte (`.py`, `.kt`, `.ts`, `.db`, `.json`), nomes internos de classes, caminhos de diretórios locais ou imports de frameworks no texto principal.
+- **Apêndice em Pseudocódigo Conceitual Limpo:** quando o livro precisar ilustrar algoritmos ou fluxos, coloque-os em apêndice como pseudocódigo conceitual limpo, desacoplado de bibliotecas voláteis e sem comentários narrativos redundantes (em _pipe_ com `code-craft`).
+- **Regra Anti-Backlog:** nunca polua títulos de capítulos ou seções com tags de status (_"[PENDENTE]"_, _"[EM DESENVOLVIMENTO]"_). Concentre o estado de maturidade em uma única tabela de abertura (_Mapa de Maturidade_).
+- **Histórico Limpo:** separe explicitamente **Versão** de **Data** e atualize o Livro Matriz apenas em marcos reais consolidados (com data de compilação dinâmica no motor LaTeX, sem sobrescrever datas históricas de fatos).
 
-## Gotchas Específicos
+## 2. Arquitetura de Compêndio Multi-Capítulo
 
-- **Deriva de notação e estilo entre capítulos:** Mudar símbolos, nomes de conceitos ou formatação do Capítulo 1 para o Capítulo 6 compromete a sensação de obra unificada.
-- **Escrever sem estrutura central:** Gerar capítulos no improviso cria sobreposições, lacunas conceituais e ordem pedagógica quebrada.
-- **Tentar fechar uma obra inteira num único turno:** Concentrar muitos capítulos densos de uma vez excede o orçamento de turno, reduz a profundidade dos últimos capítulos ou arrisca falhas de persistência na entrega.
-- **Confundir obra completa com parede de texto:** Mesmo num compêndio longo, cada seção precisa de hierarquia escaneável, tabelas comparativas, exemplos destacados e espaçamento visual.
+1. **Mapa da Obra e Glossário Unificado:** sumário hierárquico, guia rápido de leitura (como navegar por perfil de leitor) e glossário unificado de termos/siglas.
+2. **Base Visual e Convenções Globais:** compartilhe uma única base (`style/book-style.tex` ou CSS comum), travando notação, níveis de título e caixas padronizadas.
+3. **Capítulos com Autonomia Parcial:** cada capítulo abre com `Mapa do capítulo`, usa referências cruzadas precisas (`Seção X.Y`) e fecha com síntese curta (_Cola Mental em 3 Linhas_).
+4. **Produção Segura:** em obras grandes, feche primeiro o sumário e 1 capítulo-piloto antes de escalar; no Regime 3 (VM), grave `style-contract.md` para proteger estilo e regras após compactação.
+
+## 3. Gotchas Específicos
+
+- **Vazar rastreabilidade forense para dentro do livro vivo:** confundir relatório de auditoria de ZIP (que exige nomes literais de arquivos) com Livro Matriz (que deve permanecer válido após renomeações de código).
+- **Deriva de notação ou rótulos entre capítulos:** manter tabela de convenções fixa desde o capítulo 1.

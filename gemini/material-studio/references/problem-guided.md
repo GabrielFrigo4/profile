@@ -1,34 +1,29 @@
-# Módulo — Resoluções Guiadas em Leitura Única Contínua
+# Módulo — Resolução Autocontida Socrática (9 Camadas Sem Perda de Contexto)
 
-Especialização modular da `material-studio` para quando o pedido envolver listas de exercícios, problemas técnicos, questões de prova ou resoluções guiadas. Assume os princípios universais do `SKILL.md` e oferece um repertório de ingredientes combináveis — não um formulário fixo de caixas, cores ou número de páginas.
+Especialização modular da `material-studio` para listas de exercícios, questões de prova, problemas técnicos e resoluções guiadas. Projetada para eliminar a troca constante de contexto (lista ↔ notas de aula ↔ busca ↔ chat): o leitor entra com o enunciado e sai com o raciocínio completo, o modelo mental e a resposta pronta para prova ou prática.
 
-## Filosofia: Unidade Atômica de Leitura Única Contínua
+## Filosofia: Unidade Atômica Autocontida + Payload de Chat
 
-- **1 problema = 1 unidade autocontida** projetada para ser absorvida do início ao fim em uma única leitura, com **localidade linear** (tudo aparece na ordem exata em que o leitor precisa, sem remissões externas nem saltos para a web).
-- **Calibragem de nível base:** respeite a base elementar da disciplina (ou o recorte informado pelo usuário: _"domino X, estou bruto em Y"_). Não desperdice espaço explicando trivialidades já dominadas, mas abra por completo toda ponte intermediária, ferramenta avançada e jargão não trivial.
-- **Pronto como _payload_ de chat:** o material não precisa antecipar todas as dúvidas marginais possíveis (o que causaria _context overflow_). Feche o caminho principal com clareza pontual para que, se sobrar alguma fissura pontual, o leitor possa anexar o próprio arquivo num chat e destravá-la em segundos.
+- **1 problema = 1 unidade autocontida** com **localidade linear**: cada definição, teorema ou truque aparece exatamente no instante em que entra em uso, sem remissões externas.
+- **Pronto como _payload_ de perguntas cirúrgicas:** mesmo quando sobrar uma dúvida específica, o leitor leva o PDF estruturado para um chat e faz perguntas precisas com atrito mínimo.
+- **Extensão elástica real:** nunca esprema uma questão densa num teto artificial de páginas; um aquecimento cabe em 2 páginas, um problema avançado merece 4–5 páginas respiráveis.
 
-## Ingredientes Combináveis (Adapte à Natureza do Problema)
+## As 9 Camadas Pedagógicas (Combináveis à Densidade do Problema)
 
-1. **Decodificação do Enunciado:** Apresente o enunciado fiel seguido de uma tradução limpa — o que entra, o que precisa ser provado ou construído, quais hipóteses/condições estão escondidas nos símbolos e qual é o verdadeiro alvo do problema.
-2. **Bullets de Conhecimento _Just-in-Time_:** Inclua apenas as definições, propriedades, teoremas ou padrões que **este exercício realmente usa**, inseridos exatamente antes de entrarem em ação. Nunca carregue teoria órfã de capítulos anteriores só "por segurança".
-3. **Engajamento Ativo (Micro-Pausas):** Antes de revelar um passo decisivo, provoque o raciocínio com uma pergunta curta e concreta (_"Como você calcularia a chance de falhar?"_, _"Que quantidade não pode piorar a cada iteração?"_) para tirar o leitor da leitura passiva.
-4. **Contraste de Rota ("Por que NÃO usar X?"):** Em 1–2 linhas, descarte o caminho tentador ou a ferramenta famosa da disciplina que **não** funciona (ou é excessiva) aqui — evitando confusões antes que nasçam.
-5. **Raciocínio Guiado com Âncoras Concretas:** Conduza a dedução sem saltos mágicos. Sempre que surgir uma passagem abstrata (desigualdade, relaxação, transformação algébrica, desaleatorização ou recorrência), ancore-a imediatamente num micro-teste numérico, tabela de casos ou rastro executável curto.
-6. **Paralelos de Ecossistema:** Quando o exercício pertencer a uma lista ou série, traga uma ponte breve ligando-o a uma versão mais simples, mais difícil ou a um problema-irmão (ex.: o que mudou em relação ao caso base) — transferindo intuição sem criar dependência obrigatória de leitura externa.
-7. **Fronteira Nítida — Como Pensar vs. O que Entregar:** Separe visualmente a camada explicativa didático (tradução, intuição, dicas, exemplos e rastro mental) do **núcleo mínimo rigoroso** que basta escrever na folha da prova ou implementar na prática. Deixe claro o que pode ser citado como fato imediato e o que exige justificativa explícita (como condições de validade, não negatividade ou complexidade).
-8. **Síntese Final Ultracompacta (Micro-Resumo em Tópicos):** Feche o material com um bloco ultracompacto em bullets curtos reunindo as peças móveis essenciais, condições decisivas e pontos de falha fáceis de esquecer — desenhado tanto para capturar detalhes que passaram batido na leitura quanto para revisão relâmpago em 30 segundos.
+Use os rótulos padronizados em Title Case (quando usar caixas) e inclua todas as camadas que geram sinal real para a questão:
 
-## Calibragem de Extensão, Rotas e Ergonomia
-
-- **Extensão elástica real:** Nunca comprima um problema complexo num teto artificial de páginas só para igualá-lo ao tamanho de um exercício simples. Um aquecimento cabe leve em 1–2 páginas; um problema denso merece 4–5 páginas com mais bullets de conhecimento, exemplos numéricos e espaçamento visual real.
-- **Rota base vs. rota completa:** Quando um enunciado admitir uma solução simples válida e também uma solução mais forte/canônica esperada pela disciplina, explicite claramente as duas rotas (e quando cada uma basta) em vez de ocultar uma delas.
-- **Leitura confortável (inclusive mobile):** Evite blocos paredão e páginas entupidas de caixas coladas. Prefira hierarquia visual clara, espaçamento visual entre passos e tabelas enxutas.
+1. **`O Problema` (Enunciado Original Intacto):** reproduza o enunciado fiel (com número da lista/exercício e categoria de dificuldade/tática quando aplicável, ex.: _Aquecimento_, _Zona Quente_, _Desafio_).
+2. **`Traduzindo os Termos` (Português → Lógica → Matemática / Domínio):** decodifique o enunciado em linguagem direta: o que entra, o que precisa ser provado/construído, quais hipóteses estão escondidas nos símbolos e qual é o verdadeiro alvo.
+3. **`Pare e Pense (Antes de Olhar!)` + Dica Interna:** antes de cada salto decisivo, provoque o leitor com 1–2 perguntas concretas que forcem raciocínio ativo, acompanhadas de uma dica curta imediatamente abaixo para destravar sem entregar a resposta inteira.
+4. **Sacada Central + Tabela de Casos / Micro-Teste:** revele a ideia-chave ancorada imediatamente em uma tabela exaustiva de casos, micro-teste numérico ou rastro curto (eliminando saltos abstratos).
+5. **`Caixinha Autocontida` (_Just-in-Time_):** pílulas curtas com apenas o pré-requisito, definição, lema ou desigualdade que **este passo realmente usa**, inseridas exatamente onde são necessárias (nunca um apêndice genérico desconectado).
+6. **`Alerta de Pegadinha`:** explicite o erro clássico que derruba a maioria (ex.: assumir independência inexistente, esquecer hipótese de peso não negativo, confundir casos de borda ou complexidade).
+7. **`Por que Não Usamos Isso Aqui?` (Contraste de Ferramentas):** em 2–3 linhas, descarte a técnica famosa da disciplina que é desnecessária ou falha neste exercício (e, quando existir um bônus ou rota alternativa válida, compare as duas rotas com clareza).
+8. **`Passo a Passo Sem Saltos` (Núcleo Rigoroso de Entrega):** separe visualmente a camada didática da redação limpa, completa e sem lacunas que basta escrever na folha da prova (ou implementar), marcando explicitamente hipóteses usadas e análise de complexidade.
+9. **`Cola Mental em 3 Linhas`:** fechamento ultracompacto em 3 pontos diretos condensando a mecânica essencial, a condição decisiva e o resultado final para revisão em 20 segundos.
 
 ## Gotchas Específicos
 
-- **Comprimir questão complexa em limite fixo de páginas:** Forçar simetria artificial de tamanho entre problemas fáceis e avançados compromete o espaçamento visual e força saltos justamente onde o leitor mais precisa de apoio.
-- **Teoria desconectada dos exercícios:** Gerar guias teóricos prévios ou blocos cheios de fórmulas da matéria que não aparecem em nenhuma das questões-alvo drena a bateria cognitiva do leitor (_context overflow_).
-- **Misturar camada explicativa didático com redação final:** Explicar muito bem a lógica, mas deixar o leitor sem saber se precisa abrir certa conta, provar certo lema ou escrever pseudocódigo na entrega formal.
-- **Saltos abstratos sem âncora concreta:** Enunciar uma desigualdade ou passagem algorítmica apenas em símbolos quando um teste numérico de 1 linha ou uma tabelinha de casos faria o conceito ficar claro imediatamente.
-- **Omitir ou alongar o fechamento:** Esquecer o micro-resumo em tópicos no final — ou transformá-lo num parágrafo corrido — desperdiça o ganho de consolidação e revisão rápida.
+- **Empobrecer o método em resumo raso:** pular a tradução do enunciado, as pílulas _just-in-time_ ou o contraste _"Por que não usamos X?"_ reintroduz exatamente a perda de contexto que este modo elimina.
+- **Misturar raciocínio didático com texto final de prova:** deixe a fronteira explícita entre entender o problema e o que precisa ser escrito na entrega formal.
+- **Teoria órfã fora do ponto de uso:** nunca abra com 3 páginas de revisão genérica de matéria que não entra na questão.

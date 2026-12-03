@@ -5,43 +5,45 @@ description: ATIVE para transformar temas livres, necessidades práticas ou font
 
 # Material Studio
 
-Ambiente adaptável de autoria didática, técnica e prática que transforma qualquer tema livre, necessidade cotidiana ou fonte densa (inclusive repositórios compactados) em materiais rigorosos, confortáveis e prontos para uso — de guias rápidos e resoluções guiadas a compêndios multi-capítulo e séries mantíveis com base visual compartilhada.
+Oficina editorial e pedagógica agnóstica a formato para projetar, redigir e entregar materiais claros, rigorosos e ergonômicos a partir de temas livres, demandas práticas ou fontes densas.
 
 ## Invariantes Operacionais
 
-1. **Módulo antes de projetar:** carregue o(s) módulo(s) aplicável(is) em `references/` antes de estruturar ou produzir o material (inclusive após turnos de espera) — nunca opere de memória sem consultar a especificação.
-2. **Compilação determinística e zero _fallback_ silencioso:** em entregas mantíveis, séries ou coleções com fidelidade visual, gere o artefato exclusivamente a partir do código-fonte via compilador/biblioteca determinística real (`pdflatex`/`lualatex`, `WeasyPrint`, exportadores Org, geradores nativos EPUB/DOCX/PPTX) — nunca via gerador opaco nem recuando silenciosamente para `.md`.
-3. **Canal limpo, checkpoints seguros e higiene de sandbox:** quando o entregável for arquivo(s), nunca exiba integralmente texto/código integral no chat; em lotes densos, pause em checkpoints confortáveis sem assumir persistência de `/tmp`. Ao gerar `.md`/fontes via Python no sandbox, use `chr(96) * 3` (zero crases triplas literais em código/`stdout`), `stdout` curto e `find_spec`/`try...except ImportError` para pacotes não-stdlib (`weasyprint`, `fitz`, `pypdf`, `docx`).
-4. **Honestidade de validação e nomes exatos:** separe validação programática de conferência visual humana e garanta correspondência exata entre os nomes anunciados no chat e os arquivos exportados.
+1. **Despacho obrigatório de módulos (`references/`) + sobrevivência pós-compactação:** nunca produza material denso operando só de memória; carregue `references/production-architecture.md` e o módulo de estilo correspondente no mesmo turno. Em tarefas longas no Regime 3 (VM), grave um `style-contract.md` curto no workspace (motor, tema opt-in, rótulos, regras de pontuação) e releia-o antes do build final se ocorrer compactação de contexto.
+2. **Motor LaTeX padrão + Temas 100% Opt-In:** sempre que produzir em LaTeX, utilize **`lualatex`** como motor padrão (PDF 2.0, `fontspec`, `\directlua{}`). **Nunca aplique um tema do catálogo por padrão:** em pedidos livres, mantenha liberdade visual; carregue `theme-latex.md` ou `theme-html.md` apenas quando o usuário pedir um tema nomeado ou quando o build exigir compatibilidade específica de motor.
+3. **Separação de papéis em _pipe_, canal e persistência por regime:** com fontes anexadas, pacotes ou build compilável, componha com `artifact-workbench` (e `code-craft` sempre que o material incluir blocos de código, pseudocódigo ou `Makefile`). Entregue o material pronto no arquivo e mantenha o chat enxuto. No Regime 2 (Sandbox), pause em checkpoints confortáveis sem confiar em `/tmp`; no Regime 3 (VM), execute ponta a ponta salvando estado em pasta persistente.
+4. **Honestidade visual adaptativa:** no Regime 3 (VM com leitor de imagem), valide visualmente os PNGs renderizados (capa, sumário, diagramas/tabelas e última página) antes de entregar; nos Regimes 1 e 2, separe explicitamente validação programática de conferência visual humana.
 
 ## When to Use
 
-- Criar guia prático/comparativo, guia técnico de código/arquitetura, resumo de estudo, resolução guiada de exercícios/provas, obra de referência multi-capítulo ou série mantível em PDF, EPUB, HTML, Org Mode, slides, DOCX, livretos ou cards.
-- Em composição (_pipe_): como produtora do entregável final sobre insumos inspecionados silenciosamente pelo estágio de artefatos, com rigor de código da bancada de engenharia de código e/ou compressão da lente de síntese.
+- Transformar fontes densas (PDFs, livros, notas de aula, slides, artigos, repositórios) ou temas livres em materiais acabados.
+- Criar resoluções comentadas autocontidas de listas de exercícios, resumos, glossários de definições, guias práticos, livros matriz antifrágeis ou guias de código lado a lado com defesa oral.
+- Produzir séries homogêneas (vários capítulos/problemas sobre base visual compartilhada) ou entregas mantíveis com fontes e `Makefile`.
 
 ## Core Principles
 
-1. **Despacho de Módulos (`references/`):** Combine múltiplos módulos quando o pedido cruzar modos (ex.: `production-architecture.md` + modo temático):
+1. **Decisão Editorial sob Medida e Ortogonalidade (`Tema ≠ Estilo`):** Trate **aparência visual** (temas opt-in) e **estratégia editorial** (estilo de escrita) como eixos independentes que podem ser combinados livremente.
+2. **Despacho Modular (`references/` — obrigatório antes da produção):**
 
-| Natureza / Necessidade do material                                                                                         | Módulo a carregar                       |
-| :------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------- |
-| Decisões de formato, ergonomia/orçamento cognitivo, eixos narrativos, longevidade, base compartilhada, entrega e sub-lotes | `references/production-architecture.md` |
-| Listas de exercícios, problemas técnicos, questões de prova ou resoluções guiadas em leitura única contínua                | `references/problem-guided.md`          |
-| Resumos, sínteses ou guias de capítulo, aula, slides ou artigos em leitura única contínua                                  | `references/study-digest.md`            |
-| Obras longas, completas e multi-capítulo (livros, enciclopédias, apostilas completas, documentação extensa)                | `references/reference-compendium.md`    |
-| Guias práticos, comparativos, manuais de compra/decisão ou listas curadas do mundo real                                    | `references/practical-guide.md`         |
-
-2. **Composição Unix (_Pipe_):** Lidere didática, estrutura e meio do entregável final — delegando leitura de disco, build complexo, `Makefile` POSIX e auditoria técnica ao estágio de artefatos, delegando Clean Code/docstrings/POSIX em exemplos de código à bancada de engenharia de código, e cedendo economia de carga cognitiva quando co-ativada com a lente de síntese.
+| Necessidade do material                                                                                               | Módulo a carregar                       |
+| :-------------------------------------------------------------------------------------------------------------------- | :-------------------------------------- |
+| Decisões editoriais, orçamento cognitivo, escolha de formato (`lualatex`, HTML, EPUB, Org) e empacotamento            | `references/production-architecture.md` |
+| Resoluções autocontidas de listas/exercícios (9 camadas socráticas, sem perda de contexto)                            | `references/problem-guided.md`          |
+| Glossários de definições rastreadas (`Definições`) ou resumos autocontidos de 10–15 min (`Resumos`)                   | `references/study-digest.md`            |
+| Guias práticos, tutoriais orientados à ação e passo a passo de uso/configuração                                       | `references/practical-guide.md`         |
+| Compêndios de consulta e **Livro Matriz Antifrágil** (desacoplado de código volátil, pseudocódigo limpo)              | `references/reference-compendium.md`    |
+| **Guia de Código Lado a Lado + Defesa Oral** (acoplado a `arquivo:linha`, grafo de módulos, arguição)                 | `references/code-walkthrough.md`        |
+| Catálogo **opt-in** de temas visuais LuaLaTeX (`slate-cards`, `cobalt-pills`, `emerald-socratic`, `editorial-matrix`) | `references/theme-latex.md`             |
+| Padrões HTML/CSS para PDF (Chromium vs. WeasyPrint, fluxo contínuo, higiene geométrica de SVG inline)                 | `references/theme-html.md`              |
 
 ## Steps
 
-1. **Calibragem e Despacho:** Absorva a fonte ou tema (via estágio de artefatos quando houver anexos compactados/opacos) e carregue os módulos aplicáveis em `references/`. Faça 1–2 perguntas objetivas (ou proponha 1 amostra solta) apenas diante de ambiguidade real de alto impacto.
-2. **Arquitetura e Produção:** Monte base compartilhada em famílias homogêneas, produza pelo motor determinístico adequado apresentando definições no ponto de uso e higiene de sandbox, e avance em sub-lotes confortáveis com inventário ancorado nos checkpoints.
-3. **Validação e Entrega:** Verifique compilação limpa, consistência de notação, integridade do pacote e correspondência exata de nomes; entregue na interface proporcional com relato enxuto separando validação estrutural de conferência visual.
+1. **Diagnosticar e Despachar:** Identifique público, estilo editorial, longevidade (`Descartável ↔ Mantível`) e motor; carregue `production-architecture.md` + módulo de estilo (+ módulo de tema somente se solicitado ou necessário).
+2. **Estruturar e Produzir:** Em obras longas ou séries homogêneas, valide primeiro o sumário/piloto sobre base compartilhada; escreva no idioma pedido respeitando precisão conceitual e Clean Code em listagens.
+3. **Auditar e Entregar:** Valide compilação, logs e integridade (+ folha de contato PNG no Regime 3) e entregue com resumo enxuto no chat.
 
 ## Gotchas
 
-- **Cache miss, context overflow ou pular módulos:** Texto excessivamente resumido cheio de remissões externas, teoria sobressalente ou produção sem carregar `references/*.md`.
-- **Cair silenciosamente para Markdown ou gerador opaco:** Quebra reprodutibilidade local e fidelidade visual em entregas mantíveis ou séries.
-- **Vazar crases triplas ou dar `import` direto ao gerar fontes via Python:** Sempre use `chr(96) * 3` e `find_spec`/`try...except`.
-- **Concentrar lote grande num único turno ou exibir conteúdo integral no chat:** Pause em checkpoints limpos e mantenha o chat como painel de controle enxuto.
+- **Forçar tema pré-definido sem pedido:** Trave temas do catálogo como opt-in para preservar criatividade visual em demandas novas.
+- **Misturar Livro Matriz com Guia de Código:** Obras vivas desacopladas (`reference-compendium.md`) e guias acoplados a `arquivo:linha` (`code-walkthrough.md`) têm regras opostas; nunca misture os dois.
+- **Perder restrições após compactação na VM:** Grave `style-contract.md` no workspace e releia-o antes do build final.

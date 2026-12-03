@@ -1,56 +1,33 @@
-# Módulo — Clean Code Integral, Docstrings Idiomáticas e POSIX Moderno
+# Módulo — Clean Code Integral, Taxonomia de Comentários, Pseudocódigo e POSIX
 
-Especialização modular da `code-craft` com o padrão completo de legibilidade, docstrings por linguagem, precedência de repositórios existentes e portabilidade POSIX moderna (`sh`, utilitários CLI copiáveis, `Makefile` e C). Assume os `Invariantes Operacionais` do `SKILL.md` já ativas.
+Especialização modular da `code-craft` com o padrão completo de legibilidade, taxonomia tripartite de comentários, pseudocódigo didático limpo, docstrings por linguagem, precedência de repositórios e portabilidade POSIX moderna (`sh`, CLI, `Makefile` e C).
 
-## 1. Clean Code Integral e Docstrings Idiomáticas de Contrato
+## 1. Clean Code Integral e Taxonomia Tripartite de Comentários
 
-Todo código produzido ou refatorado — seja um script de 10 linhas, um comando estruturado, um módulo em C, um pacote Elisp ou um experimento em Assembly — deve ser legível em uma leitura rápida por quem nunca viu o arquivo:
+Todo código produzido ou revisado deve ser compreensível em uma leitura rápida:
 
-- **Nomes descritivos, zero abreviações crípticas:** escolha identificadores que revelem intenção real (`target_directory`, `line_count`, `compressed_data`) em vez de siglas opacas (`dir`, `cnt`, `buf`, `fh`, `st`, `ln`, `tmp1`).
-- **Funções coesas e fluxo limpo:** mantenha cada função focada em uma responsabilidade clara, prefira retornos antecipados para evitar aninhamento profundo e separe entrada/saída da lógica principal.
-- **Docstrings idiomáticas de contrato vs. comentários redundantes:** nunca narre o óbvio linha por linha em comentários. Em linguagens que integram docstrings ao runtime e à introspecção — **Python** (`__doc__`/`help()`), **Emacs Lisp** (`C-h f`/`C-h v`/`checkdoc`), família **Lisp** (`documentation`) e doc-comments públicos estruturados — escreva docstrings concisas em módulos, classes, comandos interativos e APIs públicas descrevendo contrato, parâmetros, retorno e efeitos colaterais (omitindo burocracia em helpers triviais).
-- **Diretivas semânticas de runtime:** cabeçalhos executáveis exigidos pelo interpretador ou compilador (`#!/bin/sh`, `#!/usr/libexec/flua`, `;;; -*- lexical-binding: t; -*-`, `;;;###autoload`) são instruções funcionais, nunca comentários descartáveis.
-- **Tratamento explícito de erro:** nunca silencie falhas de abertura de arquivo, chamadas de sistema, argumentos inválidos ou retornos de erro.
+- **Nomes descritivos, zero abreviações crípticas:** use identificadores que revelem intenção real (`target_directory`, `line_count`, `compressed_data`) em vez de siglas opacas (`dir`, `cnt`, `buf`, `fh`, `tmp1`).
+- **Funções coesas e tratamento explícito de erro:** prefira retornos antecipados, evite aninhamento profundo e nunca silencie erros de I/O, argumentos ou syscalls.
+- **Taxonomia tripartite de comentários (alinhada a projetos canônicos):**
+    1. _Sistema (permitido):_ shebangs (`#!/bin/sh`, `#!/usr/libexec/flua`), pragmas, cabeçalhos de linter e diretivas de runtime (`;;; -*- lexical-binding: t; -*-`, `;;;###autoload`).
+    2. _Estrutural (permitido quando a baseline adotar):_ separadores de seção padronizados (ex.: réguas de 64 `-` ou `### ===` em `Makefile` e `.gitignore`).
+    3. _Explicativo/narrativo (proibido):_ comentários `#`, `//`, `--` ou `/* ... */` narrando linha a linha o que o código já expressa — proibidos em código-fonte, configs e blocos de código dentro de Markdown/LaTeX.
+- **Docstrings idiomáticas de contrato:** em linguagens que integram docstrings ao runtime (**Python** `__doc__`, **Emacs Lisp** `C-h f`/`checkdoc`, família **Lisp**), escreva docstrings concisas em módulos, classes e APIs públicas (omitindo burocracia em helpers triviais).
 
-## 2. Precedência de Baseline e _Quality Gates_ de Repositórios Existentes
+## 2. Pseudocódigo Didático Limpo (Documentos, Livros e Apêndices)
 
-Ao editar um repositório existente, leia e respeite fielmente suas regras canônicas (`AGENTS.md`, `.editorconfig`, `.gitattributes`, linters, _githooks_, `Makefile`) antes de aplicar defaults genéricos:
+Ao produzir ou revisar listagens conceituais em livros técnicos e artigos (em _pipe_ com `material-studio`):
 
-- Convenções locais explícitas (`kebab-case` adotado pela baseline, política local de banners/comentários, `CRLF` obrigatório em `.ps1`/`.cmd`, redirecionamentos com aspas `> "/dev/null" 2>&1`, permissões octais de 4 dígitos `0755`/`0644` ou regras de `pre-commit`) **sempre prevalecem** no repositório.
-- Os defaults da bancada continuam regendo código novo, scripts avulsos e áreas não especificadas pela baseline local.
+- Mova toda motivação, invariante ou explicação para o parágrafo introdutório antes do bloco, mantendo o bloco de pseudocódigo **100% livre de comentários internos**.
+- Desacople o pseudocódigo de imports, SDKs, caminhos de disco ou classes voláteis de frameworks, usando identificadores de domínio legíveis.
 
-## 3. Portabilidade no Padrão POSIX Mais Moderno (`sh`, CLI, `Makefile` e C)
+## 3. Precedência de Baseline e Portabilidade POSIX Moderna
 
-- **Shell (`sh`) e utilitários CLI copiáveis:** escreva scripts e comandos portáveis sob o padrão POSIX mais moderno (sem fixar ano específico), compatíveis simultaneamente com `dash`, `sh` do FreeBSD e `sh` do NetBSD.
-- **Zero bashismos e zero gnuísmos:** evite `[[ ]]`, arrays, `source`, `echo -e`, `<(...)`, `grep -P`, `sed -i` sem sufixo portável, `find -printf` e flags longas exclusivas do GNU. Prefira `#!/bin/sh`, `set -eu`, `printf`, `command -v`, `$(...)` e aspas consistentes.
-- **`Makefile` e C:** aplique `.POSIX:` em `Makefile` portável (delegando detalhes de build de coleções ao estágio de artefatos quando em _pipe_) e APIs C/POSIX modernas por padrão.
-- **Exceção limpa (`Portável ↔ Nativo de SO`):** saia do POSIX deliberadamente sempre que o objetivo explorar recursos próprios de um sistema operacional ou ambiente específico (FreeBSD `flua`/jails/`kqueue`, Emacs Lisp, Linux `io_uring`/eBPF, macOS, Windows Win32/PowerShell/MSVC), convenções da baseline local ou pedido direto do usuário — deixando essa escolha explícita.
-
-Exemplo de referência em `sh` portável (compatível com `dash`, FreeBSD `sh` e NetBSD `sh`) seguindo Clean Code integral:
-
-```sh
-#!/bin/sh
-set -eu
-
-if [ "$#" -ne 1 ]; then
-    printf 'usage: %s <directory_path>
-' "$0" >&2
-    exit 1
-fi
-
-target_directory=$1
-
-if [ ! -d "$target_directory" ]; then
-    printf 'directory not found: %s
-' "$target_directory" >&2
-    exit 1
-fi
-
-find "$target_directory" -type f -name '*.sh' | LC_ALL=C sort
-```
+- **Precedência:** convenções explícitas em `AGENTS.md`, `.editorconfig`, `.gitattributes`, linters e hooks sempre prevalecem no repositório existente.
+- **Shell (`sh`) e CLI portáveis:** compatíveis simultaneamente com `dash`, FreeBSD `sh` e NetBSD `sh`. Evite `[[ ]]`, arrays, `source`, `echo -e`, `<(...)`, `grep -P`, `sed -i` sem sufixo portável e `find -printf`. Prefira `#!/bin/sh`, `set -eu`, `printf`, `command -v`, `$(...)` e aspas consistentes.
+- **Exceção limpa (`Portável ↔ Nativo de SO`):** saia do POSIX deliberadamente apenas para recursos nativos (`flua`, jails, `kqueue`, Emacs Lisp, `io_uring`, Win32/PowerShell) ou exigência explícita da baseline.
 
 ## 4. Gotchas Específicos
 
-- **Confundir docstring idiomática com comentário redundante (nos dois extremos):** Omitir docstrings de contrato em funções/comandos públicos de Python, Emacs Lisp ou Lisp (quebrando `help()`, `C-h f` e `checkdoc`) — ou escrever docstrings burocráticas repetindo o nome de um helper trivial.
-- **Vazar bashismos/gnuísmos por hábito de Linux/GNU:** Usar `echo -e`, `[[ ... ]]`, `grep -P`, `sed -i ''` vs. `sed -i` incompatível ou `find -printf` em comandos pensados para FreeBSD, NetBSD ou `dash`.
-- **Dogmatismo POSIX fora de lugar:** Forçar POSIX puro quando o pedido envolve `flua`, jails do FreeBSD, Emacs Lisp, Win32/PowerShell ou regras específicas de um repositório existente.
+- **Deixar comentários inline escaparem em apêndices LaTeX/Markdown:** trate listagens documentais com o mesmo rigor de Clean Code do código de produção.
+- **Usar escapes octais (`\033`) em scripts ou Makefiles:** prefira `$$'\e'` ou `\x1b` em `printf`.

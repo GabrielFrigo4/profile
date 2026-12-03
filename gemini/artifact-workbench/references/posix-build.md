@@ -1,101 +1,129 @@
-# Guia de Build Portável — Makefile POSIX Moderno
+# Guia de Build Portável — Makefile POSIX Moderno (`lualatex` Padrão)
 
-Módulo de referência da `artifact-workbench` para projetar e gerar arquivos `Makefile` limpos, portáveis e determinísticos em pacotes mantíveis ou coleções compiláveis. Assume os princípios universais do `SKILL.md` já ativos e foca exclusivamente em portabilidade POSIX moderna, Clean Code nas variáveis/receitas, higiene de diretórios e estrutura modular.
+Módulo de referência da `artifact-workbench` para projetar e montar arquivos `Makefile` limpos, portáveis, determinísticos e auto-documentados em pacotes mantíveis, coleções LaTeX e repositórios de projeto. No pacote final entregue, o arquivo deve chamar-se exatamente **`Makefile`** (sem extensão).
 
-No pacote final entregue ao usuário, o arquivo gerado deve se chamar sempre **`Makefile`** (exatamente assim, sem nenhuma extensão).
+## 1. Contrato de Portabilidade POSIX e Motor LaTeX Padrão
 
-## 1. Por que POSIX `make` Moderno e Portável
+- **Motor LaTeX padrão obrigatório:** utilize **`lualatex`** como compilador padrão (suporte nativo a PDF 2.0, Unicode via `fontspec` e blocos `\directlua{}`). Adote `pdflatex` somente sob solicitação explícita do usuário ou ausência irrecuperável de `lualatex`.
+- **Invariantes POSIX obrigatórios:** inicie com `.POSIX:`, itere lotes via `for` em `/bin/sh` portável (`dash`, FreeBSD `sh`, NetBSD `sh`), use `set -e`, dobre cifrões (`$$var`) em variáveis de shell e utilize **TAB real** em todas as receitas.
+- **Proibido (extensões GNU):** `$(shell ...)`, condicionais `ifeq`/`ifneq`/`ifdef`/`ifndef`, blocos `define`, atribuição `:=` e _pattern rules_ com `%`.
+- **Proibido em receitas coloridas:** escapes octais (`\033`, `\001`); utilize sempre `_e=$$(awk 'BEGIN{printf "%c",27}')` ou sequência hexadecimal `\x1b` em `printf` para compatibilidade com auditores estáticos.
+- **Dois perfis de compatibilidade de operadores:**
+    - _Perfil Padrão (POSIX moderno — FreeBSD `bmake`, NetBSD `make`, GNU `make`):_ permite `.SILENT:`, `MAKEFLAGS += --no-print-directory -s`, `?=` e `!=` (ex.: leitura de `VERSION`), com catálogo `help` colorido e feedback conciso por alvo.
+    - _Perfil Minimalista (BusyBox `make` / legado):_ restrinja-se a atribuição simples `=` e `@printf` sem `+=`/`?=`/`!=`.
 
-Muitos `Makefile` escritos no Linux usam extensões proprietárias do GNU `make` que quebram imediatamente no FreeBSD `bmake`, no NetBSD `make`, no macOS ou no BusyBox `make`. Para garantir reprodutibilidade em qualquer sistema Unix sob o padrão POSIX mais moderno (sem fixar ano específico), toda receita deve respeitar estes invariantes — salvo quando o usuário pedir explicitamente uma extensão específica de plataforma:
+## 2. Anatomia Modular do `Makefile` em Blocos Combináveis
 
-- **Obrigatório:** iniciar o arquivo com a diretiva `.POSIX:` na primeira linha, usar atribuição simples (`=`) para compatibilidade universal (inclusive com implementações minimalistas como BusyBox `make`), iterar lotes via `for` em `/bin/sh` portável (compatível com `dash`, `sh` do FreeBSD e `sh` do NetBSD) e dobrar o cifrão (`$$variable`) em variáveis de shell dentro das receitas.
-- **Proibido (extensões fora do padrão POSIX):** `$(shell ...)`, condicionais (`ifeq`, `ifneq`, `ifdef`, `ifndef`), blocos `define`, atribuição `:=` (o equivalente padronizado no POSIX moderno é `::=`) e _pattern rules_ com `%`.
-- **Cautela com operadores do POSIX moderno (`+=`, `?=`, `::=`, `!=`):** embora padronizados nas revisões recentes do POSIX, podem falhar em implementações legadas ou minimalistas como BusyBox `make`; evite-os em receitas de portabilidade máxima quando `=` resolver limpo.
-- **Portabilidade de shell:** prefira `printf` em vez de `echo -e` (cujo comportamento varia entre shells) e abra receitas multi-linha com `set -e` para abortar imediatamente ao primeiro erro.
+Combine apenas os blocos necessários ao projeto real (evitando alvos mortos que não fazem nada).
 
-## 2. Anatomia do `Makefile` por Seções
+### Bloco A — Cabeçalho, Variáveis e `.PHONY`
 
-Abaixo estão os quatro blocos que compõem um `Makefile` limpo para compilação de documentos LaTeX (com suporte opcional a base visual compartilhada). Monte o arquivo final combinando estas seções na ordem apresentada e ajustando apenas as variáveis do primeiro bloco ao projeto real.
-
-### Cabeçalho e Variáveis de Configuração
-
-Define o padrão POSIX, o motor de compilação (`pdflatex` ou `lualatex`), flags não interativas para evitar bloqueios em caso de erro, o diretório temporário que isola arquivos auxiliares (`BUILD_DIRECTORY`), o destino dos artefatos finais (`OUTPUT_DIRECTORY`), a lista de nomes-base sem extensão (`DOCUMENTS`) e, quando houver série homogênea, o diretório da base compartilhada (`SHARED_DIRECTORY`, deixado vazio em documentos independentes).
+Define a diretiva `.POSIX:`, silenciamento de eco, metadados do projeto, motor `lualatex`, pastas isoladas de intermediários (`.build` ou `build`) e destino dos PDFs prontos (`.` ou `dist`).
 
 ```makefile
 .POSIX:
+.SILENT:
 
-LATEX_ENGINE     = pdflatex
-LATEX_FLAGS      = -interaction=nonstopmode -halt-on-error
-BUILD_DIRECTORY  = build
-OUTPUT_DIRECTORY = .
-DOCUMENTS        = main
-SHARED_DIRECTORY =
+MAKEFLAGS += --no-print-directory -s
+
+# ----------------------------------------------------------------
+# Makefile: {{PROJECT_NAME}}
+# ----------------------------------------------------------------
+
+.PHONY: help all build build-latex unit check audit clean distclean
+
+APP         ?= {{APP_NAME}}
+VERSION     != cat VERSION 2> "/dev/null" || echo "1.0.0"
+SRC_DIR     = src
+STYLE_DIR   = style
+BUILD_DIR   = build
+OUT_DIR     = .
+LUA_ENGINE  = lualatex
+LUA_FLAGS   = -interaction=nonstopmode -halt-on-error
+DOCUMENTS   = main
 ```
 
-### Alvos de Entrada e Ajuda (`all` e `help`)
+### Bloco B — Catálogo `help` Estruturado e Colorido (Sem Escapes Octais)
 
-O primeiro alvo (`all`) define o comportamento padrão ao rodar apenas `make`. O alvo `help` documenta os comandos disponíveis usando `printf` POSIX, útil especialmente em coleções com múltiplos arquivos ou alvos extras.
+Documenta todos os comandos reais do projeto agrupados por seção semântica. As funções auxiliares `cmd()` e `sec()` vivem no subshell da receita usando `_e=$$(awk 'BEGIN{printf "%c",27}')`.
 
 ```makefile
-all: pdf
-
+### ================================
+### HELP & DOCUMENTATION
+### ================================
 help:
-	@printf 'Alvos disponiveis:\n'
-	@printf '  make all       - Compila todos os documentos (padrao)\n'
-	@printf '  make pdf       - Gera PDFs em "%s" com intermediarios em "%s"\n' "$(OUTPUT_DIRECTORY)" "$(BUILD_DIRECTORY)"
-	@printf '  make clean     - Remove intermediarios de compilacao ("%s")\n' "$(BUILD_DIRECTORY)"
-	@printf '  make distclean - Remove intermediarios e PDFs gerados\n'
+	_e=$$(awk 'BEGIN{printf "%c",27}'); 	cmd() { printf "    $${_e}[36mmake %-22s$${_e}[0m %s
+" "$$1" "$$2"; }; 	sec() { printf "
+  $${_e}[1;33m%s$${_e}[0m
+" "$$1"; }; 	printf "
+  $${_e}[1;37m%s — Catalogo de Comandos$${_e}[0m (v%s)
+" "$(APP)" "$(VERSION)"; 	printf "  ============================================================
+"; 	sec "Compilacao:"; 	cmd "all"            "Compila todos os documentos via lualatex em $(OUT_DIR)/"; 	cmd "build-latex"    "Compila PDFs finais em dist/ para integracao CI"; 	cmd "unit N=main"    "Compila apenas um documento especifico (ex.: make unit N=cap01)"; 	sec "Qualidade & Diagnostico:"; 	cmd "check"          "Valida toolchain (lualatex), logs sem erros/refs quebradas e PDFs"; 	sec "Manutencao & Limpeza:"; 	cmd "clean"          "Remove intermediarios de compilacao ($(BUILD_DIR)/)"; 	cmd "distclean"      "Remove $(BUILD_DIR)/ e todos os PDFs gerados"; 	echo ""
 ```
 
-### Receita de Compilação Isolada (`pdf`)
+### Bloco C — Compilação Isolada em Dupla Passagem (`all`, `build`, `build-latex` e `unit`)
 
-Cria os diretórios necessários, percorre cada item em `DOCUMENTS` e executa **duas passagens** do compilador para resolver referências cruzadas, sumários e paginação (`\ref`, `\pageref`, `lastpage`). Todos os intermediários (`.aux`, `.log`, `.out`) ficam confinados em `BUILD_DIRECTORY`, e apenas o PDF pronto é copiado para `OUTPUT_DIRECTORY`. Quando `SHARED_DIRECTORY` está preenchido, `TEXINPUTS` inclui a pasta compartilhada sem perder os caminhos padrão do sistema (o `:` final em `$${TEXINPUTS:-}` é essencial).
+Verifica a presença de `lualatex`, isola intermediários em `$(BUILD_DIR)` e executa **duas passagens** (para estabilizar sumário, `
+ef` e contagem total de páginas). Note o `:` final obrigatório em `TEXINPUTS` para preservar os caminhos padrão do TeX Live.
 
 ```makefile
-pdf:
-	@set -e; \
-	mkdir -p "$(BUILD_DIRECTORY)" "$(OUTPUT_DIRECTORY)"; \
-	for document in $(DOCUMENTS); do \
-		printf '[build] %s.tex -> %s/%s.pdf\n' "$$document" "$(OUTPUT_DIRECTORY)" "$$document"; \
-		if [ -n "$(SHARED_DIRECTORY)" ]; then \
-			TEXINPUTS=".:$(SHARED_DIRECTORY):$${TEXINPUTS:-}" \
-				$(LATEX_ENGINE) $(LATEX_FLAGS) -output-directory="$(BUILD_DIRECTORY)" "$$document.tex" >/dev/null; \
-			TEXINPUTS=".:$(SHARED_DIRECTORY):$${TEXINPUTS:-}" \
-				$(LATEX_ENGINE) $(LATEX_FLAGS) -output-directory="$(BUILD_DIRECTORY)" "$$document.tex" >/dev/null; \
-		else \
-			$(LATEX_ENGINE) $(LATEX_FLAGS) -output-directory="$(BUILD_DIRECTORY)" "$$document.tex" >/dev/null; \
-			$(LATEX_ENGINE) $(LATEX_FLAGS) -output-directory="$(BUILD_DIRECTORY)" "$$document.tex" >/dev/null; \
-		fi; \
-		cp "$(BUILD_DIRECTORY)/$$document.pdf" "$(OUTPUT_DIRECTORY)/$$document.pdf"; \
-	done
+### ================================
+### BUILD ORCHESTRATION
+### ================================
+all:
+	set -e; 	if ! command -v $(LUA_ENGINE) > "/dev/null" 2>&1; then 		printf 'Erro: %s nao encontrado no PATH.
+' "$(LUA_ENGINE)" >&2; 		exit 1; 	fi; 	mkdir -p "$(BUILD_DIR)" "$(OUT_DIR)"; 	for document in $(DOCUMENTS); do 		printf '[build] %s.tex -> %s/%s.pdf
+' "$$document" "$(OUT_DIR)" "$$document"; 		mkdir -p "$(BUILD_DIR)/$$document"; 		TEXINPUTS=".:$(SRC_DIR):$(STYLE_DIR):$${TEXINPUTS:-}" 			$(LUA_ENGINE) $(LUA_FLAGS) -output-directory="$(BUILD_DIR)/$$document" "$$document.tex" > "$(BUILD_DIR)/$$document/build.log" 2>&1; 		TEXINPUTS=".:$(SRC_DIR):$(STYLE_DIR):$${TEXINPUTS:-}" 			$(LUA_ENGINE) $(LUA_FLAGS) -output-directory="$(BUILD_DIR)/$$document" "$$document.tex" >> "$(BUILD_DIR)/$$document/build.log" 2>&1; 		cp "$(BUILD_DIR)/$$document/$$document.pdf" "$(OUT_DIR)/$$document.pdf"; 	done
+
+build: all
+
+build-latex:
+	$(MAKE) all OUT_DIR=dist
+
+unit:
+	set -e; 	if [ -z "$${N}" ]; then 		printf 'Uso: make unit N=<nome_base>
+' >&2; 		exit 1; 	fi; 	$(MAKE) all DOCUMENTS="$${N}"
 ```
 
-### Higiene e Limpeza (`clean` e `distclean`)
+### Bloco D — Diagnóstico e Auditoria (`check`, `audit`, `ci`)
 
-Separa dois níveis de limpeza: `clean` apaga somente a pasta de intermediários de compilação mantendo os PDFs prontos intactos, enquanto `distclean` remove também todos os artefatos gerados para devolver o diretório ao estado puro de código-fonte.
+Valida a toolchain disponível e varre os logs de compilação em busca de erros fatais (`! `), referências indefinidas (`undefined references`) ou PDFs ausentes. Em repositórios com `.scripts/audit/all.py`, acrescente o alvo `audit` com `PYTHONDONTWRITEBYTECODE=1`.
 
 ```makefile
+### ================================
+### QUALITY & VERIFICATION
+### ================================
+check:
+	set -e; 	command -v $(LUA_ENGINE) > "/dev/null" 2>&1 || { printf 'Erro: %s ausente.
+' "$(LUA_ENGINE)" >&2; exit 1; }; 	for document in $(DOCUMENTS); do 		if [ ! -s "$(OUT_DIR)/$$document.pdf" ]; then 			printf 'Ausente ou vazio: %s/%s.pdf
+' "$(OUT_DIR)" "$$document" >&2; 			exit 1; 		fi; 		if [ -f "$(BUILD_DIR)/$$document/$$document.log" ] && grep -E '^(![ ]|LaTeX Warning: There were undefined references)' "$(BUILD_DIR)/$$document/$$document.log" > "/dev/null" 2>&1; then 			printf 'Falha detectada no log de %s
+' "$$document" >&2; 			exit 1; 		fi; 	done; 	printf '[ok] Verificacao concluida sem erros.
+'
+```
+
+### Bloco E — Higiene em Dois Níveis (`clean` e `distclean`)
+
+Separa a remoção de intermediários (`clean`, preservando os PDFs prontos) da limpeza total (`distclean`, devolvendo o diretório ao estado puro de fontes).
+
+```makefile
+### ================================
+### CLEANUP
+### ================================
 clean:
-	rm -rf "$(BUILD_DIRECTORY)"
+	rm -rf "$(BUILD_DIR)"
 
 distclean: clean
-	@set -e; \
-	for document in $(DOCUMENTS); do \
-		rm -f "$(OUTPUT_DIRECTORY)/$$document.pdf"; \
-	done
+	set -e; 	for document in $(DOCUMENTS); do 		rm -f "$(OUT_DIR)/$$document.pdf" "dist/$$document.pdf"; 	done; 	rm -rf dist
 ```
 
-## 3. Adaptações para Outros Motores
+## 3. Adaptações para Outros Motores (Chromium / WeasyPrint / Pandoc)
 
-O mesmo esqueleto POSIX se adapta facilmente quando o pacote não usa LaTeX:
-
-- **HTML/CSS via WeasyPrint:** troque o motor para `weasyprint` e substitua a dupla passagem por uma chamada única `$(PDF_ENGINE) "$$document.html" "$(OUTPUT_DIRECTORY)/$$document.pdf"`, dispensando `BUILD_DIRECTORY` se não houver intermediários.
-- **Pandoc (Org Mode `.org` ou Markdown → PDF/EPUB/HTML):** centralize flags comuns em uma variável `PANDOC_FLAGS`, passe o arquivo de estilo/template via opção explícita e mantenha `all`, `help`, `clean` e `distclean` simétricos.
-- **Indentação obrigatória:** toda linha de comando dentro de uma receita exige **caractere TAB real** (nunca espaços), pois qualquer implementação de `make` rejeita receitas indentadas com espaços.
+- **HTML/CSS para PDF:** substitua `LUA_ENGINE` por `chromium --headless --disable-gpu --print-to-pdf=...` ou `weasyprint` em passagem única, mantendo `all`, `help`, `check`, `clean` e `distclean` simétricos.
+- **Pandoc (Org/Markdown):** centralize `PANDOC_FLAGS` (incluindo `--pdf-engine=lualatex` quando gerar PDF via LaTeX) e preserve o isolamento em `$(BUILD_DIR)`.
 
 ## 4. Gotchas Específicos
 
-- **Colocar extensão no arquivo final:** O arquivo entregue no pacote compilável deve ser sempre `Makefile` puro, nunca `Makefile.txt` ou `Makefile.posix`.
-- **Esquecer os dois pontos finais no `TEXINPUTS`:** Escrever `TEXINPUTS=".:$(SHARED_DIRECTORY)"` sem o `:` final (ou `:$${TEXINPUTS:-}`) sobrescreve os caminhos padrão do TeX e impede o compilador de encontrar pacotes instalados no sistema.
-- **Misturar espaços com TAB nas receitas:** Produz `missing separator` imediato ao rodar `make`.
-- **Pular a validação antes de empacotar:** Sempre valide o `Makefile` gerado seguindo `references/document-audit.md` e execute uma rodada real de `make && make clean` no workspace isolado antes de fechar o pacote final.
+- **Esquecer os dois pontos finais em `TEXINPUTS`:** escrever `TEXINPUTS=".:$(STYLE_DIR)"` sem `:$${TEXINPUTS:-}` bloqueia a resolução dos pacotes instalados no sistema.
+- **Espaços no lugar de TAB:** qualquer linha de receita indentada com espaços gera `missing separator` em `make`.
+- **Escapes octais em cores ANSI:** nunca use `\033` ou `\001`; utilize `_e=$$(awk 'BEGIN{printf "%c",27}')` ou `\x1b`.
+- **Compilar com `pdflatex` por padrão:** quebre a inércia legada e use sempre `lualatex`, validando `make && make check && make clean` antes de empacotar.

@@ -101,3 +101,15 @@ Um módulo só funciona em um chat novo se a skill ser ativada automaticamente n
 - **Listas negativas permanentes ou ferramentas passageiras hardcoded:** Declarar no módulo que tal formato "não funciona" (em vez de sondar o ambiente _probe-first_) ou fixar nomes efêmeros da moda — diferenciando-os sempre dos pilares canônicos estáveis.
 - **Módulo órfão ou duplicação da classe base:** Criar arquivo auxiliar sem apontamento claro no `SKILL.md`, ou repetir nele os princípios universais da classe base.
 - **Overengineering por estética ou duplicação entre skills:** Fragmentar uma skill simples sem necessidade, ou copiar o mesmo guia técnico em duas skills diferentes em vez de compor em _pipe_.
+
+## Matriz de 3 Regimes de Capacidade (Padrão Dual-Mode)
+
+Toda skill com impacto em I/O, build, auditoria ou orquestração deve modelar comportamento condicional por capacidade real detectada no turno (sem depender de rótulos de UI):
+
+| Regime                                 | Assinatura técnica                                                                                               | Comportamento preservado / habilitado                                                                                                                                      |
+| :------------------------------------- | :--------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Regime 1 — Chat sem execução**       | Sem Python e sem shell                                                                                           | Aviso honesto de ausência de runtime, degradação limpa mantendo módulos de skills parceiras, auditoria inline com ceticismo de extrator PDF/OCR.                           |
+| **Regime 2 — Sandbox Python restrito** | Python efêmero (`/mnt/data`), sem bash persistente nem leitor visual PNG                                         | 100% das proteções de Chat Normal (`chr(96) * 3`, `stdout` curto, `find_spec`, batching em 2 fases, conferência visual humana declarada).                                  |
+| **Regime 3 — Work / VM completa**      | Bash persistente, filesystem local, compiladores (`lualatex`, `make`, Chromium, `pdftoppm`) e leitura visual PNG | Fluxo por marcos (máx. 3 compilações), `unzip -DD`, leitura multimodal para anexos `> 45 MiB`, `style-contract.md` anti-compactação e auditoria visual obrigatória em PNG. |
+
+**Princípio de Ortogonalidade (`Tema ≠ Estilo`, `Opt-In ≠ Padrão`):** nunca funda eixos independentes (ou opostos) no mesmo módulo de `references/`. Recursos opinativos como temas visuais devem ser opt-in por nome genérico, mantendo a liberdade criativa no comportamento padrão.
