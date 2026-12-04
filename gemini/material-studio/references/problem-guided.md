@@ -27,3 +27,8 @@ Use os rótulos padronizados em Title Case (quando usar caixas) e inclua todas a
 - **Empobrecer o método em resumo raso:** pular a tradução do enunciado, as pílulas _just-in-time_ ou o contraste _"Por que não usamos X?"_ reintroduz exatamente a perda de contexto que este modo elimina.
 - **Misturar raciocínio didático com texto final de prova:** deixe a fronteira explícita entre entender o problema e o que precisa ser escrito na entrega formal.
 - **Teoria órfã fora do ponto de uso:** nunca abra com 3 páginas de revisão genérica de matéria que não entra na questão.
+
+## Padrão Visual e Motor Recomendado
+
+- **Layout socrático pronto de fábrica (sem precisar anexar referência):** ao produzir resoluções por este módulo, aplique diretamente a hierarquia de banner colorido por nível (_Aquecimento_ verde, _Zona Quente_ âmbar, _Desafio_ carmesim), cartões semânticos coloridos com borda esquerda e cartão escuro (`#0F172A`) para a _Cola Mental em 3 Linhas_ — salvo se o usuário pedir outra estética.
+- **Escolha de motor:** use **HTML/CSS + WeasyPrint** para lotes rápidos de vários exercícios individuais em PDF (ex.: 15–25 PDFs em `.zip`); use **LuaLaTeX** com `Template.tex` compartilhado + `Makefile` quando o usuário pedir fontes editáveis ou coleção mantível.

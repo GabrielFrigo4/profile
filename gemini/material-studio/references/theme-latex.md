@@ -6,7 +6,7 @@ Catálogo de temas visuais pré-definidos da `material-studio` para documentos L
 
 Todo documento LaTeX gerado adota **`lualatex`** como motor padrão (dispensando `inputenc` e `fontenc` legados):
 
-- **PDF 2.0 e fontes modernas:** habilite `\DocumentMetadata{pdfversion=2.0}` quando a versão do TeX Live suportar (verificado no `probe-first`), carregue `fontspec` e `microtype`, e prefira fontes limpas disponíveis no ambiente (ex.: `Inter` ou `TeX Gyre Heros` para sans-serif, `TeX Gyre Pagella` ou `Latin Modern` para serifado, `DejaVu Sans Mono` para código).
+- **Fontes modernas e cautela com PDF 2.0:** carregue `fontspec` e `microtype`; **não** habilite `\DocumentMetadata{pdfversion=2.0}` por padrão em TeX Live Debian/Ubuntu (`pdfmanagement-testphase` pode entrar em loop infinito no `\end{document}` ao combinar com `tcolorbox` + `hyperref`) — use-o apenas após validar com `timeout 15s` no `probe-first`, e prefira fontes limpas disponíveis no ambiente (ex.: `Inter` ou `TeX Gyre Heros` para sans-serif, `TeX Gyre Pagella` ou `Latin Modern` para serifado, `DejaVu Sans Mono` para código).
 - **Datas dinâmicas nativas em PT-BR (sem depender de locale do SO):** utilize macros baseadas em `\day`, `\month` e `\year` (ou `\directlua{}`) para capa e edição atual, preservando datas históricas fixas no corpo do texto.
 - **Proteção contra quebras e estouros:**
     - Quebra segura de URLs longas: `\def\UrlBreaks{\do\/\do-\do_\do.\do=\do?\do&}` + `\sloppy` em URLs/monoespaçados longos.
@@ -15,6 +15,7 @@ Todo documento LaTeX gerado adota **`lualatex`** como motor padrão (dispensando
     - Listagens copiáveis: em `listings`, mapeie `literate={-}{{-}}1 {=}{{=}}1` para evitar corrupção de operadores ao copiar do PDF.
     - Auto-numeração de banners e referências dinâmicas: faça `\chapterbanner` prefixar automaticamente `Capítulo \thechapter` após `\refstepcounter{chapter}` (nunca passe número literal de capítulo no argumento do banner) e referencie capítulos/seções sempre via `\label{...}`/`\ref{...}` (nunca `Seção~8.2` hardcoded), garantindo renumeração segura sem dessincronização.
     - Rodapé sem dependência frágil: use `\AtEndDocument{\label{DocLastPage}}` quando `lastpage.sty` não estiver instalado.
+    - **Hiperlinks, cabeçalho e sumário sem colisões:** ao reiniciar `\setcounter{section}{0}` em documentos `article` com múltiplos capítulos, redefina também `\renewcommand{\theHsection}{\thechapter.\arabic{section}}` para evitar `duplicate destination` no `hyperref`; use `headheight=20pt` no `geometry` com `fontspec` (`Inter`) para evitar warnings do `fancyhdr`; e ajuste `\usepackage{tocloft}` (`\setlength{\cftsecnumwidth}{2.6em}`) para evitar sobreposição entre números/rótulos e títulos no Sumário.
 
 ## 2. Os 4 Temas Visuais Genéricos (Nomes Agnósticos a Assunto)
 

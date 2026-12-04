@@ -13,13 +13,13 @@ Um Livro Matriz sobrevive a refatorações de código sem ficar obsoleto na sema
 - **Regra Anti-Backlog:** nunca polua títulos de capítulos ou seções com tags de status (_"[PENDENTE]"_, _"[EM DESENVOLVIMENTO]"_). Concentre o estado de maturidade em uma única tabela de abertura (_Mapa de Maturidade_).
 - **Os 4 Vetos Permanentes de Antifragilidade:**
     1. _Zero bastidor editorial ou changelog:_ nunca inclua tabelas de histórico de versões (`v1`/`v2`/`v3`), notas de diagramação, receitas de `make` ou nuvem (`Google Drive`) no miolo do livro (isso pertence ao Git/`README`).
-    2. _Zero detalhes voláteis de implementação:_ nomes literais de arquivos, repositórios na prosa, classes, funções ou refatorações ficam nos repositórios.
+    2. _Zero detalhes voláteis de implementação (sem apagar a identidade âncora):_ nomes literais de arquivos, funções, dimensões/limiares descartáveis ou refatorações ficam nos repositórios; porém plataformas ou ecossistemas âncora que definem a identidade estratégica do projeto podem permanecer nomeados quando relevantes.
     3. _Zero contagens vivas mutáveis fora de experimentos datados:_ preserve números de benchmarks concluídos e datados, mas nunca chumbe na prosa totais mutáveis de bancos em crescimento (ex.: quantos nós/passagens existem hoje).
     4. _Fonte única para horizonte aberto:_ nunca espalhe status efêmeros ("contato futuro", "ainda não conversado") pelo prefácio ou capítulos; concentre decisões vivas em uma única seção assumidamente móvel (Quadro-Radar).
 
 ## 2. Arquitetura de Compêndio Multi-Capítulo
 
-1. **Mapa da Obra e Glossário Unificado:** sumário hierárquico, guia rápido de leitura (como navegar por perfil de leitor) e glossário unificado de termos/siglas.
+1. **Mapa da Obra e Glossário Unificado:** sumário hierárquico e glossário unificado de termos/siglas. Um guia rápido de leitura por perfil é **opcional** (dispense em obras curtas projetadas para leitura linear contínua).
 2. **Base Visual e Convenções Globais:** compartilhe uma única base (`style/book-style.tex` ou CSS comum), travando notação, níveis de título e caixas padronizadas.
 3. **Capítulos com Autonomia Parcial:** cada capítulo abre com `Mapa do capítulo`, usa referências cruzadas precisas (`Seção X.Y`) e fecha com síntese curta (_Cola Mental em 3 Linhas_).
 4. **Produção Segura:** em obras grandes, feche primeiro o sumário e 1 capítulo-piloto antes de escalar; no Regime 3 (VM), grave `style-contract.md` para proteger estilo e regras após compactação.

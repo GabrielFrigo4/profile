@@ -100,3 +100,12 @@ Ao auditar o PDF final (`PyMuPDF` ou `pypdf`):
 
 - **Confiar apenas no `exit 0` ou truncar a prévia na página 15:** erros visuais graves (faixas cobrindo texto, colisões em SVG, páginas-toco finais) passam com `exit 0`; no Regime 3, audite sempre a folha de contato completa.
 - **Tratar `??` em documentação técnica como erro automático:** confirme no `.log` se é referência quebrada ou operador de linguagem.
+
+## 5. Adendo Empírico — LuaLaTeX (`fontspec`), Cobertura Total e Slides Beamer
+
+1. **Proibição de busca textual cega em PDFs LuaLaTeX (`fontspec`):** tanto `pypdf` quanto `pdftotext` frequentemente falham na extração de palavras com ligaduras ou fontes OpenType (ex.: `Inter`) no LuaLaTeX, gerando âncoras vazias (`[]`) e falsos negativos de páginas-toco. Em builds LaTeX:
+    - Extraia o mapa exato de capítulos/seções e números de página diretamente de `build/*.toc` e `build/*.aux`.
+    - Detecte páginas-toco medindo a **ocupação vertical real de pixels não-brancos** nos PNGs renderizados (ou bounding box via `PyMuPDF`), nunca confiando apenas em `len(text) < 350`.
+    - Sempre faça o script de auditoria falhar alto (_fail-loud_) se qualquer âncora esperada retornar vazia.
+2. **Cobertura visual de 100% em livros até ~50 páginas (Regime 3):** em vez de amostrar subconjuntos manuais (que deixam escapar figuras flutuantes e títulos órfãos), renderize **100% das páginas** em folhas de contato `4×2` (38–40 páginas cabem em apenas 5 PNGs leves). Para obras maiores que ~50 páginas, monte a lista programaticamente como `{capa} ∪ {sumário} ∪ {páginas alteradas via .toc/.aux} ∪ {última página}` — nunca chute números de página à mão.
+3. **Desduplicação de overlays em slides Beamer (PDF):** apresentações compiladas com `\pause`/`\onslide` duplicam 40%–60% das páginas. Antes de extrair texto para destilação ou auditoria, agrupe páginas consecutivas com o mesmo título mantendo apenas o quadro mais completo (maior comprimento de texto), economizando contexto sem perder fórmulas.

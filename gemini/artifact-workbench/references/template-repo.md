@@ -54,8 +54,8 @@ jobs:
 
             - name: Install LuaLaTeX Toolchain
               run: |
-                  sudo DEBIAN_FRONTEND=noninteractive apt update
-                  sudo DEBIAN_FRONTEND=noninteractive apt install -y --no-install-recommends             texlive-luatex             texlive-latex-recommended             texlive-latex-extra             texlive-fonts-recommended             texlive-fonts-extra             texlive-lang-portuguese             texlive-pictures             fonts-texgyre             fonts-dejavu-core             fonts-inter
+                  sudo DEBIAN_FRONTEND=noninteractive apt-get update
+                  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends             texlive-luatex             texlive-latex-recommended             texlive-latex-extra             texlive-fonts-recommended             texlive-fonts-extra             texlive-lang-portuguese             texlive-pictures             fonts-texgyre             fonts-dejavu-core             fonts-inter
 
             - name: Compile LaTeX Documents Into dist/
               run: make build-latex

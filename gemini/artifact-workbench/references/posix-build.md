@@ -124,3 +124,4 @@ distclean: clean
 - **Escapes octais em cores ANSI:** nunca use `\033` ou `\001`; utilize `_e=$$(awk 'BEGIN{printf "%c",27}')` ou `\x1b`.
 - **Usar `MAKEFLAGS += --no-print-directory` ou `?=`/`!=` sem necessidade:** `--no-print-directory` é flag exclusiva do GNU `make` e quebra no FreeBSD `bmake`; `.SILENT:` + `=` puro resolve de forma 100% portável.
 - **Compilar com `pdflatex` por padrão:** quebre a inércia legada e use sempre `lualatex`, validando `make && make check && make clean` antes de empacotar.
+- **Compilar sem sondar pacotes e fontes antes (`probe-first`):** antes de rodar `make all`, leia o `Makefile` e o preâmbulo/estilo (`.sty`/`Template.tex`), valide todos os `\usepackage` com `kpsewhich` e as fontes com `fc-list` em um único passo, e nunca execute `lualatex` avulso na raiz quando houver `Makefile` no projeto.
