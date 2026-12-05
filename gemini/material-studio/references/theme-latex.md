@@ -60,7 +60,18 @@ Qualquer tema abaixo pode ser aplicado a qualquer disciplina ou domínio (engenh
     - Motor híbrido de caixas: pílulas flutuantes para definições/estruturas + as 8 caixas socráticas em Title Case + cartão escuro _Cola Mental em 3 Linhas_.
     - Tabelas leves (`booktabs` + `colortbl`, cabeçalho menta, zero grades verticais) e diagramas TikZ limpos.
 
-## 3. Portabilidade `tcolorbox` vs. Fallback TikZ Puro
+## 3. Acabamento de Precisão em Cartões (`tcolorbox` e TikZ Puro)
 
-- **Com `tcolorbox` disponível (TeX Live completo):** prefira `\usepackage[most]{tcolorbox}` com opção `breakable` para quebras de página automáticas em caixas longas.
-- **Em ambientes TeX enxutos sem `tcolorbox`:** implemente as caixas via `lrbox` + nó `tikzpicture` com `inner sep` interno (nunca coloque `\vspace` fora da `minipage` do nó, para evitar que a faixa/pílula superior cubra a 1ª linha do conteúdo).
+1. **Barra lateral recortada na curva (proibido barra reta vazando do canto arredondado):**
+    - **TikZ puro (ambientes TeX enxutos sem `tcolorbox`, 100% portável):** declare `\pgfdeclarelayer{cardbg}` e `\pgfsetlayers{cardbg,main}` e desenhe fundo + barra esquerda dentro de `\begin{scope}\clip[rounded corners=5.5pt] (box.south west) rectangle (box.north east); ... \end{scope}` na camada `cardbg`, fechando por fora com `\draw[borda, line width=0.55pt, rounded corners=5.5pt]`. Nunca desenhe `\fill rectangle` ancorado em `box.north west` sem `\clip`.
+    - **Com `tcolorbox` (`\usepackage[most]{tcolorbox}` + `breakable`):** desenhe a faixa esquerda dentro de `underlay={\begin{tcbclipframe}\fill[cor] (frame.north west) rectangle ([xshift=3.8pt]frame.south west);\end{tcbclipframe}}` (nunca `borderline west` solto sobre `arc`).
+2. **Sub-blocos internos arredondados:** nunca use `\colorbox` ou `\fcolorbox` secos (quinas retas e padding mínimo) para blocos internos como _Dica_ ou _Fórmula_; envolva-os em nós TikZ ou mini-`tcolorbox` com `rounded corners=4pt`, borda fina (`0.45pt`) e padding interno generoso (`inner xsep=9pt, inner ysep=5.5pt`).
+3. **Ordem semântica de títulos e capitalização técnica:** integre o título ao topo interno do cartão (evitando pílulas desenhadas após o corpo que invertem a ordem de extração de texto no PDF) e aplique `\MakeUppercase` apenas ao rótulo da categoria, preservando a capitalização técnica do subtítulo (ex.: `mDeBERTa-v3`, `int8`, `LFM2.5-350M`).
+4. **Alinhamento exato à margem direita sem `Overfull \hbox`:** fixe `minimum width=\dimexpr\linewidth - 1pt\relax` e `text width=\dimexpr\linewidth - 27pt\relax` no nó do cartão para alinhar à régua dos banners e tabelas com zero overflow.
+
+## 4. Quebra por Capítulo, Tabelas Limpas e Higiene Editorial (`book` / `article`)
+
+- **Quebra de página por capítulo como padrão:** inicie cada capítulo/apêndice em nova página (`\clearpage` no banner), salvo pedido explícito de modo compacto.
+- **Tabelas `booktabs` + `\rowcolor` sem fresta branca:** zere `\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}` e compense com `\setlength{\extrarowheight}{2.5pt}` para manter o cabeçalho colorido contínuo.
+- **Recuo pendente seguro em listas compactas (`Cola Mental`):** ao usar `\everypar{\hangindent=1.15em\hangafter=1\relax}`, **sempre** feche `\hangafter=1` com `\relax` (sem `\relax`, itens iniciados por dígito como `1.` são absorvidos pelo parser numérico do TeX).
+- **Sumário, bookmarks, diagramas e URLs:** estilize `\@makeschapterhead` na classe `book` para integrar o Sumário à paleta (sem vão branco excessivo); envolva setas/matemática em títulos de seção com `\texorpdfstring{...}{...}` (`0` warnings de `hyperref`); evite hifenização dentro de nós de diagramas TikZ; aplique `\raggedright` em apêndices de URLs longas.

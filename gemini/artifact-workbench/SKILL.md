@@ -25,7 +25,7 @@ Bancada silenciosa e agnóstica a formato para inspecionar, diagnosticar, editar
 
 ## Core Principles
 
-1. **Patch Cirúrgico de `.zip` / `.tar.gz` no Núcleo:** ao editar arquivos dentro de um `.zip` existente, itere sobre `zin.infolist()` copiando `ZipInfo` e bytes originais para diretórios e arquivos intocados (`LF`/`CRLF`, `external_attr`, timestamps), grave apenas os editados com flag UTF-8 (`flag_bits |= 0x800`) preservando `external_attr`, e valide _path traversal_, `testzip()`, 0 arquivos vazios novos e asserção automática de SHA-256 dos intocados.
+1. **Patch Cirúrgico de `.zip` / `.tar.gz`:** ao editar um pacote existente, copie entradas intocadas preservando `ZipInfo`/bytes originais (`zin.infolist()`), grave editados com UTF-8 (`0x800`) e valide `testzip()` + SHA-256 dos intocados (receita completa em `references/archive-core.md`).
 2. **Despacho de Módulos (`references/` — obrigatório sob demanda):**
 
 | Necessidade especializada                                                         | Módulo                              |
@@ -49,4 +49,4 @@ Bancada silenciosa e agnóstica a formato para inspecionar, diagnosticar, editar
 
 - **Rodar `lualatex` avulso na raiz ignorando `Makefile`:** sempre valide pacotes via `kpsewhich`/`fc-list` e execute `make all && make check` quando houver `Makefile`.
 - **Confiar em `pypdf`/`pdftotext` para buscar texto em PDF LuaLaTeX (`fontspec`):** use `build/*.toc`/`build/*.aux` para mapa de páginas e ocupação visual de pixels no PNG para páginas-toco (`document-audit.md`).
-- **Recriar `.zip` do disco zerando `ZipInfo` ou vazar temporários:** copie entradas intocadas de `zin.infolist()`, use `0x800`, valide SHA-256 e limpe `.aux`/`.log`/`__pycache__`.
+- **Recriar `.zip` do disco zerando `ZipInfo` ou vazar temporários:** preserve entradas intocadas (`archive-core.md`) e limpe `.aux`/`.log`/`__pycache__`.

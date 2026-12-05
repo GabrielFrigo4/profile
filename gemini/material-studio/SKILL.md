@@ -22,7 +22,7 @@ Oficina editorial e pedagógica agnóstica a formato para projetar, redigir e en
 
 ## Core Principles
 
-1. **Ortogonalidade (`Tema ≠ Estilo`):** trate aparência visual e estratégia editorial como eixos independentes combináveis sob medida.
+1. **Ortogonalidade (`Tema ≠ Estilo`) e Anatomia Canônica:** trate aparência visual e estratégia editorial como eixos independentes; em obras multi-capítulo ou provas multi-questão, defina e cumpra uma **Anatomia Canônica** consistente do início ao fim (mesma abertura, blocos semânticos e fechamento, sem improviso entre capítulos) e inicie cada capítulo em **nova página** por padrão (`\clearpage` / `break-before: page`, salvo pedido explícito de modo compacto).
 2. **Despacho Modular (`references/`):**
 
 | Necessidade do material                                                                                               | Módulo a carregar                       |

@@ -244,3 +244,12 @@ Além dos pacotes binários/estruturados na primeira tentativa classe, o usuári
 - **Esquecer o `.tar` rejeitado no diretório de saída:** Após converter `.tar` → `.tar.gz` por bloqueio MIME, apague o `.tar` sem compressão antes de encerrar o turno para não causar nova falha de exportação.
 - **Confiar apenas na extensão do arquivo ou varrer `.git/` sem filtro:** Inspecione _magic bytes_ primeiro e ignore diretórios de ruído (`.git/`, `node_modules/`, `__pycache__`) ao explorar pacotes de repositórios.
 - **Alterar permissões, symlinks ou quebras de linha de arquivos intocados:** Reescrever um pacote trocando `CRLF ↔ LF` ou perdendo links gera ruído no `git diff` do usuário; valide sempre o artefato final com `references/package-audit.md`.
+
+## Patch Cirúrgico de `.zip` Existente (Preservação Bit a Bit)
+
+Ao atualizar arquivos específicos dentro de um `.zip` já existente, **nunca** recrie o pacote inteiro a partir de uma pasta extraída (o que zera metadados e permissões):
+
+1. Itere sobre `zin.infolist()` do arquivo original.
+2. Para diretórios e arquivos **intocados**, copie exatamente o objeto `ZipInfo` e os bytes originais (`LF`/`CRLF`, `external_attr`, timestamps preservados).
+3. Para arquivos **editados**, grave um novo `ZipInfo` preservando `compress_type` e `external_attr`, ativando a flag UTF-8 (`flag_bits |= 0x800`).
+4. Valide após a escrita: bloqueio de _path traversal_, `zcheck.testzip() is None`, `0` arquivos vazios novos e asserção automática de **SHA-256 idêntico** para 100% das entradas intocadas.

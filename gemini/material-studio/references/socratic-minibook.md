@@ -12,7 +12,7 @@ Especialização modular da `material-studio` para transformar fontes longas ou 
 
 ## 2. Arquitetura Pedagógica do Mini-Livro
 
-Estruture o volume com fluxo contínuo (evitando páginas-toco entre capítulos curtos):
+Estruture o volume com **quebra de página por capítulo como padrão** (`\clearpage` em LaTeX; `page-break-before: always` em HTML/CSS — fluxo contínuo apenas se o usuário pedir modo compacto) e **Anatomia Canônica uniforme** do primeiro ao último capítulo (mesmo contrato de abertura, blocos semânticos e fechamento, sem variar o layout no improviso):
 
 1. **Capa Executiva + Sumário Clicável:** título claro, fonte destilada, data dinâmica e mapa de capítulos (em LuaLaTeX, use `\tableofcontents` com `tocloft` calibrado para evitar colisão de números).
 2. **Abertura de Capítulo (`Por que este capítulo existe?`):** 2–4 linhas em português humano situando o problema real antes de qualquer definição formal.
