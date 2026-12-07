@@ -12,7 +12,8 @@ _profile_find_ide_cli() {
 	fi
 	case "${_p_target}" in
 		antigravity)
-			command -v antigravity > "/dev/null" 2>&1 && echo "antigravity" && return 0
+			if command -v antigravity > "/dev/null" 2>&1; then echo "antigravity"; return 0;
+			elif command -v antigravity-ide > "/dev/null" 2>&1; then echo "antigravity-ide"; return 0; fi
 			;;
 		vscodium)
 			if command -v codium > "/dev/null" 2>&1; then echo "codium"; return 0;
@@ -31,6 +32,7 @@ _profile_find_ide_cli() {
 			;;
 		auto|*)
 			if command -v antigravity > "/dev/null" 2>&1; then echo "antigravity"; return 0;
+			elif command -v antigravity-ide > "/dev/null" 2>&1; then echo "antigravity-ide"; return 0;
 			elif command -v codium > "/dev/null" 2>&1; then echo "codium"; return 0;
 			elif command -v vscodium > "/dev/null" 2>&1; then echo "vscodium"; return 0;
 			elif command -v code-oss > "/dev/null" 2>&1; then echo "code-oss"; return 0;
@@ -43,7 +45,7 @@ _profile_find_ide_cli() {
 
 _profile_target_from_cli() {
 	case "$1" in
-		antigravity) echo "antigravity" ;;
+		antigravity|antigravity-ide) echo "antigravity" ;;
 		codium|vscodium|code-oss) echo "vscodium" ;;
 		code|vscode)
 			if [ "$(uname -s 2> "/dev/null")" = "FreeBSD" ]; then

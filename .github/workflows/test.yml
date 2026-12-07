@@ -46,7 +46,9 @@ jobs:
 
             - name: Validate POSIX Syntax & Dry-Run Sync
               run: |
-                  sh -n profile.sh install.sh core/*.sh
+                  for _f in profile.sh install.sh core/*.sh; do
+                    sh -n "${_f}" || exit 1
+                  done
                   sh profile.sh sync --dry-run
 
     windows:
@@ -65,5 +67,72 @@ jobs:
             - name: Validate POSIX Syntax & Dry-Run Sync in MSYS2
               shell: msys2 {0}
               run: |
-                  sh -n profile.sh install.sh core/*.sh
+                  for _f in profile.sh install.sh core/*.sh; do
+                    sh -n "${_f}" || exit 1
+                  done
                   sh profile.sh sync --dry-run
+
+    freebsd:
+        name: 😈 FreeBSD (15.x) Matrix
+        runs-on: ubuntu-24.04
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+
+            - name: Refresh APT Package Index
+              run: sudo apt update
+
+            - name: Validate POSIX Syntax & Dry-Run Sync in FreeBSD
+              uses: vmactions/freebsd-vm@v1
+              with:
+                  release: "15"
+                  usesh: true
+                  envs: "CI GITHUB_ACTIONS"
+                  run: |
+                      for _f in profile.sh install.sh core/*.sh; do
+                        sh -n "${_f}" || exit 1
+                      done
+                      sh profile.sh sync --dry-run
+
+    openbsd:
+        name: 🐡 OpenBSD (7.x) Matrix
+        runs-on: ubuntu-24.04
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+
+            - name: Refresh APT Package Index
+              run: sudo apt update
+
+            - name: Validate POSIX Syntax & Dry-Run Sync in OpenBSD
+              uses: vmactions/openbsd-vm@v1
+              with:
+                  usesh: true
+                  envs: "CI GITHUB_ACTIONS"
+                  run: |
+                      for _f in profile.sh install.sh core/*.sh; do
+                        sh -n "${_f}" || exit 1
+                      done
+                      sh profile.sh sync --dry-run
+
+    netbsd:
+        name: 🚩 NetBSD (11.x) Matrix
+        runs-on: ubuntu-24.04
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+
+            - name: Refresh APT Package Index
+              run: sudo apt update
+
+            - name: Validate POSIX Syntax & Dry-Run Sync in NetBSD
+              uses: vmactions/netbsd-vm@v1
+              with:
+                  usesh: true
+                  envs: "CI GITHUB_ACTIONS"
+                  run: |
+                      export PATH="/usr/pkg/bin:/usr/pkg/sbin:/usr/sbin:${PATH}"
+                      for _f in profile.sh install.sh core/*.sh; do
+                        sh -n "${_f}" || exit 1
+                      done
+                      sh profile.sh sync --dry-run
