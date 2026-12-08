@@ -56,9 +56,6 @@
 	// WINDOWS
 	// ==========================================
 	"terminal.integrated.profiles.windows": {
-		"PowerShell": {
-			"path": "powershell.exe"
-		},
 		"Nushell": {
 			"path": "nu.exe"
 		},

@@ -47,7 +47,7 @@ O Vault provê carregadores nativos para todos os ambientes do ecossistema:
 | Arquivo                   | Interpretador / Ambiente                  |
 | :------------------------ | :---------------------------------------- |
 | **`vault.sh`**            | POSIX `sh`, Bash, Zsh                     |
-| **`vault.ps1`**           | PowerShell Core e Windows PowerShell      |
+| **`vault.ps1`**           | PowerShell (`pwsh`)                       |
 | **`vault.cmd`**           | Prompt de Comando (CMD Batch)             |
 | **`vault.nu`**            | NuShell                                   |
 | **`vault.ps1 -Register`** | Injeção permanente no Registro do Windows |

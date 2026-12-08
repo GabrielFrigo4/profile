@@ -79,9 +79,6 @@ jobs:
             - name: Checkout Code
               uses: actions/checkout@v7
 
-            - name: Refresh APT Package Index
-              run: sudo apt update
-
             - name: Validate POSIX Syntax & Dry-Run Sync in FreeBSD
               uses: vmactions/freebsd-vm@v1
               with:
@@ -101,9 +98,6 @@ jobs:
             - name: Checkout Code
               uses: actions/checkout@v7
 
-            - name: Refresh APT Package Index
-              run: sudo apt update
-
             - name: Validate POSIX Syntax & Dry-Run Sync in OpenBSD
               uses: vmactions/openbsd-vm@v1
               with:
@@ -121,9 +115,6 @@ jobs:
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
-
-            - name: Refresh APT Package Index
-              run: sudo apt update
 
             - name: Validate POSIX Syntax & Dry-Run Sync in NetBSD
               uses: vmactions/netbsd-vm@v1
