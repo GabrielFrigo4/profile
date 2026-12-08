@@ -7,7 +7,7 @@ Extensões exclusivas do GNU Bash falham sob shells POSIX como FreeBSD `sh` ou O
 ## 📊 Matriz Comparativa: Bashismo vs POSIX Canônico
 
 | Recurso / Sintaxe          | Incompatibilidade (`bash`)        | Padrão POSIX Recomendado (`sh`)       |
-| :------------------------- | :-------------------------------- | :------------------------------------ |
+| :------------------------- | :-------------------------------- | :------------------------------------ | ------------------- | --------- |
 | **Teste Condicional**      | `[[ $a == $b && -f $c ]]`         | `[ "$a" = "$b" ] && [ -f "$c" ]`      |
 | **Igualdade de Strings**   | `[ "$a" == "$b" ]`                | `[ "$a" = "$b" ]`                     |
 | **Inclusão de Scripts**    | `source script.sh`                | `. ./script.sh`                       |

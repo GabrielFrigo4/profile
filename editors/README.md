@@ -40,7 +40,7 @@ sh profile.sh extensions install
 Edite [`common/settings.json`](common/settings.json) para alterar propriedades comuns e rode `make sync-editors` para gerar os arquivos `settings.json` de VS Code (`Pylance`), VSCodium (`None`) e Antigravity (Open VSX). Os arquivos `extensions.txt` permanecem independentes por marketplace.
 
 > [!NOTE]
-> **Decisão Intencional — `"files.watcherExclude": { "**/*": true }`:** Os `settings.json` de VS Code, VSCodium e Antigravity desabilitam _file watchers_ de disco globalmente de forma deliberada em todas as plataformas. Isso evita listas manuais infinitas de diretórios de build por linguagem (`target/`, `build/`, `node_modules/`), contorna a limitação do Parcel watcher do editor que ignora `.gitignore` e garante estabilidade no FreeBSD (`kqueue` / limites de descritores).
+> **Decisão Intencional — `"files.watcherExclude": { "**/\*": true }`:** Os `settings.json` de VS Code, VSCodium e Antigravity desabilitam _file watchers_ de disco globalmente de forma deliberada em todas as plataformas. Isso evita listas manuais infinitas de diretórios de build por linguagem (`target/`, `build/`, `node_modules/`), contorna a limitação do Parcel watcher do editor que ignora `.gitignore` e garante estabilidade no FreeBSD (`kqueue` / limites de descritores).
 
 ### 3. Configurações Standalone de Terminal (Emacs & Vim)
 

@@ -33,7 +33,7 @@ Essas diretrizes são de aplicação obrigatória para qualquer modificação ou
 
 ## 3a. Decisões Arquiteturais Intencionais
 
-- **`files.watcherExclude: { "**/*": true }` Multi-SO:** É proibido substituir `{"**/*": true}` por listas parciais de exclusão (`node_modules`, `build`, `target`) nos `settings.json` de VS Code, VSCodium e Antigravity. A desativação total dos _watchers_ é intencional para estabilidade no FreeBSD, imunidade à explosão de descritores e por o Parcel watcher do editor não respeitar `.gitignore` nativamente.
+- **`files.watcherExclude: { "**/_": true }`Multi-SO:** É proibido substituir`{"\*\*/_": true}` por listas parciais de exclusão (`node*modules`, `build`, `target`) nos `settings.json` de VS Code, VSCodium e Antigravity. A desativação total dos \_watchers* é intencional para estabilidade no FreeBSD, imunidade à explosão de descritores e por o Parcel watcher do editor não respeitar `.gitignore` nativamente.
 
 ## 4. Progressive Disclosure para Skills de IA (`agents/skills/` & `gemini/`)
 

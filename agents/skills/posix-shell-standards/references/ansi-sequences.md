@@ -27,6 +27,7 @@ Não utilize notação octal (`\033`, `\001`, `\077`) para caracteres de escape 
 
 - **Sempre prefira `echo -n` a `printf`** para emitir sequências de escape e texto contínuo sem quebra de linha quando não houver formatação posicional.
 - Evite chamadas `printf` gratuitas. `printf` deve ser reservado para tabulações e alinhamento de colunas:
+
     ```sh
     [ -t 1 ] && echo -n $'\e[1;32m'
     echo "Sucesso"
