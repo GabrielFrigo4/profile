@@ -73,7 +73,7 @@ jobs:
                   sh profile.sh sync --dry-run
 
     freebsd:
-        name: 😈 FreeBSD (15.x) Matrix
+        name: 😈 FreeBSD Matrix
         runs-on: ubuntu-24.04
         steps:
             - name: Checkout Code
@@ -82,7 +82,6 @@ jobs:
             - name: Validate POSIX Syntax & Dry-Run Sync in FreeBSD
               uses: vmactions/freebsd-vm@v1
               with:
-                  release: "15"
                   usesh: true
                   envs: "CI GITHUB_ACTIONS"
                   run: |
@@ -92,7 +91,7 @@ jobs:
                       sh profile.sh sync --dry-run
 
     openbsd:
-        name: 🐡 OpenBSD (7.x) Matrix
+        name: 🐡 OpenBSD Matrix
         runs-on: ubuntu-24.04
         steps:
             - name: Checkout Code
@@ -110,7 +109,7 @@ jobs:
                       sh profile.sh sync --dry-run
 
     netbsd:
-        name: 🚩 NetBSD (11.x) Matrix
+        name: 🚩 NetBSD Matrix
         runs-on: ubuntu-24.04
         steps:
             - name: Checkout Code
