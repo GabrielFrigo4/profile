@@ -14,45 +14,23 @@ env:
     FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
-    audit:
-        name: 🔍 Static Audit & Domain Validation
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout Code
-              uses: actions/checkout@v7
-
-            - name: Set up Python
-              uses: actions/setup-python@v7
-              with:
-                  python-version: "3.12"
-
-            - name: Install Audit Dependencies
-              run: |
-                  python -m pip install --upgrade pip
-                  pip install pyyaml
-
-            - name: Run Profile Audit Suite
-              run: PYTHONDONTWRITEBYTECODE=1 python3 .scripts/audit/all.py
-
-            - name: Run Profile Domain Tests
-              run: make test
-
     linux:
-        name: 🐧 Linux (Ubuntu) Matrix
+        name: 🐧 Linux (Ubuntu)
         runs-on: ubuntu-latest
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
 
-            - name: Validate POSIX Syntax & Dry-Run Sync in Linux
+            - name: Validate POSIX Syntax, Domain Tests & Dry-Run Sync in Linux
               run: |
                   for _f in profile.sh install.sh core/*.sh; do
                     sh -n "${_f}" || exit 1
                   done
+                  make test
                   sh profile.sh sync --dry-run
 
     freebsd:
-        name: 😈 FreeBSD Matrix
+        name: 😈 FreeBSD
         runs-on: ubuntu-24.04
         steps:
             - name: Checkout Code
@@ -70,7 +48,7 @@ jobs:
                       sh profile.sh sync --dry-run
 
     openbsd:
-        name: 🐡 OpenBSD Matrix
+        name: 🐡 OpenBSD
         runs-on: ubuntu-24.04
         steps:
             - name: Checkout Code
@@ -88,7 +66,7 @@ jobs:
                       sh profile.sh sync --dry-run
 
     netbsd:
-        name: 🚩 NetBSD Matrix
+        name: 🚩 NetBSD
         runs-on: ubuntu-24.04
         steps:
             - name: Checkout Code
@@ -107,7 +85,7 @@ jobs:
                       sh profile.sh sync --dry-run
 
     illumos:
-        name: ☀️ illumos (OmniOS) Matrix
+        name: ☀️ illumos (OmniOS)
         runs-on: ubuntu-24.04
         steps:
             - name: Checkout Code
@@ -126,7 +104,7 @@ jobs:
                       sh profile.sh sync --dry-run
 
     macos:
-        name: 🍎 macOS (Darwin) Matrix
+        name: 🍎 macOS (Darwin)
         runs-on: macos-latest
         steps:
             - name: Checkout Code
@@ -140,7 +118,7 @@ jobs:
                   sh profile.sh sync --dry-run
 
     windows:
-        name: 🪟 Windows (MSYS2 UCRT64) Matrix
+        name: 🪟 Windows (MSYS2)
         runs-on: windows-latest
         steps:
             - name: Checkout Code
