@@ -126,3 +126,20 @@ jobs:
                         sh -n "${_f}" || exit 1
                       done
                       sh profile.sh sync --dry-run
+
+    test-omnios:
+        name: ☀️ OmniOS (illumos) Matrix
+        runs-on: ubuntu-24.04
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v4
+
+            - name: Validate POSIX Syntax & Dry-Run Sync in OmniOS
+              uses: vmactions/omnios-vm@v1
+              with:
+                  usesh: true
+                  run: |
+                      set -e
+                      export PATH="/usr/gnu/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
+                      sh -n profile.sh
+                      sh ./profile.sh --dry-run sync
