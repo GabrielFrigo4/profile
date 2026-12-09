@@ -37,35 +37,14 @@ jobs:
             - name: Run Profile Domain Tests
               run: make test
 
-    macos:
-        name: 🍎 macOS Sync & Syntax
-        runs-on: macos-latest
+    linux:
+        name: 🐧 Linux (Ubuntu) Matrix
+        runs-on: ubuntu-latest
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
 
-            - name: Validate POSIX Syntax & Dry-Run Sync
-              run: |
-                  for _f in profile.sh install.sh core/*.sh; do
-                    sh -n "${_f}" || exit 1
-                  done
-                  sh profile.sh sync --dry-run
-
-    windows:
-        name: 🪟 Windows (MSYS2) Sync & Syntax
-        runs-on: windows-latest
-        steps:
-            - name: Checkout Code
-              uses: actions/checkout@v7
-
-            - name: Setup MSYS2
-              uses: msys2/setup-msys2@v2
-              with:
-                  msystem: UCRT64
-                  update: true
-
-            - name: Validate POSIX Syntax & Dry-Run Sync in MSYS2
-              shell: msys2 {0}
+            - name: Validate POSIX Syntax & Dry-Run Sync in Linux
               run: |
                   for _f in profile.sh install.sh core/*.sh; do
                     sh -n "${_f}" || exit 1
@@ -127,12 +106,12 @@ jobs:
                       done
                       sh profile.sh sync --dry-run
 
-    test-omnios:
-        name: ☀️ OmniOS (illumos) Matrix
+    illumos:
+        name: ☀️ illumos (OmniOS) Matrix
         runs-on: ubuntu-24.04
         steps:
             - name: Checkout Code
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
 
             - name: Validate POSIX Syntax & Dry-Run Sync in OmniOS
               uses: vmactions/omnios-vm@v1
@@ -141,5 +120,42 @@ jobs:
                   run: |
                       set -e
                       export PATH="/usr/gnu/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
-                      sh -n profile.sh
-                      sh ./profile.sh --dry-run sync
+                      for _f in profile.sh install.sh core/*.sh; do
+                        sh -n "${_f}" || exit 1
+                      done
+                      sh profile.sh sync --dry-run
+
+    macos:
+        name: 🍎 macOS (Darwin) Matrix
+        runs-on: macos-latest
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+
+            - name: Validate POSIX Syntax & Dry-Run Sync
+              run: |
+                  for _f in profile.sh install.sh core/*.sh; do
+                    sh -n "${_f}" || exit 1
+                  done
+                  sh profile.sh sync --dry-run
+
+    windows:
+        name: 🪟 Windows (MSYS2 UCRT64) Matrix
+        runs-on: windows-latest
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+
+            - name: Setup MSYS2
+              uses: msys2/setup-msys2@v2
+              with:
+                  msystem: UCRT64
+                  update: true
+
+            - name: Validate POSIX Syntax & Dry-Run Sync in MSYS2
+              shell: msys2 {0}
+              run: |
+                  for _f in profile.sh install.sh core/*.sh; do
+                    sh -n "${_f}" || exit 1
+                  done
+                  sh profile.sh sync --dry-run
