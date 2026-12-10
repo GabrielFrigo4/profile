@@ -212,6 +212,8 @@
 	// ==========================================
 	// PYTHON ENVIRONMENT
 	// ==========================================
+	"python.defaultInterpreterPath": "python3",
+	"python.locator": "js",
 	"python.terminal.activateEnvironment": false,
 	"python.analysis.typeCheckingMode": "basic",
 	"python.languageServer": "Pylance",

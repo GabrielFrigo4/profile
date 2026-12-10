@@ -41,3 +41,7 @@ ln -sf "$(pwd)/settings.json" "${HOME}/.config/Code - OSS/User/settings.json"
 New-Item -ItemType Directory -Force -Path "$env:APPDATA\Code\User"
 New-Item -ItemType SymbolicLink -Force -Path "$env:APPDATA\Code\User\settings.json" -Target "$((Get-Location).Path)\settings.json"
 ```
+
+### Compatibilidade Python no FreeBSD
+
+O `settings.json` comum fixa `"python.defaultInterpreterPath": "python3"` e `"python.locator": "js"` para evitar falhas do binário nativo `pet` da extensão Python no Code-OSS/VS Code em FreeBSD e sistemas BSD.
