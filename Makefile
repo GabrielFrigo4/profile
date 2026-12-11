@@ -10,51 +10,50 @@ MAKEFLAGS += --no-print-directory -s
 .PHONY: actions actions-audit actions-logs actions-logs-all actions-rerun actions-cancel help hooks audit sync sync-editors test format prettier fix-banners ci clean
 
 ACTIONS_REPOS = .
+UI            = sh .scripts/ui.sh
 
 ### ================================
 ### HELP & DOCUMENTATION
 ### ================================
 help:
-	_e=$$'\e'; \
-	cmd() { printf "    $${_e}[36mmake %-22s$${_e}[0m %s\n" "$$1" "$$2"; }; \
-	sec() { printf "\n  $${_e}[1;33m%s$${_e}[0m\n" "$$1"; }; \
-	printf "\n  $${_e}[1;37mUniversal Profile — Dotfiles Declarativos & Skills de IA$${_e}[0m\n"; \
-	printf "  ============================================================\n"; \
-	sec "Setup & Ganchos:"; \
-	cmd "hooks"          "Configura e aplica permissões canônicas em .githooks"; \
-	sec "Sincronização & Instalação:"; \
-	cmd "sync"           "Sincroniza dotfiles, editores e skills no sistema"; \
-	cmd "sync-editors"   "Gera settings.json de VS Code/VSCodium/Antigravity a partir de common/"; \
-	sec "Qualidade & Auditoria:"; \
-	cmd "test"           "Valida sintaxe POSIX dos scripts utilitários"; \
-	cmd "audit"          "Executa auditoria estática completa (JSON/YAML/TOML/links)"; \
-	cmd "format"         "Formata documentações Markdown com Prettier"; \
-	cmd "prettier"       "Formata documentações Markdown com Prettier"; \
-	cmd "fix-banners"    "Normaliza réguas de banners de cabeçalho e seções"; \
-	cmd "clean"          "Remove artefatos temporários, caches e ambientes virtuais (.venv)"; \
-	cmd "ci"             "Executa suite completa de CI local"; \
-	echo ""
-	@printf "  \x1b[1;32m%-16s\x1b[0m %s\n" "actions" "Resumo enxuto dos últimos runs de CI/CD (via gh)"
-	@printf "  \x1b[1;32m%-16s\x1b[0m %s\n" "actions-audit" "Auditoria estruturada de CI/CD (jobs, falhas e sinais)"
-	@printf "  \x1b[1;32m%-16s\x1b[0m %s\n" "actions-logs" "Exibe logs de falha dos últimos runs (via gh)"
-	@printf "  \x1b[1;32m%-16s\x1b[0m %s\n" "actions-logs-all" "Exibe log completo de todos os últimos runs (via gh)"
-	@printf "  \x1b[1;32m%-16s\x1b[0m %s\n" "actions-rerun" "Re-executa apenas jobs falhos/cancelados"
-	@printf "  \x1b[1;32m%-16s\x1b[0m %s\n" "actions-cancel" "Cancela todos os runs ativos/travados"
+	. ./.scripts/ui.sh; \
+	_ui_help_header "Universal Profile — Dotfiles Declarativos & Skills de IA"; \
+	_ui_help_sec "Setup & Ganchos:"; \
+	_ui_help_cmd "hooks"            "Configura e aplica permissões canônicas em .githooks"; \
+	_ui_help_sec "Sincronização & Instalação:"; \
+	_ui_help_cmd "sync"             "Sincroniza dotfiles, editores e skills no sistema"; \
+	_ui_help_cmd "sync-editors"     "Gera settings.json de VS Code/VSCodium/Antigravity a partir de common/"; \
+	_ui_help_sec "Qualidade & Auditoria:"; \
+	_ui_help_cmd "test"             "Valida sintaxe POSIX dos scripts utilitários"; \
+	_ui_help_cmd "audit"            "Executa auditoria estática completa (JSON/YAML/TOML/links)"; \
+	_ui_help_cmd "format"           "Formata documentações Markdown com Prettier"; \
+	_ui_help_cmd "prettier"         "Formata documentações Markdown com Prettier"; \
+	_ui_help_cmd "fix-banners"      "Normaliza réguas de banners de cabeçalho e seções"; \
+	_ui_help_cmd "clean"            "Remove artefatos temporários, caches e ambientes virtuais (.venv)"; \
+	_ui_help_cmd "ci"               "Executa suíte completa de CI local"; \
+	_ui_help_sec "CI/CD & GitHub Actions:"; \
+	_ui_help_cmd "actions"          "Resumo enxuto dos últimos runs de CI/CD (via gh)"; \
+	_ui_help_cmd "actions-audit"    "Auditoria estruturada de CI/CD (jobs, falhas e sinais)"; \
+	_ui_help_cmd "actions-logs"     "Exibe logs de falha dos últimos runs (via gh)"; \
+	_ui_help_cmd "actions-logs-all" "Exibe log completo de todos os últimos runs (via gh)"; \
+	_ui_help_cmd "actions-rerun"    "Re-executa apenas jobs falhos/cancelados"; \
+	_ui_help_cmd "actions-cancel"   "Cancela todos os runs ativos/travados"; \
+	printf '\n'
 
 ### ================================
 ### GIT HOOKS & PERMISSIONS
 ### ================================
 hooks:
-	echo "🪝 Configurando ganchos Git (.githooks)..."
+	$(UI) step "Configurando ganchos Git (.githooks)..."
 	chmod 0755 .githooks/pre-commit .githooks/commit-msg 2> "/dev/null" || true
 	git config core.hooksPath .githooks 2> "/dev/null" || true
-	echo "  ✅ Profile: core.hooksPath -> .githooks"
+	$(UI) ok "Profile: core.hooksPath -> .githooks"
 
 ### ================================
 ### ACTIONS & AUDITING
 ### ================================
 audit:
-	echo "🔍 Executando suíte de auditoria do Profile..."
+	$(UI) step "Executando suíte de auditoria do Profile..."
 	PYTHONPYCACHEPREFIX="$${PYTHONPYCACHEPREFIX:-$$HOME/.cache/pycache}" PYTHONDONTWRITEBYTECODE=1 python3 .scripts/audit/all.py
 
 sync:
@@ -62,14 +61,14 @@ sync:
 
 sync-editors:
 	python3 editors/sync-settings.py
-	echo "  ✅ Editores sincronizados a partir de editors/common/settings.json"
+	$(UI) ok "Editores sincronizados a partir de editors/common/settings.json"
 
 test:
-	echo "🧪 Validando sintaxe POSIX dos scripts..."
+	$(UI) step "Validando sintaxe POSIX dos scripts..."
 	find . -name "*.sh" ! -path "*/Open Source/*" ! -path "*/OSS/*" ! -path "*/.git/*" -exec sh -c 'for _f in "$$@"; do sh -n "$${_f}" || exit 1; done' sh {} +
-	echo "🧩 Verificando paridade de editors/*/settings.json com editors/common/settings.json..."
+	$(UI) sub "Verificando paridade de editors/*/settings.json com editors/common/settings.json..."
 	python3 editors/sync-settings.py --check
-	echo "🎨 Verificando conformidade GTK 3/4 e limpeza de temas legados..."
+	$(UI) sub "Verificando conformidade GTK 3/4 e limpeza de temas legados..."
 	test ! -e desktop/themes/Emacs-Doom-Dark
 	test ! -f editors/emacs/emacs.desktop
 	test ! -f editors/emacs/emacsclient.desktop
@@ -80,7 +79,7 @@ test:
 	! grep -Eq "^[[:space:]]*decoration([[:space:],{]|$$)" desktop/gtk-4.0/gtk.css
 	grep -q "window.popup > decoration" desktop/gtk-3.0/gtk.css
 	grep -q "window.popup > decoration" desktop/gtk-4.0/gtk.css
-	echo "🖥️  Validando atalhos XDG em desktop/applications/..."
+	$(UI) sub "Validando atalhos XDG em desktop/applications/..."
 	for f in emacs emacsclient xterm emacs-mail emacsclient-mail; do \
 		test -f "desktop/applications/$${f}.desktop" || exit 1; \
 	done
@@ -89,49 +88,49 @@ test:
 			desktop-file-validate "$$f" || exit 1; \
 		done; \
 	fi
-	echo "🔍 Verificando ausência de __pycache__ e *.pyc no Profile..."
+	$(UI) sub "Verificando ausência de __pycache__ e *.pyc no Profile..."
 	if [ -n "$$(find . -type d -name "__pycache__" ! -path "*/.git/*")" ] || [ -n "$$(find . -type f -name "*.pyc" ! -path "*/.git/*")" ]; then \
-		echo "❌ Erro: __pycache__ ou *.pyc encontrados!"; \
+		$(UI) err "__pycache__ ou *.pyc encontrados!"; \
 		exit 1; \
 	fi
-	echo "🧪 Validando isolamento de cópias gerenciadas (_profile_item)..."
+	$(UI) sub "Validando isolamento de cópias gerenciadas (_profile_item)..."
 	_tmp_sync=$$(mktemp -d); \
 	trap 'rm -rf "$$_tmp_sync"' EXIT; \
 	printf '{"a":1}\n' > "$${_tmp_sync}/src.json"; \
 	ln -s "$${_tmp_sync}/src.json" "$${_tmp_sync}/dst.json"; \
 	_PROFILE_ROOT="." sh -c '_s="$$1" _d="$$2" _l="$$3"; set --; . ./core/ui.sh; . ./core/sync.sh; _profile_item "$${_s}" "$${_d}" sync 0 0 "" 1; printf "{\"b\":2}\n" > "$${_d}"; grep -q "\"a\":1" "$${_s}" && test -f "$${_d}" && test ! -L "$${_d}" && _profile_item "$${_s}" "$${_l}" sync 0 0 "" 0 && test -L "$${_l}"' _ "$${_tmp_sync}/src.json" "$${_tmp_sync}/dst.json" "$${_tmp_sync}/link.json"; \
 	rm -rf "$${_tmp_sync}"
-	echo "✅ Todos os testes do Profile foram aprovados!"
+	$(UI) ok "Todos os testes do Profile aprovados"
 
 format: prettier
-	echo "✅ Formatação concluída!"
+	$(UI) ok "Formatação concluída"
 
 prettier:
-	echo "🎨 Formatando documentações e configurações com Prettier..."
+	$(UI) step "Formatando documentações e configurações com Prettier..."
 	if command -v prettier > "/dev/null" 2>&1; then \
 		prettier --write --ignore-unknown .; \
 	elif command -v npx > "/dev/null" 2>&1; then \
 		npx --yes prettier --write --ignore-unknown .; \
 	else \
-		echo "⚠️ Prettier não encontrado no PATH."; \
+		$(UI) warn "Prettier não encontrado no PATH."; \
 	fi
 
 fix-banners:
-	echo "📏 Normalizando réguas de banners de cabeçalho e seções..."
+	$(UI) step "Normalizando réguas de banners de cabeçalho e seções..."
 	PYTHONPYCACHEPREFIX="$${PYTHONPYCACHEPREFIX:-$$HOME/.cache/pycache}" PYTHONDONTWRITEBYTECODE=1 python3 .scripts/audit/banners.py --fix
-	echo "✅ Réguas de banners normalizadas com sucesso!"
+	$(UI) ok "Réguas de banners normalizadas"
 
 ci: test audit
-	echo "🚀 Profile 100% aprovado no CI local!"
+	$(UI) ok "Profile 100% aprovado no CI local"
 
 ### ================================
 ### CLEANUP
 ### ================================
 clean:
-	echo "🧹 Limpando artefatos temporários, caches e ambientes virtuais..."
+	$(UI) step "Limpando artefatos temporários, caches e ambientes virtuais..."
 	rm -rf .venv bin/ build/ dist/ .tmp/ *.log
 	find . -type d -name "__pycache__" -exec rm -rf {} + 2> "/dev/null" || true
-	echo "✅ Workspace limpo!"
+	$(UI) ok "Workspace limpo"
 
 ### ================================
 ### GITHUB ACTIONS CLI

@@ -7,18 +7,26 @@ set -eu
 ### ================================
 ### ANSI ESCAPE SEQUENCES
 ### ================================
-_ui_color_reset=$'\e[0m'
-_ui_color_bold=$'\e[1m'
-_ui_color_cyan=$'\e[1;36m'
-_ui_color_green=$'\e[1;32m'
-_ui_color_yellow=$'\e[1;33m'
-_ui_color_red=$'\e[1;31m'
-_ui_color_blue=$'\e[1;34m'
-_ui_color_magenta=$'\e[1;35m'
-_ui_color_dim=$'\e[2m'
+_ui_escape=$'\e'
+if [ "${#_ui_escape}" -ne 1 ]; then
+	_ui_escape="$(printf '\x1b')"
+fi
+if [ "${#_ui_escape}" -ne 1 ]; then
+	_ui_escape="$(awk 'BEGIN { printf "%c", 27 }')"
+fi
+_ui_color_reset="${_ui_escape}[0m"
+_ui_color_bold="${_ui_escape}[1m"
+_ui_color_cyan="${_ui_escape}[1;36m"
+_ui_color_green="${_ui_escape}[1;32m"
+_ui_color_yellow="${_ui_escape}[1;33m"
+_ui_color_red="${_ui_escape}[1;31m"
+_ui_color_blue="${_ui_escape}[1;34m"
+_ui_color_magenta="${_ui_escape}[1;35m"
+_ui_color_dim="${_ui_escape}[2m"
 
 _ui_has_color() {
-	[ -t 1 ] || return 1
+	[ -z "${NO_COLOR:-}" ] || return 1
+	[ -t "${1:-1}" ] || return 1
 	case "${TERM:-}" in
 		dumb|"") return 1 ;;
 		*) return 0 ;;
@@ -30,54 +38,48 @@ _ui_has_color() {
 ### ================================
 _ui_step() {
 	if _ui_has_color; then
-		echo -n "${_ui_color_cyan}==>${_ui_color_reset} "
+		printf "%s==>%s %s\n" "${_ui_color_cyan}" "${_ui_color_reset}" "$*"
 	else
-		echo -n "==> "
+		printf "==> %s\n" "$*"
 	fi
-	echo "$*"
 }
 
 _ui_sub() {
 	if _ui_has_color; then
-		echo -n "${_ui_color_blue}  ↳${_ui_color_reset} "
+		printf "%s  ↳%s %s\n" "${_ui_color_blue}" "${_ui_color_reset}" "$*"
 	else
-		echo -n "  -> "
+		printf "  -> %s\n" "$*"
 	fi
-	echo "$*"
 }
 
 _ui_ok() {
 	if _ui_has_color; then
-		echo -n "${_ui_color_green}  ✅${_ui_color_reset} "
+		printf "%s  ✅%s %s\n" "${_ui_color_green}" "${_ui_color_reset}" "$*"
 	else
-		echo -n "  OK "
+		printf "  OK %s\n" "$*"
 	fi
-	echo "$*"
 }
 
 _ui_warn() {
 	if _ui_has_color; then
-		echo -n "${_ui_color_yellow}  ⚠️ ${_ui_color_reset} "
+		printf "%s  ⚠️ %s %s\n" "${_ui_color_yellow}" "${_ui_color_reset}" "$*"
 	else
-		echo -n "  WARN "
+		printf "  WARN %s\n" "$*"
 	fi
-	echo "$*"
 }
 
 _ui_err() {
-	if [ -t 2 ]; then
-		echo -n "${_ui_color_red}  ❌${_ui_color_reset} " >&2
+	if _ui_has_color 2; then
+		printf "%s  ❌%s %s\n" "${_ui_color_red}" "${_ui_color_reset}" "$*" >&2
 	else
-		echo -n "  FAIL " >&2
+		printf "  FAIL %s\n" "$*" >&2
 	fi
-	echo "$*" >&2
 }
 
 _ui_info() {
 	if _ui_has_color; then
-		echo -n "${_ui_color_magenta}  ℹ️ ${_ui_color_reset} "
+		printf "%s  ℹ️ %s %s\n" "${_ui_color_magenta}" "${_ui_color_reset}" "$*"
 	else
-		echo -n "  INFO "
+		printf "  INFO %s\n" "$*"
 	fi
-	echo "$*"
 }
