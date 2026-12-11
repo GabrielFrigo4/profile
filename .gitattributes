@@ -241,4 +241,3 @@ composer.lock     linguist-generated=true -diff
 .scripts/         export-ignore
 .agents/          export-ignore
 .githooks/        export-ignore
-desktop/xorg/xserverrc text eol=lf
