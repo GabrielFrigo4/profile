@@ -29,7 +29,7 @@
 
 ---
 
-## 📌 Backlog & Próximos Passos
+## 📌 Backlog & Próximas Evoluções
 
 - Nenhuma pendência ativa.
 
