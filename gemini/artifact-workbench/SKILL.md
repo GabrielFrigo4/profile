@@ -9,29 +9,30 @@ Bancada silenciosa e agnóstica a formato para inspecionar, diagnosticar, editar
 
 ## Invariantes Operacionais
 
-1. **Passo 0 Dual-Mode (3 Regimes) + continuidade pós-expansão:** siga a detecção da Camada 0 sem encerrar em texto após expandir a skill:
-    - _Regime 1 (sem execução):_ declare ausência de runtime local, dispense `archive-core.md`, **mantenha** módulos de parceiras em _pipe_ e aplique auditoria inline com ceticismo de extrator PDF/OCR (`document-audit.md`).
-    - _Regime 2 (Sandbox Python restrito):_ encadeie sondagem de `.` e `/mnt/data` (16 _magic bytes_) com `chr(96) * 3`, `find_spec` e `stdout` curto.
-    - _Regime 3 (Work / VM completa):_ use caminhos anunciados de upload, rode `unzip -DD`/`touch` ao extrair compactados e leia anexos `> 45 MiB` via Python (fatiando por capítulo/bloco) ou multimodal quando não sincronizados no disco.
-2. **Despacho em 2 níveis + _pipe_ obrigatório em livros empacotados:** resolva `.zip`/`.tar.gz` corriqueiros pelo núcleo; carregue `references/` antes da 1ª ação em codecs, TAR complexo, symlinks, Org, LaTeX/PDF, `Makefile`, templates CI ou engenharia reversa. Diante de edição substantiva, auditoria editorial ou reestruturação de livro/compêndio recebido em `.zip`, atue em _pipe_ sob liderança editorial de `material-studio` (e `code-craft` quando houver código/pseudocódigo).
-3. **Batching adaptativo e `probe-first` prescritivo:** no Regime 2, mantenha 2 fases; no Regime 3, execute por marcos consolidados (`Diagnóstico → Build + Render PNG → Correção Única`, máx. 3 compilações por marco). Antes de compilar LaTeX, leia `Makefile` e arquivos de estilo (`.sty`/preâmbulo), valide todos os `\usepackage`/`\setmainfont` via `kpsewhich` e `fc-list` em 1 passo, e execute sempre o alvo do `Makefile` (`make all && make check`) quando existir.
-4. **Motor LaTeX padrão e auditoria real:** adote **`lualatex`** como padrão de LaTeX (`pdflatex` só sob pedido explícito ou ausência de `lualatex`). Audite o exportado final (com inspeção visual PNG obrigatória no Regime 3 e fronteira humana declarada nos Regimes 1 e 2).
+1. **Passo 0 Dual-Mode (3 Regimes) + continuidade pós-expansão:** siga a Camada 0 sem encerrar em texto após expandir:
+    - _Regime 1:_ declare ausência de runtime local, dispense `archive-core.md`, carregue `references/document-audit.md` (e módulos de parceiras em _pipe_) em PDF/HTML e aplique ceticismo de extrator PDF/OCR.
+    - _Regime 2:_ sonde `.` e `/mnt/data` (16 _magic bytes_) com `chr(96) * 3`, `find_spec` e `stdout` curto.
+    - _Regime 3:_ use caminhos de upload, rode `unzip -DD`/`touch` ao extrair e leia anexos `> 45 MiB` via Python (por bloco) ou multimodal.
+2. **Despacho em 2 níveis + _pipe_ em livros empacotados:** resolva `.zip`/`.tar.gz` corriqueiros pelo núcleo; carregue `references/` antes da 1ª ação em áudio, codecs, TAR complexo, symlinks, Org, LaTeX/PDF, `Makefile`, CI ou engenharia reversa. Em edição substantiva ou auditoria editorial de livro em `.zip`, atue em _pipe_ sob `material-studio` (e `code-craft` com código/pseudocódigo).
+3. **Batching adaptativo e `probe-first`:** no Regime 2, mantenha 2 fases; no Regime 3, execute por marcos (`Diagnóstico → Build + Render PNG → Correção Única`, máx. 3 compilações). Em LaTeX, leia `Makefile` e `.sty`/preâmbulo, valide pacotes (incluindo `kpsewhich tikz.sty`) e fontes (`fc-list`) em 1 passo, e execute `make all && make check` quando houver `Makefile`.
+4. **Motor LaTeX padrão e auditoria real:** use **`lualatex`** por padrão (`pdflatex` só sob pedido ou ausência). Audite o exportado final (PNG obrigatório no Regime 3 após cada polimento visual; fronteira humana declarada nos Regimes 1 e 2).
 
 ## When to Use
 
-- Pacotes compactados (`.zip`, `.tar.*`, `.ar`/`.deb`), bundles textuais ou anexos com `Collection Metadata`/prévia truncada — inclusive só para análise ou planejamento.
+- Pacotes compactados (`.zip`, `.tar.*`, `.ar`/`.deb`), lotes de áudio, bundles textuais ou anexos com `Collection Metadata`/prévia truncada — inclusive só para análise ou planejamento.
 - Edição pontual, templates, conversão, engenharia reversa, build determinístico (`lualatex`, Chromium/WeasyPrint, Pandoc, `Makefile`) ou auditoria documental.
 - Em _pipe_: bancada de I/O silencioso, ancoragem factual, build e auditoria sob outra skill líder (`material-studio`, `code-craft`).
 
 ## Core Principles
 
-1. **Patch Cirúrgico de `.zip` / `.tar.gz`:** ao editar um pacote existente, copie entradas intocadas preservando `ZipInfo`/bytes originais (`zin.infolist()`), grave editados com UTF-8 (`0x800`) e valide `testzip()` + SHA-256 dos intocados (receita completa em `references/archive-core.md`).
+1. **Patch Cirúrgico de `.zip` / `.tar.gz`:** copie entradas intocadas preservando `ZipInfo`/bytes originais (`zin.infolist()`), grave editados com UTF-8 (`0x800`) e valide `testzip()` + SHA-256 (`references/archive-core.md`).
 2. **Despacho de Módulos (`references/` — obrigatório sob demanda):**
 
 | Necessidade especializada                                                         | Módulo                              |
 | :-------------------------------------------------------------------------------- | :---------------------------------- |
 | `.tar.*` (`.xz`/`.bz2`/`.lzma`/`.br`), `.ar`/`.deb`, symlinks e bundles textuais  | `references/archive-core.md`        |
 | Streaming `.zst`/`.tar.zst` ou `.lz4`/`.tar.lz4` (Python → CLI → `ctypes`)        | `references/archive-codecs.md`      |
+| Áudio solto ou lote compactado (`.mp3`, `.opus`, `.wav`, `.m4a`, `.amr`, `.zip`)  | `references/audio-workflow.md`      |
 | Auditoria avançada de TAR, symlinks, hardlinks ou permissões                      | `references/package-audit.md`       |
 | Auditoria de `.log` LaTeX, `Makefile` POSIX, PDF/PNG (VM), Beamer, Chromium e OCR | `references/document-audit.md`      |
 | Criar, editar, preencher templates ou exportar Org Mode (`.org`)                  | `references/org-workflow.md`        |
@@ -41,12 +42,12 @@ Bancada silenciosa e agnóstica a formato para inspecionar, diagnosticar, editar
 
 ## Steps
 
-1. **Passo 0, _Pipe_ e Despacho:** detecte o regime (1, 2 ou 3), acione a skill líder quando houver edição editorial (`material-studio`) e carregue os módulos aplicáveis de `references/` no mesmo turno.
-2. **Execução Consolidada (`probe-first`):** diagnostique por completo (incluindo `Makefile`, `kpsewhich` e `fc-list` em LaTeX) antes de editar; compile em workspace isolado e rode auditoria programática (+ PNG no Regime 3).
-3. **Entrega Limpa:** empacote preservando `ZipInfo`/SHA-256 dos intocados e entregue com relato curto em estilo _diff_ declarando o escopo validado no regime ativo.
+1. **Passo 0, _Pipe_ e Despacho:** detecte o regime (1, 2 ou 3), acione a skill líder editorial (`material-studio`) quando aplicável e carregue os módulos de `references/` no mesmo turno.
+2. **Execução Consolidada (`probe-first`):** diagnostique (`Makefile`, `kpsewhich`, `fc-list`) antes de editar; compile em workspace isolado e rode auditoria programática (+ PNG no Regime 3).
+3. **Entrega Limpa:** empacote preservando `ZipInfo`/SHA-256 dos intocados e entregue com relato curto em estilo _diff_ declarando o escopo validado.
 
 ## Gotchas
 
-- **Rodar `lualatex` avulso na raiz ignorando `Makefile`:** sempre valide pacotes via `kpsewhich`/`fc-list` e execute `make all && make check` quando houver `Makefile`.
-- **Confiar em `pypdf`/`pdftotext` para buscar texto em PDF LuaLaTeX (`fontspec`):** use `build/*.toc`/`build/*.aux` para mapa de páginas e ocupação visual de pixels no PNG para páginas-toco (`document-audit.md`).
-- **Recriar `.zip` do disco zerando `ZipInfo` ou vazar temporários:** preserve entradas intocadas (`archive-core.md`) e limpe `.aux`/`.log`/`__pycache__`.
+- **Rodar `lualatex` avulso ignorando `Makefile`:** valide pacotes via `kpsewhich`/`fc-list` e execute `make all && make check` quando houver `Makefile`.
+- **Confiar em `pypdf`/`pdftotext` em PDF LuaLaTeX (`fontspec`):** use `build/*.toc`/`build/*.aux` para mapa de páginas e pixels do PNG para páginas-toco (`document-audit.md`).
+- **Recriar `.zip` zerando `ZipInfo` ou vazar temporários:** preserve entradas intocadas (`archive-core.md`) e limpe `.aux`/`.log`/`__pycache__`.

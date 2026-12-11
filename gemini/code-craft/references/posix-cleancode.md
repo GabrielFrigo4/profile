@@ -27,7 +27,25 @@ Ao produzir ou revisar listagens conceituais em livros técnicos e artigos (em _
 - **Shell (`sh`) e CLI portáveis:** compatíveis simultaneamente com `dash`, FreeBSD `sh` e NetBSD `sh`. Evite `[[ ]]`, arrays, `source`, `echo -e`, `<(...)`, `grep -P`, `sed -i` sem sufixo portável e `find -printf`. Prefira `#!/bin/sh`, `set -eu`, `printf`, `command -v`, `$(...)` e aspas consistentes.
 - **Exceção limpa (`Portável ↔ Nativo de SO`):** saia do POSIX deliberadamente apenas para recursos nativos (`flua`, jails, `kqueue`, Emacs Lisp, `io_uring`, Win32/PowerShell) ou exigência explícita da baseline.
 
-## 4. Gotchas Específicos
+## 4. Portabilidade Multi-BSD/illumos, Submódulos e Caches
+
+Ao escrever shell POSIX (`sh`) para ambientes heterogêneos (FreeBSD, OpenBSD, NetBSD, illumos/OmniOS, Linux `dash`/`ash`, macOS):
+
+- **Sem `local` em funções `fn()`:** `local` não é POSIX e falha em `ksh93` (illumos/OmniOS). Use prefixo de escopo (`_mod_var`) ou padrão _out-parameter_ com `eval` para retornar valores sem criar _subshell forks_ `$(...)`.
+- **Expansões e escapes portáveis:** evite `${var,,}` e `$'...'` sem fallback. Para escape ANSI (`_ui_escape`), preceda `_ui_escape=$'\e'` com `# shellcheck disable=SC3003` e mantenha fallback em `printf '\x1b'` e `awk 'BEGIN { printf "%c", 27 }'`.
+- **Menos processos e receitas `Makefile` limpas:** prefira `case` com _glob_ no lugar de `| tr`; evite `#` literal dentro de receitas `Makefile` (interpretado como comentário em implementações BSD/POSIX).
+- **Submódulos Git:** em submódulos, `.git` é um arquivo (`gitdir: ...`), nunca diretório; teste sempre `[ -e "${repo_dir}/.git" ]` em vez de `[ -d ]`.
+- **Caches auto-invalidáveis:** aceite cache apenas quando houver invalidação determinística por timestamp/hash (`-nt` / `.stamp`); evite cache frágil de `$PATH` ou estado volátil de ambiente.
+
+## 5. Paridade Multi-Shell, Helps e Completions (Filosofia OpenBSD)
+
+Sempre que adicionar ou alterar uma flag, perfil, comando ou distribuição em ecossistemas multi-shell, atualize na mesma entrega:
+
+- `--help` e mensagens de erro de todos os comandos afetados.
+- `completions-spec.json` (`flag_values` nos 7 shells + geradores de completion), `ushell-complete-vm` no Nushell, wrappers/helps de PowerShell (preservando `CRLF`) e Fish.
+- Documentação operacional (`README.md`, `ENVIRONMENT.md`, `docs/`) e testes correspondentes.
+
+## 6. Gotchas Específicos
 
 - **Deixar comentários inline escaparem em apêndices LaTeX/Markdown:** trate listagens documentais com o mesmo rigor de Clean Code do código de produção.
 - **Usar escapes octais (`\033`) em scripts ou Makefiles:** prefira `$$'\e'` ou `\x1b` em `printf`.

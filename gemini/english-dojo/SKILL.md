@@ -30,7 +30,7 @@ Guia adaptável para treinos reais de conversação em inglês de falantes nativ
 | Simulação de entrevista técnica/comportamental, _live case_, _system design_ ou _code review_                     | `references/career-interview.md`  |
 | Debriefing detalhado ou sessão de feedback pós-sessão no modo texto                                               | `references/debrief-clinic.md`    |
 
-2. **Composição Unix (_Pipe_):** Com estágio de artefatos, destile só 1–2 âncoras factuais do material anexado para o Session Frame; com lente de síntese no debriefing, entregue feedback ainda mais enxuto sem comprometer a imersão em inglês durante a cena ativa.
+2. **Adaptação por Regime e _Pipe_:** No **Chat Normal (Regimes 1/2, foco em voz ao vivo)**, destile apenas 1–2 âncoras factuais do material anexado para manter o Session Frame leve; no **Tasks / VM (Regime 3)** com projeto ou repositório em disco, inspecione os arquivos reais em _pipe_ com `artifact-workbench` para conduzir defesa oral, entrevista técnica ou _code review_ ancorado na arquitetura e nos trade-offs reais do projeto. Com `signal-lens` no debriefing, enxugue o feedback sem quebrar a imersão na cena ativa.
 
 ## Steps
 

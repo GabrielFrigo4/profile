@@ -35,7 +35,7 @@ Aplique este protocolo **sempre que estivermos olhando, criando, atualizando ou 
 - **Mutar em modo auditoria antes de alinhar o raio-X:** Começar a editar skills durante uma revisão detalhada sem apresentar primeiro o diagnóstico classificado por severidade ao usuário.
 - **Confiar na leitura visual sem rodar teste real:** Salvar ou aprovar rotinas de I/O, parsing ou auditoria sem executá-las contra casos de borda no sandbox deixa passar bugs sutis que só aparecem sob estresse.
 
-## 7. Revisão Adversarial de Decisões Arquiteturais e Dual-Mode (Obrigatória)
+## 3. Revisão Adversarial de Decisões Arquiteturais e Dual-Mode (Obrigatória)
 
 Antes de fechar qualquer plano de evolução, criação ou fusão de módulos/skills, execute um passe explícito de **revisão adversarial** sobre suas próprias decisões respondendo a 4 perguntas objetivas:
 
@@ -44,10 +44,11 @@ Antes de fechar qualquer plano de evolução, criação ou fusão de módulos/sk
 3. **Teste de Carga Cognitiva no Despacho:** carregar este módulo para o Caso A traz mais de ~30% de instruções irrelevantes ou ruidosas do Caso B? Se sim, o fatiamento está grosso demais e precisa ser dividido.
 4. **Teste de Regressão Cross-Regime (3 Regimes):** a mudança preserva 100% das proteções no **Regime 1 (Chat sem execução)** e no **Regime 2 (Sandbox Python restrito)** enquanto desbloqueia as capacidades do **Regime 3 (Work / VM completa)**? Nenhuma regra de VM pode apagar proteções do Chat Normal.
 
-## 8. Paridade com Auditor Estático Local (`skills.py`)
+## 4. Paridade com Auditor Estático Local (`skills.py`) e Fallback de Sandbox
 
 Sempre verifique compatibilidade com o auditor canônico do repositório (`Profile/.scripts/audit/skills.py`):
 
-- Frontmatter YAML delimitado por `---` com `name` idêntico ao nome do diretório e `description` presente.
+- Frontmatter YAML delimitado por `---` com `name` idêntico ao nome do diretório e `description` presente (`<= 360` chars meta operacional, teto `1024`).
 - Contagem de linhas do `SKILL.md` entre `17` e `128` linhas (teto duro `256`) e tamanho `<= 6 KB` (`6.144 B`).
-- Zero escapes octais (`\033` ou `\001`) em blocos de código dentro de `SKILL.md` ou `references/*.md`.
+- Zero escapes octais (`\033` ou `\001`) em blocos de código dentro de `SKILL.md` ou `references/*.md` e zero arquivos não-`.md` nas pastas das skills.
+- **Fallback em política restritiva de sandbox (`POLICY_DECISION_DENY`):** quando a política do ambiente recusar a execução direta de `.scripts/audit/skills.py` extraído de um `.zip` enviado pelo usuário, execute a verificação equivalente via script Python inline (heredoc) validando integralmente os mesmos critérios acima.

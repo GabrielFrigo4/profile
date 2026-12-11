@@ -51,23 +51,25 @@ Qualquer tema abaixo pode ser aplicado a qualquer disciplina ou domínio (engenh
     - Banner superior esmeralda com _badge_ arredondado de categoria/nível.
     - Sistema de **8 caixas semânticas** padronizadas em Title Case: _O Problema_, _Traduzindo os Termos_, _Pare e Pense (Antes de Olhar!)_ (com dica interna destacada), _Caixinha Autocontida_, _Alerta de Pegadinha_, _Por que Não Usamos Isso Aqui?_, _Passo a Passo Sem Saltos_ e cartão escuro `#0F172A` _Cola Mental em 3 Linhas_.
 
-### Tema 4: `editorial-matrix` (Livro Técnico Híbrido Publicável)
+### Tema 4: `editorial-matrix` (Livro Técnico Híbrido Publicável — Base Visual V6)
 
-- **Perfil visual:** livro técnico multi-capítulo combinando autoridade editorial e ritmo pedagógico ativo.
-- **Tipografia:** sans-serif moderna (`Inter`) + `DejaVu Sans Mono`, capa executiva com data dinâmica em PT-BR, front matter com paginação romana (`Página i`) e corpo com `Página X de Y`.
-- **Componentes característicos:**
-    - Abertura de capítulo com banner azul-marinho (`#16385C`) + `Mapa do capítulo` (herdado de `cobalt-pills`).
-    - Motor híbrido de caixas: pílulas flutuantes para definições/estruturas + as 8 caixas socráticas em Title Case + cartão escuro _Cola Mental em 3 Linhas_.
-    - Tabelas leves (`booktabs` + `colortbl`, cabeçalho menta, zero grades verticais) e diagramas TikZ limpos.
+- **Perfil visual:** livro técnico multi-capítulo combinando autoridade editorial e ritmo pedagógico ativo, inteiramente parametrizado por macros genéricas em TikZ puro (zero `tcolorbox`) para edição futura sem risco de deriva.
+- **Tipografia:** `Inter` no corpo, `\MatrizDisplayFont` (`Inter Display`) em títulos/banners e `DejaVu Sans Mono` em código; capa executiva com arte vetorial genérica (`\MatrizCoverArt`), data dinâmica em PT-BR, front matter em algarismos romanos (`Página i`) e corpo com `Página X de Y`.
+- **Macros genéricas obrigatórias (Base V6):**
+    - `\chapterbanner[tema]{ato}{tag}{título}{subtítulo}` apoiada por `\MatrizSetBannerTheme{tema}` (temas por ato: `navy`, `onda1`, `onda2`, `estrategia`) + `Mapa do capítulo`.
+    - `\cardbadge{cor}{rótulo}` nos cabeçalhos das 8 caixas pedagógicas unificadas (`cenario`, `traduzindo`, `parepense`, `autocontida`, `pegadinha`, `descartado`, `walkthrough` e cartão escuro `colamental`).
+    - Tabelas leves com zebra automática via `etoolbox` (`\AtBeginEnvironment{tabularx}{\rowcolors{2}{white}{ZebraRow}}`) + `\arrayrulecolor{SlateBorder!55}` e cabeçalho menta.
+    - Siglas clicáveis `\sigla[alvo]{texto}` (`\hyperref[gloss:#1]{#2}`) ligadas diretamente às âncoras `\phantomsection\label{gloss:...}` no Glossário.
 
 ## 3. Acabamento de Precisão em Cartões (`tcolorbox` e TikZ Puro)
 
-1. **Barra lateral recortada na curva (proibido barra reta vazando do canto arredondado):**
-    - **TikZ puro (ambientes TeX enxutos sem `tcolorbox`, 100% portável):** declare `\pgfdeclarelayer{cardbg}` e `\pgfsetlayers{cardbg,main}` e desenhe fundo + barra esquerda dentro de `\begin{scope}\clip[rounded corners=5.5pt] (box.south west) rectangle (box.north east); ... \end{scope}` na camada `cardbg`, fechando por fora com `\draw[borda, line width=0.55pt, rounded corners=5.5pt]`. Nunca desenhe `\fill rectangle` ancorado em `box.north west` sem `\clip`.
+1. **Barra lateral recortada na curva + sombra sem `Overfull \hbox`:**
+    - **TikZ puro (ambientes TeX enxutos sem `tcolorbox`, 100% portável):** declare `\pgfdeclarelayer{cardbg}` e `\pgfsetlayers{cardbg,main}` e desenhe fundo + barra esquerda dentro de `\begin{scope}\clip[rounded corners=5.5pt] (box.south west) rectangle (box.north east); ... \end{scope}` na camada `cardbg`, fechando por fora com `\draw[borda, line width=0.45pt, rounded corners=5.5pt]`. Ao adicionar sombra deslocada (`xshift=1.1pt, yshift=-1.4pt`) na camada `cardbg`, envolva o `\fill` da sombra em `\begin{pgfinterruptboundingbox}...\end{pgfinterruptboundingbox}` para impedir que o deslocamento gere `Overfull \hbox` de `~1.0pt`. Nunca desenhe `\fill rectangle` ancorado em `box.north west` sem `\clip`.
     - **Com `tcolorbox` (`\usepackage[most]{tcolorbox}` + `breakable`):** desenhe a faixa esquerda dentro de `underlay={\begin{tcbclipframe}\fill[cor] (frame.north west) rectangle ([xshift=3.8pt]frame.south west);\end{tcbclipframe}}` (nunca `borderline west` solto sobre `arc`).
-2. **Sub-blocos internos arredondados:** nunca use `\colorbox` ou `\fcolorbox` secos (quinas retas e padding mínimo) para blocos internos como _Dica_ ou _Fórmula_; envolva-os em nós TikZ ou mini-`tcolorbox` com `rounded corners=4pt`, borda fina (`0.45pt`) e padding interno generoso (`inner xsep=9pt, inner ysep=5.5pt`).
-3. **Ordem semântica de títulos e capitalização técnica:** integre o título ao topo interno do cartão (evitando pílulas desenhadas após o corpo que invertem a ordem de extração de texto no PDF) e aplique `\MakeUppercase` apenas ao rótulo da categoria, preservando a capitalização técnica do subtítulo (ex.: `mDeBERTa-v3`, `int8`, `LFM2.5-350M`).
-4. **Alinhamento exato à margem direita sem `Overfull \hbox`:** fixe `minimum width=\dimexpr\linewidth - 1pt\relax` e `text width=\dimexpr\linewidth - 27pt\relax` no nó do cartão para alinhar à régua dos banners e tabelas com zero overflow.
+2. **Contraste de hiperlinks dentro de cartões escuros (`colorlinks=true`):** `\color{white}` não sobrescreve `linkcolor` global do `hyperref`. Dentro de cartões escuros (como `colamental` `#0F172A`), inclua localmente `\hypersetup{linkcolor=MintHeader}` (ou cor clara equivalente) dentro do `minipage`/`lrbox` para manter siglas e links legíveis sem alterar o restante do documento.
+3. **Sub-blocos internos arredondados:** nunca use `\colorbox` ou `\fcolorbox` sem cantos arredondados para blocos internos como _Dica_ ou _Fórmula_; envolva-os em nós TikZ ou mini-`tcolorbox` com `rounded corners=4pt`, borda fina (`0.45pt`) e padding interno generoso (`inner xsep=9pt, inner ysep=5.5pt`).
+4. **Ordem semântica de títulos e capitalização técnica:** integre o título ao topo interno do cartão (evitando pílulas desenhadas após o corpo que invertem a ordem de extração de texto no PDF) e aplique `\MakeUppercase` apenas ao rótulo da categoria (`\cardbadge`), preservando a capitalização técnica do subtítulo (ex.: `mDeBERTa-v3`, `int8`, `LFM2.5-350M`).
+5. **Alinhamento exato à margem direita sem `Overfull \hbox`:** fixe `minimum width=\dimexpr\linewidth - 1pt\relax` e `text width=\dimexpr\linewidth - 27pt\relax` no nó do cartão para alinhar à régua dos banners e tabelas com zero overflow.
 
 ## 4. Quebra por Capítulo, Tabelas Limpas e Higiene Editorial (`book` / `article`)
 

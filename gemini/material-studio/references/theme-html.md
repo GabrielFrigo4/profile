@@ -26,13 +26,14 @@ Todo diagrama SVG artesanal embutido em PDF deve obedecer a quatro regras anti-c
 3. **Quebra controlada de fórmulas longas:** fórmulas com mais de ~24 caracteres devem ser divididas em 2 elementos `<tspan>` ou colocadas em legenda abaixo do painel, nunca espremidas entre vetores.
 4. **Inspeção visual obrigatória (Regime 3):** toda página contendo SVG deve aparecer na folha de contato PNG inspecionada antes da entrega.
 
-## 4. Gotchas Empíricos do WeasyPrint e Higiene de Fórmulas HTML
+## 4. Gotchas Empíricos do WeasyPrint, Paginação CSS e Higiene de Fórmulas HTML
 
-1. **Frações inline (`.frac`):** nunca use `display: inline-flex; flex-direction: column;` no WeasyPrint (quebra linha e desloca a fração para a margem esquerda). Use sempre `display: inline-block; vertical-align: middle; text-align: center;` com filhos `span { display: block; }`.
-2. **Cabeçalhos `@top-left` e `@top-right`:** nunca coloque `width: 100%` em `@top-left` (esmaga `@top-right` fazendo o texto empilhar na vertical). Use `white-space: nowrap; vertical-align: bottom;` em ambos.
-3. **Banners de capítulo em fluxo contínuo:** aplique `break-inside: avoid;` além de `break-after: avoid;` no container do banner, impedindo que um banner colorido arredondado se parta ao meio na virada de página.
-4. **Contraste em fundos escuros:** ao herdar `strong { color: #0f172a; }` globalmente, sobrescreva explicitamente `.dark-box strong { color: #fde68a; }` dentro de capas e cartões escuros.
-5. **Varredura anti-vazamento de TeX:** antes de renderizar HTML sem MathJax/KaTeX, cheque via regex se não escaparam tokens brutos (`_{`, `^{`, `\frac`, `\sum`) nos títulos ou parágrafos.
+1. **Paginação global unificada (anti-bug `1/1, 1/2, 2/3, 2/4`):** defina uma única regra global `@page` com `content: "Página " counter(page) " de " counter(pages)`. Nunca use `counter-reset: page` em `@page :first`, páginas nomeadas ou containers de capa/seção; para ocultar o número na capa, use apenas `@page :first { @bottom-right { content: none; } }`.
+2. **Frações inline (`.frac`):** nunca use `display: inline-flex; flex-direction: column;` no WeasyPrint (quebra linha e desloca a fração para a margem esquerda). Use sempre `display: inline-block; vertical-align: middle; text-align: center;` com filhos `span { display: block; }`.
+3. **Cabeçalhos `@top-left` e `@top-right`:** nunca coloque `width: 100%` em `@top-left` (esmaga `@top-right` fazendo o texto empilhar na vertical). Use `white-space: nowrap; vertical-align: bottom;` em ambos.
+4. **Banners de capítulo em fluxo contínuo:** aplique `break-inside: avoid;` além de `break-after: avoid;` no container do banner, impedindo que um banner colorido arredondado se parta ao meio na virada de página.
+5. **Contraste em fundos escuros:** ao herdar `strong { color: #0f172a; }` globalmente, sobrescreva explicitamente `.dark-box strong { color: #fde68a; }` dentro de capas e cartões escuros.
+6. **Varredura anti-vazamento de TeX:** antes de renderizar HTML sem MathJax/KaTeX, cheque via regex se não escaparam tokens brutos (`_{`, `^{`, `\frac`, `\sum`) nos títulos ou parágrafos.
 
 ## 5. Paleta Semântica Sugerida (Preset Socrático Sem PDF de Referência)
 

@@ -1,10 +1,10 @@
 # Módulo — Arquitetura Editorial, Ergonomia de Leitura e Empacotamento
 
-Especialização modular da `material-studio` que concentra o sistema completo de decisões editoriais: orçamento cognitivo, escolha de formatos (`lualatex` como padrão LaTeX), eixos narrativos, longevidade (`Descartável ↔ Mantível`), estrutura de famílias e interface proporcional de entrega.
+Especialização modular da `material-studio` que concentra o sistema completo de decisões editoriais: orçamento cognitivo, escolha de formatos (`lualatex` como padrão LaTeX), eixos narrativos, longevidade (`Descartável ↔ Mantível`), documentos derivados de pesquisa densa, estrutura de famílias e interface proporcional de entrega.
 
 ## 1. Orçamento de Contexto, Definições no Ponto de Uso e Nível Base
 
-- **Nem _cache miss_, nem _context overflow_:** material raso ou cheio de remissões indiretas (_"veja a seção X"_) expulsa o leitor para pesquisar fora; despejar teoria sobressalente não usada dilui o sinal.
+- **Nem _cache miss_, nem _context overflow_:** material raso ou cheio de remissões indiretas (_"veja a seção X"_) expulsa o leitor para pesquisar fora; incluir teoria sobressalente não usada dilui o sinal.
 - **Definições _just-in-time_:** apresente definições, critérios e pré-requisitos exatamente no ponto do fluxo em que entram em uso.
 - **Calibragem de nível base:** respeite a base esperada do leitor (cedendo a qualquer sinal explícito) e concentre energia nas pontes intermediárias, jargões críticos e saltos avançados.
 - **Extensão elástica:** nunca comprima conteúdo complexo num teto artificial de páginas para forçar simetria com itens simples.
@@ -30,12 +30,20 @@ Especialização modular da `material-studio` que concentra o sistema completo d
 
 **Rigor, ancoragem e estilo:** preserve definições, hipóteses, condições de validade e notação unificada no idioma pedido (em português natural, evite travessões `—` em prosa quando pontuação comum resolver com mais fluidez, salvo convenção explícita). Ancore saltos abstratos em micro-testes numéricos, tabelas de casos ou rastros curtos. Separe visualmente a camada explicativa do núcleo mínimo de execução e feche com síntese ultracompacta em tópicos.
 
-## 4. Espectro de Longevidade (`Descartável ↔ Mantível`)
+## 4. Documentos Estratégicos e Defensivos Derivados de Pesquisa Densa
+
+Ao gerar PDFs, dossiês ou planos estratégicos derivados de relatórios de pesquisa profunda (_Deep Research_), bancos de fontes ou editais de fomento, valide em 1 turno curto de planta (ou aplique diretamente sob pedido explícito de emissão imediata):
+
+1. **Simetria taxonômica:** todo componente técnico acoplado (ex.: par Gerador/Consumidor) deve possuir nome próprio coerente antes da redação, sem deixar uma metade nomeada e a outra anônima.
+2. **Densidade rastreável:** cifras verificadas, limites técnicos, datas legais e falhas de concorrentes presentes na pesquisa da sessão devem migrar para a narrativa estendida e para os itens de defesa com referência explícita — nunca comprima uma pesquisa extensa em poucos tópicos genéricos.
+3. **Camadas de uso:** estruture o material em camadas progressivas (síntese oral/pitch → narrativa fundamentada com dados → base consultiva no formato `Objeção → Resposta com Dado + Fonte`).
+
+## 5. Espectro de Longevidade (`Descartável ↔ Mantível`)
 
 - **Descartável:** entregue apenas o(s) artefato(s) renderizado(s).
 - **Mantível:** entregue os renderizados gerados diretamente do código-fonte editável junto dos fontes organizados e, quando houver compilação repetível, um `Makefile` POSIX moderno (`artifact-workbench/references/posix-build.md`).
 
-## 5. Base Compartilhada, Entrega e Execução por Regime
+## 6. Base Compartilhada, Entrega e Execução por Regime
 
 - **Base compartilhada por família:** em séries homogêneas (capítulos, exercícios), compartilhe `Template.tex` ou CSS comum para eliminar deriva visual.
 - **Interface proporcional:** item único descartável → solto no chat; item único mantível → solto para preview + `.zip` com fontes e `Makefile`; lotes/coleções → `.zip` limpo; obra longa com estilo em aberto → valide 1 amostra antes de escalar.

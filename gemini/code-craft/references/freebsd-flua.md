@@ -83,7 +83,16 @@ end
 main()
 ```
 
-## 4. Gotchas Específicos de `flua`
+## 4. Automação Serial PTY e Bhyve Headless
+
+Ao automatizar provisionamento via console serial (ex.: OpenBSD/NetBSD em Bhyve usando Python `pty.openpty()`):
+
+- Coloque o `slave_fd` em modo bruto (`tty.setraw`) para evitar eco duplicado e tradução indevida de `\r`/`\n`.
+- Remova sequências ANSI do buffer antes de aplicar _pattern matching_ de prompts do instalador.
+- Desabilite `graphics` e `xhci_mouse` durante o provisionamento serial _headless_ para manter o fluxo determinístico no console.
+- Em caso de _timeout_ ou falha, emita os últimos blocos saneados da saída serial como diagnóstico objetivo.
+
+## 5. Gotchas Específicos de `flua`
 
 - **Usar shebang `#!/usr/bin/env lua`:** Em uma instalação base limpa do FreeBSD, o binário é `/usr/libexec/flua`; `lua` só existe se um port for instalado separadamente.
 - **Confundir `/boot/lua` com `/usr/libexec/flua`:** O loader de boot usa ambiente Lua próprio com bindings de boot; scripts administrativos de userland rodam em `/usr/libexec/flua` com outra biblioteca de módulos (`jail`, `ucl`, `fbsd`, `posix.*`).

@@ -253,3 +253,11 @@ Ao atualizar arquivos específicos dentro de um `.zip` já existente, **nunca** 
 2. Para diretórios e arquivos **intocados**, copie exatamente o objeto `ZipInfo` e os bytes originais (`LF`/`CRLF`, `external_attr`, timestamps preservados).
 3. Para arquivos **editados**, grave um novo `ZipInfo` preservando `compress_type` e `external_attr`, ativando a flag UTF-8 (`flag_bits |= 0x800`).
 4. Valide após a escrita: bloqueio de _path traversal_, `zcheck.testzip() is None`, `0` arquivos vazios novos e asserção automática de **SHA-256 idêntico** para 100% das entradas intocadas.
+
+## 7. Entrega de Repositórios em `.zip` (Timestamp, `st_mtime`, Zero Bytecode e Overlay)
+
+Quando a entrega atualizar um ou mais repositórios versionados do usuário (em vez de patch em `.zip` de terceiro):
+
+- **Versionamento e integridade:** nomeie com timestamp (`Nome-YYYYMMDD-HHMM.zip`) para evitar cache de cliente/plataforma e calcule o `SHA-256` final.
+- **Metadados reais e zero bytecode:** preencha `ZipInfo.date_time` com `time.localtime(st.st_mtime)[:6]` (nunca o default 1980), execute scripts de staging com `PYTHONDONTWRITEBYTECODE=1 python3 -B`, exclua `.git`, `__pycache__` e `*.py[cod]`, e asserte `0` entradas de bytecode dentro do `.zip` antes de entregar.
+- **Overlay seguro no host (`zsh`/POSIX):** forneça bloco colável envolvido em `sh -eu <<'EOF' ... EOF` (sem `set -eu` solto em shell interativo) validando `SHA-256`, aplicando via `rsync -ac` (por checksum, preservando `.git`), limpando `__pycache__`/`*.py[cod]` locais antes de `git add -A`, checando submódulos com `[ -e "${repo_dir}/.git" ]`, sincronizando clones instalados (ex.: `/usr/local/share/shell`, `~/.local/share/setup`) e removendo `~/.zcompdump*` quando aplicável.

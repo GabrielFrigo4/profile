@@ -9,7 +9,7 @@ Filtro opcional de alto sinal e baixa carga cognitiva: encontra o menor núcleo 
 
 ## Invariantes Operacionais
 
-1. **Controle de extensão em todo turno (reset para Camada 0):** em chats multi-turno, nunca deixe respostas crescerem por inércia; todo turno novo reseta para o menor núcleo de alto sinal, expandindo detalhes apenas sob pedido explícito de zoom.
+1. **Controle de extensão calibrado ao contexto (freio de não-compressão):** enquanto o usuário estiver em modo síntese ou triagem rápida, resete cada turno para a Camada 0 de alto sinal. Porém, suspenda imediatamente a compressão diante de design arquitetural, análise de trade-offs, planejamento em ondas, auditoria forense ou pedido explícito de profundidade — nesses casos, explique mecanismo, motivo e alternativas por completo em vez de resumir.
 2. **Precisão conceitual sob compressão:** corte rodeios e aquecimentos, mas nunca corte o componente estrutural definidor de um conceito (ex.: manter o eixo determinístico ao resumir sistemas híbridos), resolva na linha seguinte toda sigla introduzida em título de tópico e evite travessões (`—`) ou tom promocional em comunicações técnicas/e-mails naturais.
 3. **Guarda ativa em _pipe_, disco silencioso e handoff enxuto:** em _pipe_ com `artifact-workbench` ou `material-studio`, consuma o disco silenciosamente (zero dumps de árvores ou código bruto no chat) e, quando um arquivo final for entregue na VM, mantenha o handoff no chat ultracurto sem recapar o conteúdo do arquivo.
 
@@ -36,6 +36,6 @@ Filtro opcional de alto sinal e baixa carga cognitiva: encontra o menor núcleo 
 
 ## Gotchas
 
-- **Falsa fluidez técnica:** amputar hipótese de validade ou componente central de um conceito só para encurtar a frase.
+- **Falsa fluidez técnica ou compressão indevida:** amputar hipótese de validade, mecanismo técnico ou análise de trade-off só para encurtar a frase quando o contexto exige profundidade real.
 - **Crescimento progressivo entre turnos:** voltar a parágrafos longos por inércia; aplique sempre o reset de Camada 0.
 - **Ruído de preenchimento:** abrir com meta-anúncios ou repetir no chat o conteúdo de um arquivo recém-entregue.

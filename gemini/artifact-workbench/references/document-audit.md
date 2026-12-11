@@ -4,11 +4,15 @@ Especialização modular da `artifact-workbench` para auditar artefatos compilad
 
 ## 1. Protocolo Dual-Mode por Regime
 
-- **Regime 1 (Chat sem execução — auditoria inline):** ao revisar PDFs apenas pela extração textual da interface, trate anomalias típicas de extrator/OCR (`R\$`, operadores `-`/`=`/`-=`, intervalos numéricos quebrados, fórmulas inline e células de tabela deslocadas) como **suspeita de extrator (validar no fonte/PNG)** e não como defeito confirmado.
+- **Regime 1 (Chat sem execução — auditoria inline):** ao revisar PDFs apenas pela extração textual da interface, trate anomalias típicas de extrator/OCR (`R\$`, operadores `-`/`=`/`-=`, intervalos numéricos quebrados, fórmulas inline e células de tabela deslocadas) como **suspeita de extrator (validar no fonte/PNG)** e não como defeito confirmado. Ao entregar PDF gerado neste regime (sem renderização PNG), declare explicitamente que paginação e diagramação dependem de conferência visual humana.
 - **Regime 2 (Sandbox Python restrito):** rode todas as checagens programáticas abaixo (`.log`, `Makefile`, `pypdf`/`PyMuPDF`) e declare explicitamente que layout visual fino depende de conferência humana.
-- **Regime 3 (Work / VM completa):** além das checagens programáticas, **renderize e inspecione visualmente em PNG** todas as páginas críticas via `pdftoppm` + folha de contato (`PIL`). Quando o documento exceder 12–15 páginas, nunca confie apenas em prévia truncada das 15 primeiras páginas: cubra obrigatoriamente **capa, sumário, todas as páginas com diagramas/SVGs/TikZ/tabelas densas, primeira ocorrência de cada caixa nova e a última página**.
+- **Regime 3 (Work / VM completa):** além das checagens programáticas, **renderize e inspecione visualmente em PNG** todas as páginas críticas via `pdftoppm` + folha de contato (`PIL`) — inclusive **após cada rodada de polimento visual**, nunca encerrando uma rodada de design confiando apenas no `exit 0` do compilador. Quando o documento exceder 12–15 páginas, nunca confie apenas em prévia truncada das 15 primeiras páginas: cubra obrigatoriamente **capa, sumário, todas as páginas com diagramas/SVGs/TikZ/tabelas densas, primeira ocorrência de cada caixa nova e a última página**.
 
-## 2. Logs LaTeX e Conformidade POSIX de `Makefile`
+## 2. Logs LaTeX, `probe-first` de Pacotes e Conformidade POSIX de `Makefile`
+
+### Sondagem `probe-first` antes de compilar LaTeX com TikZ
+
+Antes de acionar `lualatex` em templates que utilizam `tikz` ou `pgf`, verifique explicitamente `kpsewhich tikz.sty` junto dos demais pacotes (`fc-list` para fontes e `kpsewhich` para pacotes). No Regime 3, se `tikz.sty` estiver ausente em um TeX Live mínimo, instale `texlive-pictures` antes da primeira compilação.
 
 ### Auditoria de `.log` (Compilação `lualatex` / LaTeX)
 
@@ -89,16 +93,17 @@ def audit_makefile(makefile_path: Path, report: AuditReport) -> None:
 Ao auditar o PDF final (`PyMuPDF` ou `pypdf`):
 
 1. **Páginas vazias (`[FAIL]`) e páginas-toco (`[WARN]`):** detecte páginas sem texto/imagem e páginas com preenchimento muito baixo (`< 120` caracteres sem figura, ou `< 25%` de ocupação vertical em builds HTML/Chromium).
-2. **Marcadores residuais e vazamento de sintaxe:** verifique `??`, `R\$` literal, marcadores `[TBD]`/`[XX]` e (quando o estilo pedir português natural sem travessões) ocorrência de `—` em prosa.
+2. **Marcadores residuais, termos aposentados e concordância pós-refatoração:** verifique `??`, `R\$` literal, marcadores `[TBD]`/`[XX]` e (quando o estilo pedir português natural sem travessões) ocorrência de `—` em prosa. Após qualquer refatoração global de terminologia ou substituição em lote nos fontes (`.tex`/`.md`/`.html`), execute varredura _case-insensitive_ para termos aposentados combinados na rodada e checagem de concordância residual em português (`\b(da\s+nosso|do\s+nossa|na\s+novo|no\s+nova|pela\s+novo|pelo\s+nova|uma\s+novo|um\s+nova)\b`).
 3. **Acoplamento volátil (opcional, para Livros Matriz):** quando o documento for obra viva desacoplada (`reference-compendium.md`), varra ocorrências indevidas de extensões voláteis (`.py`, `.kt`, `.ts`, `.db`, `.json`) no corpo principal.
-4. **Protocolo Empírico de Inspeção Visual em PNG (Regime 3 — VM):**
+4. **Paginação HTML→PDF unificada (anti-dessincronização `1/1, 1/2, 2/3, 2/4`):** em documentos HTML/CSS convertidos para PDF, defina uma única regra global `@page` com `content: "Página " counter(page) " de " counter(pages)` (ou equivalente sequencial único). É proibido aplicar `counter-reset: page` em `@page :first`, páginas nomeadas ou containers de capa/seção; para suprimir numeração na capa, use exclusivamente `content: none` em `@page :first`.
+5. **Protocolo Empírico de Inspeção Visual em PNG (Regime 3 — VM):**
     - **Onde salvar e caminho:** salve os PNGs em subpasta dedicada de prévias no workspace persistente e passe sempre **caminho absoluto completo** ao leitor de imagem (caminhos relativos são rejeitados).
     - **Separação estrita de turnos (obrigatória):** **nunca** abra um PNG no mesmo turno do comando shell que o criou (gera condição de corrida `path does not exist`). Feche o turno de build + `pdftoppm` (`125–140 DPI`) + montagem do contact sheet (`2×2` ou `4×2`, até ~`2700×2000 px` e `< 2,5 MB`), confirme os arquivos no `stdout` e abra os PNGs apenas no **turno seguinte** (usando página avulsa para texto miúdo/equações).
     - **Cobertura e fallback honesto:** cubra capa, sumário, todas as páginas com diagramas/SVGs/TikZ e a última página (contornando cortes de 15 páginas). Se o leitor visual falhar mesmo no padrão canônico, nunca simule inspeção visual: declare explicitamente que a validação foi apenas programática e liste as páginas pendentes.
 
 ## 4. Gotchas Específicos
 
-- **Confiar apenas no `exit 0` ou truncar a prévia na página 15:** erros visuais graves (faixas cobrindo texto, colisões em SVG, páginas-toco finais) passam com `exit 0`; no Regime 3, audite sempre a folha de contato completa.
+- **Confiar apenas no `exit 0`, pular revisão após polimento ou truncar na página 15:** erros visuais graves (faixas cobrindo texto, colisões em capa/SVG, contraste ruim em cartões escuros, páginas-toco finais) passam com `exit 0`; no Regime 3, re-renderize e audite a folha de contato após a última alteração visual.
 - **Tratar `??` em documentação técnica como erro automático:** confirme no `.log` se é referência quebrada ou operador de linguagem.
 
 ## 5. Adendo Empírico — LuaLaTeX (`fontspec`), Cobertura Total e Slides Beamer
@@ -107,5 +112,5 @@ Ao auditar o PDF final (`PyMuPDF` ou `pypdf`):
     - Extraia o mapa exato de capítulos/seções e números de página diretamente de `build/*.toc` e `build/*.aux`.
     - Detecte páginas-toco medindo a **ocupação vertical real de pixels não-brancos** nos PNGs renderizados (ou bounding box via `PyMuPDF`), nunca confiando apenas em `len(text) < 350`.
     - Sempre faça o script de auditoria falhar alto (_fail-loud_) se qualquer âncora esperada retornar vazia.
-2. **Cobertura visual de 100% em livros até ~50 páginas (Regime 3):** em vez de amostrar subconjuntos manuais (que deixam escapar figuras flutuantes e títulos órfãos), renderize **100% das páginas** em folhas de contato `4×2` (38–40 páginas cabem em apenas 5 PNGs leves). Para obras maiores que ~50 páginas, monte a lista programaticamente como `{capa} ∪ {sumário} ∪ {páginas alteradas via .toc/.aux} ∪ {última página}` — nunca chute números de página à mão.
+2. **Cobertura visual de 100% em livros até ~50 páginas (Regime 3):** em vez de amostrar subconjuntos manuais (que deixam escapar figuras flutuantes e títulos órfãos), renderize **100% das páginas** em folhas de contato `4×2` (38–40 páginas cabem em apenas 5 PNGs leves). Para obras maiores que ~50 páginas, monte a lista programaticamente como `{capa} ∪ {sumário} ∪ {páginas alteradas via .toc/.aux} ∪ {última página}` — nunca estime números de página à mão.
 3. **Desduplicação de overlays em slides Beamer (PDF):** apresentações compiladas com `\pause`/`\onslide` duplicam 40%–60% das páginas. Antes de extrair texto para destilação ou auditoria, agrupe páginas consecutivas com o mesmo título mantendo apenas o quadro mais completo (maior comprimento de texto), economizando contexto sem perder fórmulas.

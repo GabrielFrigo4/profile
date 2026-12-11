@@ -50,7 +50,7 @@ jobs:
         name: Compile LaTeX PDFs
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
 
             - name: Install LuaLaTeX Toolchain
               run: |
@@ -61,7 +61,7 @@ jobs:
               run: make build-latex
 
             - name: Upload LaTeX PDF Artifacts
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v6
               with:
                   name: pdf-latex
                   path: dist/*.pdf
@@ -86,3 +86,11 @@ Em repositórios com suíte automatizada (`make audit`), os quatro verificadores
 2. **Higiene de bytecode/temporários:** falha imediata se restarem `__pycache__`, `*.pyc` ou `*.log` no repositório após `make clean`.
 3. **Orçamento de skills (quando houver `gemini/` ou `skills/`):** `SKILL.md` entre 17 e 128 linhas (teto rígido 256), `name` idêntico ao diretório e zero escapes octais em blocos de código.
 4. **Taxonomia de comentários:** permitir apenas diretivas de sistema (shebangs/pragmas) e separadores estruturais padronizados, barrando comentários narrativos redundantes.
+
+## 4. Governança CI/CD Zero-Hardcoding, `pre-commit` e Orquestração `actions*`
+
+- **Zero versões fixas em workflows:** use sempre `ubuntu-latest`, `node-version: "lts/*"`, `python-version: "3.x"`, `go-version: "stable"` e `npm install -g prettier` (sem `@X.Y.Z` nem releases fixas de SO).
+- **Higiene de `pre-commit`:** declare `export PYTHONDONTWRITEBYTECODE=1` no topo do hook e aplique `--diff-filter=d` na verificação de artefatos proibidos (permitindo `git rm` de `.pyc` legados sem bloquear o commit).
+- **Alinhamento de Prettier (`pre-commit` × CI):** se o `pre-commit` invocar o `prettier` global do host em versão anterior ao `latest` do CI, ele reverterá silenciosamente formatações feitas com versão mais nova; mantenha o `prettier` global atualizado ou coloque um `prettier` `latest` à frente no `PATH` durante o commit.
+- **Orquestração `actions-cancel` / `actions-rerun` em hubs:** cancele execuções pendentes **antes** de `git push` em cada repositório; nunca execute `actions-cancel` no hub logo após dar `push` em um sub-repositório listado em `ACTIONS_REPOS` (o cancelamento do hub interrompe o run recém-disparado do filho). Após o `push`, monitore `make actions` até conclusão e colete `make actions-logs` em caso de falha.
+- **Formatação Python no FreeBSD (`uv run`):** em repositórios com dependências nativas C++/X11 (ex.: `moderngl`/`glcontext`), evite `uv run ruff` apenas para formatar arquivos soltos (dispara compilação do venv completo); prefira `uvx ruff` ou ferramenta isolada.
