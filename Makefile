@@ -65,7 +65,7 @@ sync-editors:
 
 test:
 	$(UI) step "Validando sintaxe POSIX dos scripts..."
-	find . -name "*.sh" ! -path "*/Open Source/*" ! -path "*/OSS/*" ! -path "*/.git/*" -exec sh -c 'for _f in "$$@"; do sh -n "$${_f}" || exit 1; done' sh {} +
+	find . -name "*.sh" ! -path "*/.git/*" -exec sh -c 'for _f in "$$@"; do sh -n "$${_f}" || exit 1; done' sh {} +
 	$(UI) sub "Verificando paridade de editors/*/settings.json com editors/common/settings.json..."
 	python3 editors/sync-settings.py --check
 	$(UI) sub "Verificando conformidade GTK 3/4 e limpeza de temas legados..."

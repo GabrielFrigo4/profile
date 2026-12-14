@@ -33,12 +33,11 @@ No ecossistema do **Quarteto de Produtividade**, o diretório **`agents/`** cent
 
 ## 🎯 Regras Globais da Estação (4 Rules em `rules/`)
 
-| Regra                                                              | Finalidade                                                                                                                                              | Escopo / Aplicação                           |
-| :----------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------- |
-| [`tone-and-economy.md`](./rules/tone-and-economy.md)               | Tom técnico sóbrio, densidade de sinal por token, matriz real de shells (`zsh`, `bash`, FreeBSD `sh`, OpenBSD `ksh`) e escapes `$'\e'`.                 | Universal em todas as sessões (`always_on`). |
-| [`clarification-protocol.md`](./rules/clarification-protocol.md)   | Protocolo bidirecional de alinhamento proativo (`Master <-> User` e `Worker <-> Master` com template compacto `[CLARIFICATION REQUEST]`).               | Universal em todas as sessões (`always_on`). |
-| [`open-source-sovereignty.md`](./rules/open-source-sovereignty.md) | Invariante de isolamento soberano para forks e projetos de terceiros em `**/Open Source/**` (e legados `**/OSS/**`).                                    | Universal em todas as sessões (`always_on`). |
-| [`agentic-orchestration.md`](./rules/agentic-orchestration.md)     | Governança de orquestração multi-agente (`multi-agent-orchestration`), política de herança dinâmica (`Model: 'inherit'`) e bloqueio `swarm`/`schedule`. | Universal em todas as sessões (`always_on`). |
+| Regra                                                            | Finalidade                                                                                                                                              | Escopo / Aplicação                           |
+| :--------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------- |
+| [`tone-and-economy.md`](./rules/tone-and-economy.md)             | Tom técnico sóbrio, densidade de sinal por token, matriz real de shells (`zsh`, `bash`, FreeBSD `sh`, OpenBSD `ksh`) e escapes `$'\e'`.                 | Universal em todas as sessões (`always_on`). |
+| [`clarification-protocol.md`](./rules/clarification-protocol.md) | Protocolo bidirecional de alinhamento proativo (`Master <-> User` e `Worker <-> Master` com template compacto `[CLARIFICATION REQUEST]`).               | Universal em todas as sessões (`always_on`). |
+| [`agentic-orchestration.md`](./rules/agentic-orchestration.md)   | Governança de orquestração multi-agente (`multi-agent-orchestration`), política de herança dinâmica (`Model: 'inherit'`) e bloqueio `swarm`/`schedule`. | Universal em todas as sessões (`always_on`). |
 
 ---
 

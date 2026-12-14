@@ -32,7 +32,7 @@ Diretrizes operacionais para decomposição paralela com subagentes efêmeros, i
 
 - **Limites do Pool:** `MIN_ACTIVE = 2`, `AVERAGE_ACTIVE = 4`, `MAX_ACTIVE = 8`. Planos maiores são particionados em lotes sequenciais com encerramento formal (`kill`) entre lotes.
 - **Zero Colisão de Escrita:** Dois Workers ativos nunca recebem permissão para editar o mesmo arquivo simultaneamente.
-- **Soberania de Terceiros:** Vede mutações e aplicação de templates internos em diretórios `**/Open Source/**` (e legados `**/OSS/**`).
+- **Escopo Estrito de Mutação:** Restrinja edições exclusivamente aos arquivos autorizados da tarefa.
 - **Canal de Esclarecimento:** Em caso de ambiguidade ou conflito, o Worker interrompe mutações e envia `### [CLARIFICATION REQUEST]` ao Master via mensageria (`send_message`).
 
 ---

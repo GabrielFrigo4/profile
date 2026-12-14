@@ -53,6 +53,28 @@ Ao iniciar ou auditar um projeto (`c-modern`, `shell-posix`, `cpp-modern`, `go-b
 
 1. `Makefile` POSIX silencioso (`.POSIX:`, `.SILENT:`, `MAKEFLAGS += --no-print-directory -s`, subshells `(cd dir && $(MAKE) target)`).
 2. Hooks autônomos em `.githooks/` (`0755`), taxonomia tripartite de comentários e permissões octais (`0755`/`0644`).
-3. Desacoplamento estrito entre bancada de desenvolvimento (`<dev-hub>`) e clones de runtime em produção.
+3. Desacoplamento estrito entre bancada de desenvolvimento (resolvida dinamicamente via `$WORKSPACE_DIR` ou raiz Git/hub ativa, nunca por caminho fixo como `Documents`/`Workspace`) e clones de runtime em produção.
 
 Referência detalhada de estrutura, Makefile base e scripts de scaffold: [`references/governance-lifecycle.md`](references/governance-lifecycle.md).
+
+---
+
+## 📋 5. Governança de `TODO.md` (2 Estados Canônicos)
+
+1. **Caso 1 — Sem pendências abertas (3 linhas):**
+    ```markdown
+    # 🗺️ Roadmap & Status — <Projeto>
+
+    > **Status:** 🟢 **Concluído — Sem pendências abertas**
+    ```
+2. **Caso 2 — Com pendências abertas (sem tabelas/matrizes redundantes):**
+    ```markdown
+    # 🗺️ Roadmap & Status — <Projeto>
+
+    > **Status:** 🟡 **Em Evolução — <N> pendência(s) aberta(s)**
+
+    ## 📌 Pendências
+
+    - [ ] **Item:** descrição curta.
+    ```
+3. **Exceções protegidas (não sobrescrever pelo template):** `Foundation/Library`, `Foundation/Raw Text`, `Research/Network Flow` e `Research/Template`.

@@ -47,7 +47,7 @@
 - **Regras & Padrões:**
     - Conformidade estrita com os padrões do repositório (Clean Code, POSIX, quoting).
     - Preservar assinaturas públicas e trabalho prévio não relacionado.
-    - Proibido editar fora da lista autorizada e em `**/Open Source/**` (ou `**/OSS/**`).
+    - Proibido editar fora da lista autorizada.
     - Em ambiguidade ou conflito, pause e envie `send_message` com `### [CLARIFICATION REQUEST]`.
     - Circuit Breaker: interrompa loops de erro ambiental e retorne `### [CIRCUIT BREAKER TRIGGERED]`.
 - **Critérios de Aceite:**

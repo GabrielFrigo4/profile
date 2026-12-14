@@ -76,7 +76,7 @@ Ao inicializar um repositório mantível de documentos ou código, aplique somen
 - **`.gitignore` essencial para LaTeX e Python:** exclua `build/`, `.build/`, `dist/`, `*.aux`, `*.log`, `*.out`, `*.toc`, `*.fls`, `*.fdb_latexmk`, `__pycache__/`, `*.pyc` e `.venv/`.
 - **`.editorconfig`:** `charset = utf-8`, `end_of_line = lf`, `insert_final_newline = true`, `trim_trailing_whitespace = true`, com exceção explícita `[Makefile] indent_style = tab`.
 - **Permissões determinísticas (`Out-of-the-Box`):** `0755` para scripts executáveis e `.githooks/*`, `0644` para fontes, `.tex`, `.md` e configs; `0600`/`0700` para cofres e credenciais.
-- **Isolamento de terceiros e Zero-Dirty:** trate diretórios `Open Source/` ou `OSS/` como somente-leitura para formatadores/auditores, e valide `git status` limpo após build + `make clean`.
+- **Zero-Dirty:** valide `git status` limpo após build + `make clean`.
 
 ## 3. Quality Gates Estáticos Opcionais
 
