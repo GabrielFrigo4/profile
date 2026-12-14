@@ -38,7 +38,7 @@ O formato de objetos `.git` é o padrão de armazenamento compartilhado; a inter
 
 - **Sync em 4 Fases:** (1) restaurar drift puro de `filemode` (`0 0 <file>` no `git diff --numstat`), (2) `stash push -u` defensivo para código sujo, (3) cascata `pull --ff-only` $\rightarrow$ `--rebase` $\rightarrow$ `pull`, (4) `stash pop` + `chmod 0755 .githooks/*`.
 - **Travessia Topológica:** Use `find . \( -type d -name ".git" -print -prune \) -o \( -type f -name ".git" -print \)` ordenado por profundidade com `awk`/`sort` para varrer árvores com submódulos sem invadir objetos internos.
-- **CI Multiplataforma & CLI:** Valide modos no índice Git, EOL, ausência de conflitos, sintaxe `sh`/`bash`/`zsh`/`ksh`, formatação e suítes locais em Linux, BSD, macOS e MSYS2 UCRT64; inspecione execuções com `gh run list`, `gh run view --log-failed` e `gh pr checks`.
+- **CI Multiplataforma & Pós-Push (`make actions`):** Valide modos no índice Git, EOL, ausência de conflitos, sintaxe `sh`/`bash`/`zsh`/`ksh`, formatação e suítes locais em Linux, BSD, macOS e MSYS2 UCRT64. Após qualquer `git push`, rode `make actions` (ou `make actions-audit`) para confirmar workflows verdes e use `make actions-logs` em falhas; nunca execute `make actions-cancel` no hub imediatamente após push em repositórios filhos.
 
 ---
 

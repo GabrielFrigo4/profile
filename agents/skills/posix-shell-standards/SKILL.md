@@ -5,7 +5,7 @@ description: Manual cognitivo e validador de padrões de shell POSIX, baseline F
 
 # 🐚 Padrões de Shell POSIX & Portabilidade Rigorosa
 
-Esta habilidade orienta a escrita, revisão e refatoração de scripts de shell no ecossistema soberano, garantindo código portátil, limpo, defensivo e aderente ao **Tier 2 (Extended)** sob a matriz canônica: **FreeBSD `sh`**, **`zsh`**, **`bash`** e **OpenBSD `ksh`** (interpretadores ultra-restritos como Debian `dash` e NetBSD `sh` estão fora de escopo).
+Esta habilidade orienta a escrita, revisão e refatoração de scripts de shell no ecossistema soberano, garantindo código portátil, limpo, defensivo e aderente ao **Tier 2 (Extended)** sob as duas classes de shells: **Classe Ouro POSIX/BSD** (**`zsh`**, **`bash`**, **FreeBSD `sh`**, **OpenBSD `ksh`** — usando `local` dentro de funções para evitar vazamento de escopo) e **Classe Alternativa** (`fish`, `nushell`, `pwsh`, `cmd`+Clink). Interpretadores ultra-restritos (`dash`, NetBSD `sh`, illumos `ksh93`) estão fora de escopo.
 
 ---
 

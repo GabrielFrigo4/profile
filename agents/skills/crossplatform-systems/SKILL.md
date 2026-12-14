@@ -1,9 +1,9 @@
 ---
 name: crossplatform-systems
 description: >-
-    Portabilidade multiplataforma entre FreeBSD, Linux, macOS, OpenBSD, illumos e
-    Windows MSYS2, cobrindo neutralidade de init, multiplexação kqueue/epoll, PTY
-    defensivo em CI headless, consoles virtuais e diagnósticos operacionais de sistema.
+    Portabilidade multiplataforma entre Linux, FreeBSD, Windows, macOS, OpenBSD,
+    NetBSD e illumos, cobrindo neutralidade de init, multiplexação kqueue/epoll/ports,
+    PTY defensivo em CI headless, consoles virtuais e diagnósticos operacionais.
 ---
 
 # 🌐 Cross-Platform Systems & Operational Diagnostics
@@ -14,16 +14,15 @@ Diretrizes para automação, portabilidade entre sistemas operacionais UNIX/POSI
 
 ## 🧭 1. Matriz de Paridade Multiplataforma
 
-| Plataforma        | Primitivas de Kernel & Eventos        | Userland, Init & Pacotes                                            |
-| :---------------- | :------------------------------------ | :------------------------------------------------------------------ |
-| **FreeBSD**       | `kqueue(2)` / `kevent(2)`, `vt(4)`    | Base coesa (`/usr/local`), `rc.d`/`sysrc`, `pkg`, `flua`            |
-| **Linux**         | `epoll(7)`, `io_uring`, `fbcon`       | Neutralidade PID 1 (`systemd`, SysVinit, OpenRC, `runit`), `udev`   |
-| **macOS**         | `kqueue(2)`, Mach                     | Apple Clang, userland BSD, Homebrew (`/opt/homebrew`, `/usr/local`) |
-| **OpenBSD**       | `kqueue(2)`, `pledge(2)`, `unveil(2)` | `/bin/ksh`, `doas`, `pf(4)`, `wscons(4)`                            |
-| **illumos**       | `port_create(3C)`, DTrace             | Solaris Zones, Crossbow VNICs, SMF                                  |
-| **Windows MSYS2** | Subsistema `UCRT64`, symlinks nativos | Finais de linha UNIX (`LF`) e ferramentas POSIX                     |
-
-- Arquitetura detalhada FreeBSD (tracks, base vs `/usr/local`, `flua`, OCI `runj`): [`references/freebsd-architecture.md`](references/freebsd-architecture.md).
+| Plataforma  | Primitivas de Kernel & Eventos        | Userland, Init & Pacotes                                            | Referência                                                      |
+| :---------- | :------------------------------------ | :------------------------------------------------------------------ | :-------------------------------------------------------------- |
+| **FreeBSD** | `kqueue(2)` / `kevent(2)`, `vt(4)`    | Base coesa (`/usr/local`), `rc.d`/`sysrc`, `pkg`, `flua`            | [`freebsd-architecture.md`](references/freebsd-architecture.md) |
+| **Linux**   | `epoll(7)`, `io_uring`, `fbcon`       | Neutralidade PID 1 (`systemd`, OpenRC, `runit`), `udev`             | [`linux-architecture.md`](references/linux-architecture.md)     |
+| **Windows** | Subsistema `UCRT64`, symlinks NTFS    | `pwsh`, `nu`, CMD+Clink, `winget`/`scoop`/`choco`, Hyper-V, WSL2    | [`windows-architecture.md`](references/windows-architecture.md) |
+| **macOS**   | `kqueue(2)`, Mach / XNU               | Apple Clang, userland BSD, Homebrew (`/opt/homebrew`, `/usr/local`) | [`macos-architecture.md`](references/macos-architecture.md)     |
+| **OpenBSD** | `kqueue(2)`, `pledge(2)`, `unveil(2)` | `/bin/ksh`, `doas`, `pf(4)`, `wscons(4)`, `vmm(4)`/`vmctl`          | [`openbsd-architecture.md`](references/openbsd-architecture.md) |
+| **NetBSD**  | `kqueue(2)`, `nvmm(4)`, `wscons`      | `pkgsrc`/`pkgin` (`/usr/pkg`), `rc.d`, QEMU `-accel nvmm`           | [`netbsd-architecture.md`](references/netbsd-architecture.md)   |
+| **illumos** | `port_create(3C)`, DTrace             | Zones/LX-zones, `zadm` Bhyve, Crossbow VNICs, SMF, IPS/`pkgin`      | [`illumos-architecture.md`](references/illumos-architecture.md) |
 
 ---
 
