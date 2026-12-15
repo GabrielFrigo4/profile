@@ -6,16 +6,17 @@
 
 ## 📁 Arquivos e Destinos
 
-| Arquivo                      | Ferramenta                        | Destino (Linux / FreeBSD)          | Destino (Windows)                              |
-| :--------------------------- | :-------------------------------- | :--------------------------------- | :--------------------------------------------- |
-| **`clangd.yaml`**            | Clangd (LSP C/C++)                | `~/.config/clangd/config.yaml`     | `%LOCALAPPDATA%\clangd\config.yaml`            |
-| **`.clang-format`**          | Clang Format                      | `~/.clang-format`                  | `%USERPROFILE%\.clang-format`                  |
-| **`.editorconfig`**          | EditorConfig                      | `~/.editorconfig`                  | `%USERPROFILE%\.editorconfig`                  |
-| **`.prettierrc`**            | Prettier (JS/TS/HTML/CSS/MD/JSON) | `~/.prettierrc`                    | `%USERPROFILE%\.prettierrc`                    |
-| **`.stylua.toml`**           | StyLua (Lua)                      | `~/.stylua.toml`                   | `%USERPROFILE%\.stylua.toml`                   |
-| **`ruff.toml`**              | Ruff (Linter & Formatter Python)  | `~/.config/ruff/ruff.toml`         | `%APPDATA%\ruff\ruff.toml`                     |
-| **`mermaid-puppeteer.json`** | Mermaid CLI (Puppeteer)           | `~/.mermaid-puppeteer-config.json` | `%USERPROFILE%\.mermaid-puppeteer-config.json` |
-| **`mermaid-theme.json`**     | Mermaid CLI (Tema)                | `~/.mermaid-theme-config.json`     | `%USERPROFILE%\.mermaid-theme-config.json`     |
+| Arquivo                      | Ferramenta                        | Destino (Linux / FreeBSD)                   | Destino (Windows)                              |
+| :--------------------------- | :-------------------------------- | :------------------------------------------ | :--------------------------------------------- |
+| **`clangd.yaml`**            | Clangd (LSP C/C++)                | `~/.config/clangd/config.yaml`              | `%LOCALAPPDATA%\clangd\config.yaml`            |
+| **`.clang-format`**          | Clang Format                      | `~/.clang-format`                           | `%USERPROFILE%\.clang-format`                  |
+| **`.editorconfig`**          | EditorConfig                      | `~/.editorconfig`                           | `%USERPROFILE%\.editorconfig`                  |
+| **`.prettierrc`**            | Prettier (JS/TS/HTML/CSS/MD/JSON) | `~/.prettierrc`                             | `%USERPROFILE%\.prettierrc`                    |
+| **`.stylua.toml`**           | StyLua (Lua)                      | `~/.stylua.toml`                            | `%USERPROFILE%\.stylua.toml`                   |
+| **`ruff.toml`**              | Ruff (Linter & Formatter Python)  | `~/.config/ruff/ruff.toml`                  | `%APPDATA%\ruff\ruff.toml`                     |
+| **`mermaid-puppeteer.json`** | Mermaid CLI (Puppeteer)           | `~/.mermaid-puppeteer-config.json`          | `%USERPROFILE%\.mermaid-puppeteer-config.json` |
+| **`mermaid-theme.json`**     | Mermaid CLI (Tema)                | `~/.mermaid-theme-config.json`              | `%USERPROFILE%\.mermaid-theme-config.json`     |
+| **`mermaid.lua`**            | Pandoc Lua Filter (Mermaid CLI)   | `~/.local/share/pandoc/filters/mermaid.lua` | `%APPDATA%\pandoc\filters\mermaid.lua`         |
 
 ---
 

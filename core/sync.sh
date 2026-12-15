@@ -197,9 +197,9 @@ _profile_sync() {
 		_sync "tools/mermaid-puppeteer.json" "${_win_home}/.mermaid-puppeteer-config.json"
 		_sync "tools/mermaid-theme.json" "${_win_home}/.mermaid-theme-config.json"
 	fi
-	_clangd_target="${_config_dir}/clangd/config.yaml" && _ruff_target="${_config_dir}/ruff/ruff.toml"
-	[ "${_is_windows}" -eq 1 ] && _clangd_target="${_win_localappdata}/clangd/config.yaml" && _ruff_target="${_win_appdata}/ruff/ruff.toml"
-	_sync "tools/clangd.yaml" "${_clangd_target}" && _sync "tools/ruff.toml" "${_ruff_target}"
+	_clangd_target="${_config_dir}/clangd/config.yaml" && _ruff_target="${_config_dir}/ruff/ruff.toml" && _pandoc_target="${_data_dir}/pandoc/filters/mermaid.lua"
+	[ "${_is_windows}" -eq 1 ] && _clangd_target="${_win_localappdata}/clangd/config.yaml" && _ruff_target="${_win_appdata}/ruff/ruff.toml" && _pandoc_target="${_win_appdata}/pandoc/filters/mermaid.lua"
+	_sync "tools/clangd.yaml" "${_clangd_target}" && _sync "tools/ruff.toml" "${_ruff_target}" && _sync "tools/mermaid.lua" "${_pandoc_target}"
 
 	_ui_step "Editores modernos (Zed, VSCode, VSCodium, Antigravity IDE)..."
 	_editor_dir="${_config_dir}" && [ "${_os_type}" = "Darwin" ] && _editor_dir="${HOME}/Library/Application Support"
