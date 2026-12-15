@@ -44,7 +44,7 @@ Bancada silenciosa e agnóstica a formato para inspecionar, diagnosticar, editar
 
 1. **Passo 0, _Pipe_ e Despacho:** detecte o regime (1, 2 ou 3), acione a skill líder editorial (`material-studio`) quando aplicável e carregue os módulos de `references/` no mesmo turno.
 2. **Execução Consolidada (`probe-first`):** diagnostique (`Makefile`, `kpsewhich`, `fc-list`) antes de editar; compile em workspace isolado e rode auditoria programática (+ PNG no Regime 3).
-3. **Entrega Limpa:** empacote preservando `ZipInfo`/SHA-256 dos intocados e entregue com relato curto em estilo _diff_ declarando o escopo validado.
+3. **Entrega Limpa (3 Regimes):** nos Regimes 2/3, edite e valide na sandbox (zero scripts de patch locais em projetos) e entregue `.zip` atualizado pareado ao bloco único de overlay, testes e logs; no Regime 1, entregue inline declarando ausência de runtime (`references/archive-core.md`).
 
 ## Gotchas
 

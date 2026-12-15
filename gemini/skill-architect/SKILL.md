@@ -10,7 +10,7 @@ Ambiente de design, auditoria e curadoria evolutiva para manter skills adaptáve
 ## Invariantes Operacionais
 
 1. **Mutação serializada (1 skill por turno):** nunca salve ou atualize duas ou mais skills em produção no mesmo turno — conclua 1 skill, exiba o placar e aguarde sinal (exceto quando o usuário pedir apenas pacote de bancada `.zip` sem mutar produção).
-2. **Armazenamento real + Revisão Adversarial antes de fechar:** nunca audite ou edite de memória; leia `SKILL.md` e `references/` reais primeiro. Antes de finalizar qualquer agrupamento, divisão ou regra nova, submeta a decisão ao **Teste Adversarial** (`audit-protocol.md`: tensão de eixos, _"por que isso e não outra maneira?"_, carga no despacho e zero regressão nos 3 Regimes).
+2. **Gate bloqueante de módulos + Revisão Adversarial:** é proibido editar, criar ou auditar qualquer skill ou `PROMPT.md` sem antes carregar `references/design-blueprint.md` e `references/audit-protocol.md`, ler os arquivos reais impactados e executar o **Teste Adversarial** completo (tensão de eixos, alternativa rejeitada, carga no despacho e compatibilidade explícita nos 3 Regimes, incluindo Regime 1 sem Python).
 3. **Higiene de sandbox e medição isolada:** siga a higiene da Camada 0 conforme o regime ativo; no Regime 2, mantenha `chr(96) * 3` e meça `len(description)` passando apenas a string curta.
 4. **Tudo textual = `.md`, orçamento sem perda e tom RFC:** zero `.py`/`.sh`/`.tex` soltos dentro da skill; `description` _Trigger-First_ (`<= 360` chars, teto 1024); `SKILL.md <= 6 KB` (`<= 128` linhas) com realocação sem perda em `references/<escopo>-<modo>.md`; prosa técnica sóbria sem termos marciais/sensíveis a filtros de política.
 

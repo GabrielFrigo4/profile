@@ -17,7 +17,7 @@ Em projetos existentes ou ecossistemas grandes, substitua abordagens reativas po
 1. **Investigação exaustiva antes da 1ª edição:** varra 100% dos arquivos afetados, _callers_, testes, `Makefile`, `.githooks/`, `.github/workflows/` e documentação antes de escrever o primeiro patch. Nunca corrija apenas o primeiro sintoma visível deixando clones ou módulos irmãos divergentes.
 2. **Decomposição em ondas independentes:** quando o escopo cruzar múltiplos subsistemas ou repositórios (ex.: hubs com submódulos), divida o trabalho em ondas coesas por domínio (1 hub ou grupo funcional por onda), com critério explícito de pronto e validação completa ao fim de cada onda antes de abrir a seguinte.
 3. **Paridade integral (Filosofia OpenBSD):** toda alteração de comportamento, flag, alvo de `Makefile` ou estrutura exige atualização sincronizada de `--help`, _completions_, mensagens de erro, testes, workflows de CI, `README.md` e `TODO.md` na mesma entrega.
-4. **Validação ponta a ponta no staging:** rode sintaxe (`sh -n`, compilador, `yaml.safe_load`), testes locais (`make help`, `make -n`, suítes de auditoria), zero bytecode (`PYTHONDONTWRITEBYTECODE=1`) e verificação de higiene antes de empacotar ou propor commit.
+4. **Validação ponta a ponta no staging e entrega:** rode sintaxe (`sh -n`, compilador, `yaml.safe_load`), testes locais (`make help`, `make -n`, suítes de auditoria), zero bytecode (`PYTHONDONTWRITEBYTECODE=1`) e verificação de higiene; para empacotamento e entrega de projetos nos 3 Regimes (zero scripts de patch locais nos Regimes 2/3, pareamento `.zip` + bloco único de overlay/testes/logs, ou entrega inline no Regime 1), delegue integralmente à `artifact-workbench` (`references/archive-core.md`).
 
 ## 3. Fechamento de Hubs, Submódulos e CI/CD
 
