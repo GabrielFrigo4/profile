@@ -4,66 +4,45 @@ globs: "**/*"
 always_on: true
 ---
 
-# Universal Profile — Engineering Rules & Constraints
+# Universal Profile — Regras de Engenharia
 
-Essas diretrizes são de aplicação obrigatória para qualquer modificação ou extensão neste repositório (`Profile`).
-
-> 🏛️ **Hub Orquestrador:** Este repositório faz parte do [Quarteto de Produtividade](https://github.com/GabrielFrigo4/environment), orquestrado pelo repositório **Environment**. Consulte o `ENVIRONMENT.md` e `PRINCIPLES.md` canônicos na raiz do Environment para a arquitetura completa.
+Estas diretrizes aplicam-se a qualquer modificação no repositório `Profile`. Consulte `ENVIRONMENT.md` e `PRINCIPLES.md` na raiz do hub `Environment` para a arquitetura completa do [Quarteto de Produtividade](https://github.com/GabrielFrigo4/environment).
 
 ## 1. Zero Privilégios Administrativos (Zero-Sudo)
 
-- Todo dotfile, configuração e automação DEVE operar exclusivamente no espaço do usuário comum (`$HOME` / `~/.config/`).
-- NUNCA introduza comandos que exijam `sudo`, `doas` ou privilégios de sistema; tarefas de máquina pertencem exclusivamente ao repositório `Setup`.
+- Todo dotfile, configuração e automação deve operar exclusivamente no espaço do usuário comum (`${HOME}` / `~/.config/`).
+- Não introduza comandos que exijam `sudo`, `doas` ou privilégios de sistema; tarefas de máquina pertencem ao repositório `Setup`.
 
-## 2. Pureza Declarativa & Formatos Abertos
+## 2. Pureza Declarativa e Formatos Abertos
 
-- Todas as configurações de editores e ferramentas devem utilizar formatos declarativos legíveis pela indústria:
-    - JSON / JSONC e configurações gerais com tabs de largura 4 (`tools/.prettierrc`, `.editorconfig`).
-    - YAML limpo com 2 espaços de indentação.
+- Utilize formatos declarativos legíveis:
+    - JSON / JSONC e configs gerais com tabs de largura 4 (`tools/.prettierrc`, `.editorconfig`).
+    - YAML com 2 espaços de indentação.
     - TOML estruturado por tabelas.
-    - Elisp e Vimscript enxutos e sem dependências de plugins externos em `lite.*`.
-- Comentários narrativos inline óbvios são estritamente proibidos; use separação por linhas em branco.
+    - Elisp e Vimscript enxutos sem dependências de plugins externos em `lite.*`.
+- Não inclua comentários narrativos inline; separe blocos lógicos com linhas em branco.
 
-## 3. Padrão XDG Base Directory
+## 3. XDG Base Directory e Decisões Intencionais
 
-- Configurações devem respeitar estritamente o padrão XDG:
-    - `~/.config/<ferramenta>/` para arquivos de configuração.
-    - `~/.local/share/<ferramenta>/` para dados persistentes.
-- NUNCA polua a raiz de `$HOME` com diretórios fora do padrão.
+- Respeite a especificação XDG: `~/.config/<ferramenta>/` para configuração e `~/.local/share/<ferramenta>/` para dados persistentes, sem poluir a raiz de `${HOME}`.
+- **`files.watcherExclude` multi-SO:** não substitua `"files.watcherExclude": { "**/*": true }` por listas parciais (`node_modules`, `build`, `target`) nos `settings.json` de VS Code, VSCodium e Antigravity. A desativação total dos watchers é intencional para estabilidade no FreeBSD, prevenção contra explosão de descritores e porque o Parcel watcher não respeita `.gitignore` nativamente.
 
-## 3a. Decisões Arquiteturais Intencionais
+## 4. Progressive Disclosure para Skills de IA (`agents/skills/` e `gemini/`)
 
-- **`files.watcherExclude: { "**/_": true }`Multi-SO:** É proibido substituir`{"\*\*/_": true}` por listas parciais de exclusão (`node*modules`, `build`, `target`) nos `settings.json` de VS Code, VSCodium e Antigravity. A desativação total dos \_watchers* é intencional para estabilidade no FreeBSD, imunidade à explosão de descritores e por o Parcel watcher do editor não respeitar `.gitignore` nativamente.
+- Toda skill deve conter:
+    - Frontmatter YAML com `name` idêntico ao diretório e `description` Trigger-First (`≤ 360` chars, teto `1024`).
+    - `SKILL.md` entre `17` e `128` linhas e `≤ 6.144` B, com procedimentos diretos.
+    - Manuais densos e tabelas auxiliares segregados em `references/`.
+- Em `gemini/`, 100% do conteúdo textual auxiliar deve ser `.md` (fora de `assets/`).
 
-## 4. Progressive Disclosure para Skills de IA (`agents/skills/` & `gemini/`)
+## 5. Permissões, Limites de Linhas e READMEs
 
-- Toda nova skill portátil para IA DEVE conter:
-    - Cabeçalho `YAML Frontmatter` conciso (`name` idêntico ao diretório e `description` rica para ativação sob demanda).
-    - Documento `SKILL.md` entre 17 e 128 linhas com procedimentos diretos e orientados a ação.
-    - Manuais densos ou tabelas auxiliares segregadas em `references/`.
+- **Permissões (4 dígitos):** `0755` para diretórios e scripts executáveis com `#!` (`profile.sh`, `install.sh`, `core/*.sh`, `desktop/wayland/*.sh`, `.githooks/*`, `.scripts/audit/*.py`); `0644` para configs, dotfiles declarativos e Markdown. Aspas em `> "/dev/null" 2>&1`.
+- **Orçamento e banners:** scripts entre `8` e `256` linhas (meta `16` a `128`); cabeçalho de 64 hífens nas linhas 2 a 4; réguas internas de 32 caracteres em MAIÚSCULO sem parênteses e sem vazar além da régua.
+- **READMEs:** raiz institucional com badges, sistemas suportados, catálogo e CI; subpastas com tabela `| Arquivo / Receita | Descrição | Plataforma |` e blocos limpos sem comentários inline.
 
-## 5. Permissões Canônicas em 4 Dígitos
+## 6. Checklist de Validação
 
-- `chmod 0755` para diretórios e scripts executáveis (`profile.sh`, `install.sh`, `core/*.sh`, `desktop/wayland/*.sh`, `.githooks/*`, `.scripts/audit/*.py`).
-- `chmod 0644` para arquivos de configuração, dotfiles declarativos e Markdown.
-- Redirecionamentos para `/dev/null` sempre com aspas: `> "/dev/null" 2>&1`.
-
-## 6. Limites de Linhas & Arquitetura de Comentários
-
-- **Orçamento de Linhas:** Scripts entre 8 e 256 linhas (sweet spot 16–128); arquivos `SKILL.md` entre 17 e 128 linhas.
-- **Camada 1 (Header Banner):** Exclusivo para linhas 2 a 4 de scripts utilitários, delimitado por 64 hífens (`# ----------------------------------------------------------------`).
-- **Camada 2 (Delimitadores Estruturais de Corpo):** Réguas simétricas de 32 caracteres (`### ================================` ou `### --------------------------------`). O título DEVE ter no máximo 32 caracteres e JAMAIS vazar além da régua (total de 36 colunas com `### `).
-- **Camada 3 (Zero Comentários Narrativos):** Evite comentários narrativos ou inline em scripts, dotfiles, templates e documentações. Separe blocos lógicos por linhas em branco.
-
-## 7. Padrão Universal de READMEs
-
-- **README Raiz:** Portal institucional com título e emoji, blockquote de missão, badges do Quarteto de Produtividade, sistemas suportados, catálogo de primeiro nível e instruções de auditoria/CI.
-- **README de Subpastas:** Catálogo tabular obrigatório (`| Arquivo / Receita | Descrição | Plataforma |`) e bloco de execução limpo sem comentários inline.
-
-## 8. Checklist de Validação Obrigatório
-
-Antes de concluir qualquer alteração no Profile:
-
-1. `git diff --check` (deve retornar 0 erros).
-2. `make format && make ci` (deve passar 100%, com 0 avisos em `skills.py`).
-3. `./.githooks/pre-commit` (deve aprovar 100% dos checks).
+1. `git diff --check` (0 erros).
+2. `make format && make ci` (10/10 módulos em `all.py` e 0 avisos em `skills.py --strict`).
+3. `./.githooks/pre-commit`.

@@ -1,54 +1,40 @@
 ---
 name: universal-profile
 description: >-
-    Comprehensive guide and operational runbook for extending, refactoring, and auditing the Universal Profile repository.
-    Use when adding new editor settings (VS Code, Zed, Antigravity, Emacs, Vim), terminal profiles (Konsole, NuShell, PowerShell),
-    global formatters (.clang-format, prettier, stylua), creating portable AI skills, and managing dotfile symlinks.
+    ATIVE ao estender, refatorar ou auditar o repositório Universal Profile: configs
+    de editores (VS Code, Zed, Antigravity), perfis de terminal (Konsole, NuShell,
+    PowerShell), formatadores globais, skills portáteis em agents/, gemini/ ou symlinks XDG.
 ---
 
-# Universal Profile — Development & Dotfiles Runbook
+# Universal Profile — Runbook de Dotfiles e Governança
 
-Este guia detalha o fluxo operacional para estender, refatorar e auditar o repositório **Universal Profile Environment** (`Profile`), garantindo aderência rigorosa aos 22 Princípios de Engenharia UNIX + Clean Code para dotfiles e inteligência artificial.
+Este guia detalha o fluxo operacional para estender, refatorar e auditar o repositório `Profile`, garantindo pureza declarativa, XDG Base Directory e higiene nas camadas de IA.
 
----
+## 1. Mapeamento de Camadas
 
-## 1. Mapeamento de Camadas (Onde colocar cada arquivo)
+| Camada                | Diretório    | Papel e Responsabilidade                                         | Exemplos                                       |
+| :-------------------- | :----------- | :--------------------------------------------------------------- | :--------------------------------------------- |
+| **Editores**          | `editors/`   | Configurações declarativas autocontidas por editor               | Antigravity, VS Code, Zed, Emacs, Vim          |
+| **Terminais**         | `terminals/` | Perfis gráficos e inicialização de terminais                     | Konsole, Windows Terminal, NuShell, PowerShell |
+| **Linters e Tools**   | `tools/`     | Configs globais de formatação e LSP                              | `.clang-format`, `.prettierrc`, `.stylua.toml` |
+| **Navegadores**       | `browsers/`  | Ajustes de navegadores no host                                   | Firefox Wayland e clipboard                    |
+| **Habilidades de IA** | `agents/`    | 17 skills portáteis (`skills/`) e 4 rules globais (`rules/`)     | `SKILL.md` + `references/`                     |
+| **Gemini Web Skills** | `gemini/`    | `PROMPT.md` + 7 skills componíveis (32 módulos em `references/`) | `PROMPT.md`, `SKILL.md` + `references/`        |
+| **Sincronização**     | `core/`      | Scripts em shell para orquestrar e sincronizar dotfiles          | `core/sync.sh`, `sh profile.sh sync`           |
+| **Documentação**      | `docs/`      | Manuais de arquitetura e integração do ecossistema               | `ARCHITECTURE.md`, `PROFILE.md`, `VAULT.md`    |
 
-Antes de criar qualquer arquivo, posicione-o na pasta correta:
+## 2. Invariantes Arquiteturais
 
-| Camada                | Diretório    | Papel & Responsabilidade                                 | Exemplos                                       |
-| :-------------------- | :----------- | :------------------------------------------------------- | :--------------------------------------------- |
-| **Editores**          | `editors/`   | Configurações declarativas autocontidas por editor.      | Antigravity, VS Code, Zed, Emacs, Vim          |
-| **Terminais**         | `terminals/` | Perfis gráficos e scripts de inicialização de terminais. | Konsole, Windows Terminal, NuShell, PowerShell |
-| **Linters & Tools**   | `tools/`     | Arquivos de configuração globais de formatação e LSP.    | `.clang-format`, `.prettierrc`, `.stylua.toml` |
-| **Navegadores**       | `browsers/`  | Ajustes de navegadores no host.                          | Firefox Wayland e clipboard                    |
-| **Habilidades de IA** | `agents/`    | Skills portáteis (`skills/`) e rules (`rules/`) globais. | `SKILL.md` com YAML Frontmatter                |
-| **Gemini Web Skills** | `gemini/`    | Pré-prompt global + 7 skills do Gemini Web (25 refs).    | `PROMPT.md`, `SKILL.md` + `references/`        |
-| **Sincronização**     | `core/`      | Scripts em shell para orquestrar e sincronizar dotfiles. | `core/sync.sh`, `sh profile.sh sync`           |
-| **Documentação**      | `docs/`      | Manuais de arquitetura e integração do ecossistema.      | `ARCHITECTURE.md`, `PROFILE.md`, `VAULT.md`    |
+1. **Zero privilégios administrativos:** não introduza comandos que exijam `sudo` ou `doas`; o `Profile` opera exclusivamente no espaço de `${HOME}`.
+2. **Pureza declarativa:** prefira JSON, TOML e YAML formatados sem comentários narrativos.
+3. **Conformidade XDG:** direcione destinos para `~/.config/` e `~/.local/share/`.
+4. **README por domínio:** cada diretório principal (`editors/`, `terminals/`, `tools/`, `browsers/`, `agents/`, `gemini/`, `docs/`) mantém um `README.md` conciso com catálogo e instruções de uso ou sync.
 
----
-
-## 2. Invariantes Arquiteturais Inegociáveis
-
-1. **Zero Privilégios Administrativos (`zero-sudo`):**
-    - NUNCA introduza comandos que necessitem de elevação de privilégios (`sudo`/`doas`). O Profile atua estritamente no espaço do usuário comum (`$HOME`).
-2. **Pureza Declarativa:**
-    - Preferência absoluta por JSON, TOML e YAML formatados.
-3. **Conformidade XDG:**
-    - Todos os destinos devem seguir a especificação XDG Base Directory (`~/.config/`).
-4. **README em Domínios Principais:**
-    - Todo diretório de domínio (`editors/`, `terminals/`, `tools/`, `browsers/`, `agents/`, `gemini/`, `docs/`) DEVE conter um `README.md` conciso com catálogo de arquivos e instruções de sincronização ou uso.
-
----
-
-## 3. Checklist de Validação Obrigatório
+## 3. Quality Gates
 
 ```sh
 git diff --check
-
 make format
 make ci
-
 ./.githooks/pre-commit
 ```
