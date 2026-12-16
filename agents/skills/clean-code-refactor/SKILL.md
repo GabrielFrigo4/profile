@@ -1,8 +1,9 @@
 ---
 name: clean-code-refactor
 description: >-
-    Auditoria e refatoração de código POSIX, dotfiles e scripts, aplicando princípios
-    UNIX, Clean Code, taxonomia tripartite de comentários, refatoração Clean-Break
+    Auditoria e refatoração de código POSIX, Python, dotfiles e scripts, aplicando
+    princípios UNIX, Clean Code, taxonomia tripartite de comentários, docstrings
+    Python (Elisp/PEP 257), refatoração Clean-Break
     sem legado e custódia proativa Boy Scout Rule contra desvios adjacentes.
 ---
 
@@ -21,8 +22,12 @@ Diretrizes para análise estática, padronização POSIX, remoção de resíduos
     - _Sistema (Permitido):_ shebangs, pragmas, diretivas de linter (`shellcheck`, `noqa`, `lexical-binding`).
     - _Estrutural (Permitido):_ cabeçalho de `64` hífens nas linhas `2–4`, seções internas com réguas de `32` (`### ================================` / `### --------------------------------`) e títulos MAIÚSCULOS sem parênteses/colchetes, e seções de `64` `=` em `.gitignore`.
     - _Narrativo (Proibido):_ qualquer comentário explicativo em código, configs ou blocos de código dentro de Markdown.
-5. **Nomenclatura & Escapes ANSI:** `kebab-case` público, `_snake_case` privado, `SNAKE_CASE` global. Escapes ANSI via `$'\e'` ou `\x1b` (nunca octais `\033`/`\001` para caracteres).
-6. **Elevação Segura & Shift Protegido:**
+5. **Docstrings & Runtime Python (Elisp/PEP 257):**
+    - _Documentação, não comentário:_ `"""..."""` alimenta `__doc__` e é permitida **apenas** no topo do módulo (uma curta abaixo do `#!` ou banner de 64 hífens), em classes e em funções/métodos (nunca strings soltas no corpo do código).
+    - _Contrato rigoroso:_ primeira linha no imperativo com ponto final, seguida de `Args:`, `Returns:`, efeitos colaterais e `Raises:`; zero comentários `#` narrativos.
+    - _Runtime:_ priorize `stdlib` do Python 3, execute com `PYTHONDONTWRITEBYTECODE=1 python3 -B` e defina `PYTHONUTF8=1 PYTHONIOENCODING=utf-8` em _pipes_.
+6. **Nomenclatura & Escapes ANSI:** `kebab-case` público, `_snake_case` privado, `SNAKE_CASE` global. Escapes ANSI via `$'\e'` ou `\x1b` (nunca octais `\033`/`\001` para caracteres).
+7. **Elevação Segura & Shift Protegido:**
     ```sh
     ELEVATE=""
     if [ "$(id -u)" -ne 0 ]; then
@@ -34,7 +39,7 @@ Diretrizes para análise estática, padronização POSIX, remoção de resíduos
     fi
     [ "$#" -ge 1 ] && shift 1
     ```
-7. **Permissões Octais em 4 Dígitos:** `0755` para executáveis/hooks/diretórios, `0644` para configs/docs, `0700`/`0600` para cofres/chaves, `0440` para `sudoers.d`.
+8. **Permissões Octais em 4 Dígitos:** `0755` para executáveis/hooks/diretórios, `0644` para configs/docs, `0700`/`0600` para cofres/chaves, `0440` para `sudoers.d`.
 
 ---
 
