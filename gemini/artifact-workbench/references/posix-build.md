@@ -59,8 +59,7 @@ help:
 
 ### Bloco C — Compilação Isolada em Dupla Passagem (`all`, `build`, `build-latex` e `unit`)
 
-Verifica a presença de `lualatex`, isola intermediários em `$(BUILD_DIR)` e executa **duas passagens** (para estabilizar sumário, `
-ef` e contagem total de páginas). Note o `:` final obrigatório em `TEXINPUTS` para preservar os caminhos padrão do TeX Live.
+Verifica a presença de `lualatex`, isola intermediários em `$(BUILD_DIR)` e executa **duas passagens** (para estabilizar sumário, `\ref` e contagem total de páginas). Note o `:` final obrigatório em `TEXINPUTS` para preservar os caminhos padrão do TeX Live.
 
 ```makefile
 ### ================================

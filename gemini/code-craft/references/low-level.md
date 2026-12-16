@@ -6,11 +6,11 @@ Especialização modular da `code-craft` para programação em C, seleção de t
 
 Diferente de ferramentas passageiras, o ecossistema C orbita três compiladores canônicos estáveis. Ao sugerir flags, diagnóstico ou ajustes de build, adapte ao compilador alvo sem assumir extensões proprietárias em silêncio:
 
-| Compilador | Driver / CLI                    | Perfil técnico e flags recomendadas                                                                                                                                              |
-| :--------- | :------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Clang**  | `clang` (`clang-cl` no Windows) | Diagnósticos nítidos, suporte nativo na primeira tentativa linha no FreeBSD/macOS/Linux e sanitizers maduros (`-std=c17 -Wall -Wextra -Wpedantic -fsanitize=address,undefined`). |
-| **GCC**    | `gcc`                           | Padrão amplo em Linux, MSYS2 e sistemas embarcados; otimizações maduras e cobertura extensa de arquiteturas (`-std=c17 -Wall -Wextra -Wpedantic`).                               |
-| **MSVC**   | `cl`                            | Compilador nativo do ecossistema Windows/Visual Studio (`/std:c17 /W4 /utf-8 /permissive-`, podendo ativar `/fsanitize=address` em depuração).                                   |
+| Compilador | Driver / CLI                    | Perfil técnico e flags recomendadas                                                                                                                                    |
+| :--------- | :------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Clang**  | `clang` (`clang-cl` no Windows) | Diagnósticos nítidos, suporte nativo de primeira linha no FreeBSD/macOS/Linux e sanitizers maduros (`-std=c17 -Wall -Wextra -Wpedantic -fsanitize=address,undefined`). |
+| **GCC**    | `gcc`                           | Padrão amplo em Linux, MSYS2 e sistemas embarcados; otimizações maduras e cobertura extensa de arquiteturas (`-std=c17 -Wall -Wextra -Wpedantic`).                     |
+| **MSVC**   | `cl`                            | Compilador nativo do ecossistema Windows/Visual Studio (`/std:c17 /W4 /utf-8 /permissive-`, podendo ativar `/fsanitize=address` em depuração).                         |
 
 ### Portabilidade C + POSIX Moderno com Fronteiras Limpas
 

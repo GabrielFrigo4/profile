@@ -7,7 +7,7 @@
 Divida o pool limitado de workers efêmeros (`Model: 'inherit'`) em três papéis com escopos de disco disjuntos:
 
 1. **Blue Team (Builders — `src/`):** Implementa a funcionalidade conforme especificação e cabeçalhos públicos. Não lê nem edita `tests/adversarial/`.
-2. **Red Team (Breakers — `tests/adversarial/`):** Lê apenas contratos públicos e schemas para gerar baterias hostis (`0`, `-1`, `INT_MAX`, strings nulas, payloads malformados, truncamentos e seqüências incompletas). Não lê `src/`.
+2. **Red Team (Breakers — `tests/adversarial/`):** Lê apenas contratos públicos e schemas para gerar baterias hostis (`0`, `-1`, `INT_MAX`, strings nulas, payloads malformados, truncamentos e sequências incompletas). Não lê `src/`.
 3. **Inquisitor (QA Verifier — `Makefile` / Runner):** Compila o código do Blue Team contra os testes do Red Team com sanitizers (`-fsanitize=address,undefined` ou `-race`) e coleta logs brutos.
 
 ## 2. Ciclo de Combate & Retorno
