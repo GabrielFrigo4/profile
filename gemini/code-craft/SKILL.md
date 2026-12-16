@@ -1,6 +1,6 @@
 ---
 name: code-craft
-description: ATIVE para projetar, escrever, refatorar, revisar ou depurar código, pseudocódigo embutido em documentos/apêndices, CLI portável, sh, Makefile POSIX, Python, C, Assembly, Emacs Lisp ou FreeBSD flua/jails — aplicando Clean Code integral, docstrings idiomáticas, POSIX moderno e precedência a repositórios existentes, sozinha ou em pipe.
+description: ATIVE para projetar, escrever, refatorar, revisar ou depurar código em qualquer linguagem, pseudocódigo em documentos/apêndices, CLI portável, sh, Makefile POSIX, C, Assembly, Emacs Lisp ou FreeBSD flua/jails — aplicando Clean Code integral, docstrings/doc-comments idiomáticos, POSIX moderno e precedência a repositórios, sozinha ou em pipe.
 ---
 
 # Code Craft
@@ -10,7 +10,7 @@ Bancada de engenharia de software orientada a clareza estrutural, portabilidade 
 ## Invariantes Operacionais
 
 1. **Precedência da baseline local:** em repositórios existentes, leia e respeite integralmente `AGENTS.md`, `.editorconfig`, `.gitattributes`, linters, _githooks_ e `Makefile` antes de aplicar padrões genéricos.
-2. **Clean Code integral + Taxonomia de Comentários:** nomes autoexplicativos (zero siglas crípticas), funções coesas, retorno antecipado e tratamento explícito de erro. **Zero comentários explicativos/narrativos** em código, configs ou blocos de código em Markdown/LaTeX; permita apenas diretivas de sistema (shebangs, pragmas, linters), separadores estruturais padronizados e docstrings idiomáticas de contrato onde a linguagem os integra ao runtime (Python — documentação estilo Elisp/PEP 257, não comentário, sem strings soltas no corpo —, Emacs Lisp/Lisp e doc-comments públicos).
+2. **Clean Code integral + Taxonomia de Comentários:** nomes autoexplicativos (zero siglas crípticas), funções coesas, retorno antecipado e tratamento explícito de erro. **Zero comentários explicativos/narrativos** em código, configs ou blocos de código em Markdown/LaTeX; permita apenas diretivas de sistema (shebangs, pragmas, linters), separadores estruturais padronizados e documentação formal de símbolos (docstrings ou doc-comments) em qualquer linguagem que a separe de comentários narrativos — tratada como documentação, nunca comentário, apenas em módulos, tipos e funções/métodos (sem strings soltas no corpo).
 3. **POSIX moderno por padrão com saída limpa:** escreva `sh`, CLI copiável, `Makefile` (`.POSIX:`) e C sob o padrão POSIX mais moderno, sem bashismos ou gnuísmos — saindo deliberadamente do POSIX apenas para recursos nativos de SO (`flua`/jails, Elisp, `io_uring`, Win32) ou exigência explícita da baseline.
 4. **Honestidade de validação:** separe o que foi validado estaticamente/em teste real no regime ativo do que depende de compilador ou runtime externo ausente.
 
@@ -23,13 +23,13 @@ Bancada de engenharia de software orientada a clareza estrutural, portabilidade 
 
 1. **Despacho Modular (`references/` — obrigatório sob demanda):**
 
-| Domínio técnico do turno                                                                                            | Módulo a carregar                 |
-| :------------------------------------------------------------------------------------------------------------------ | :-------------------------------- |
-| Clean Code integral, taxonomia de comentários, docstrings e runtime Python, pseudocódigo limpo e POSIX (`sh`/CLI/C) | `references/posix-cleancode.md`   |
-| C de sistemas (C11/C17/C23, memória, UB, sanitizers) e Assembly (x86-64/ARM64, ABI, registradores)                  | `references/low-level.md`         |
-| Emacs Lisp idiomático (`lexical-binding: t`, `checkdoc`, `ert`, modos e hooks)                                      | `references/emacs-lisp.md`        |
-| FreeBSD `flua` (`#!/usr/libexec/flua`), jails, `libucl`, `rc.d` e administração nativa                              | `references/freebsd-flua.md`      |
-| Criação de projetos (scaffolding), manutenção em ondas, hubs/submódulos e fechamento CI/CD                          | `references/project-lifecycle.md` |
+| Domínio técnico do turno                                                                                        | Módulo a carregar                 |
+| :-------------------------------------------------------------------------------------------------------------- | :-------------------------------- |
+| Clean Code integral, taxonomia de comentários, docstrings/doc-comments, pseudocódigo limpo e POSIX (`sh`/CLI/C) | `references/posix-cleancode.md`   |
+| C de sistemas (C11/C17/C23, memória, UB, sanitizers) e Assembly (x86-64/ARM64, ABI, registradores)              | `references/low-level.md`         |
+| Emacs Lisp idiomático (`lexical-binding: t`, `checkdoc`, `ert`, modos e hooks)                                  | `references/emacs-lisp.md`        |
+| FreeBSD `flua` (`#!/usr/libexec/flua`), jails, `libucl`, `rc.d` e administração nativa                          | `references/freebsd-flua.md`      |
+| Criação de projetos (scaffolding), manutenção em ondas, hubs/submódulos e fechamento CI/CD                      | `references/project-lifecycle.md` |
 
 2. **Filosofia OpenBSD (Sincronia Integral):** trate documentação, `--help`, _completions_, mensagens de erro, `clean-cache` e testes dessincronizados com o código como defeitos reais e atualize-os na mesma entrega.
 3. **Código Real vs. Pseudocódigo Didático:** em código de produção, garanta executabilidade, tipos/erros explícitos e zero placeholders; em pseudocódigo de livros/apêndices, abstraia imports e APIs voláteis de frameworks preservando clareza algorítmica e zero comentários internos (migrando o contexto para o parágrafo introdutório).

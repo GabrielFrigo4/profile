@@ -12,18 +12,20 @@ Todo código produzido ou revisado deve ser compreensível em uma leitura rápid
     1. _Sistema (permitido):_ shebangs (`#!/bin/sh`, `#!/usr/libexec/flua`), pragmas, cabeçalhos de linter e diretivas de runtime (`;;; -*- lexical-binding: t; -*-`, `;;;###autoload`).
     2. _Estrutural (permitido quando a baseline adotar):_ separadores de seção padronizados (ex.: réguas de 64 `-` ou `### ===` em `Makefile` e `.gitignore`).
     3. _Explicativo/narrativo (proibido):_ comentários `#`, `//`, `--` ou `/* ... */` narrando linha a linha o que o código já expressa — proibidos em código-fonte, configs e blocos de código dentro de Markdown/LaTeX.
-- **Docstrings idiomáticas de contrato:** em linguagens que integram docstrings ao runtime (**Python** `__doc__`, **Emacs Lisp** `C-h f`/`checkdoc`, família **Lisp**), docstrings são documentação formal — não comentários. Para **Python**, aplique integralmente a seção 2 abaixo.
+- **Documentação formal de símbolos:** em qualquer linguagem que separe comentários narrativos de documentação formal (docstrings ou doc-comments), ela é documentação — não comentário. Aplique integralmente a seção 2 abaixo.
 
-## 2. Contrato de Docstrings e Runtime Python (Elisp/PEP 257)
+## 2. Documentação Formal de Símbolos (Docstrings e Doc-Comments)
 
-Em Python, `"""..."""` é documentação de contrato ligada ao runtime (`__doc__`, `help()`, `inspect`), enquanto comentários `#` explicativos/narrativos permanecem proibidos:
+Este princípio é **agnóstico de linguagem** e vale para qualquer ecossistema que diferencie comentários narrativos de documentação formal associada a declarações (exemplos ilustrativos, não exaustivos: Python `"""..."""`, Lisp/Emacs Lisp, Rust `///`/`//!`, Zig `///`, Elixir `@doc`, Julia, Go, JS/TS JSDoc/TSDoc, Java Javadoc, C/C++ Doxygen, C# XML docs e Ruby YARD):
 
-- **Locais permitidos (lista fechada):** (1) no máximo uma docstring curta de módulo logo abaixo do `#!` (ou cabeçalho estrutural de 64 hífens), (2) toda classe e (3) toda função ou método (incluindo helpers privados). Nunca deixe _string literals_ soltas no meio de corpos de função, blocos ou entre variáveis.
-- **Padrão de rigor (Elisp/`checkdoc` + PEP 257):** primeira linha no imperativo terminando com ponto final, linha em branco e contrato objetivo de argumentos (`Args:`), retorno (`Returns:`), efeitos colaterais (`stdout`/`stderr`, I/O, mutação de estado) e exceções relevantes (`Raises:`). Mantenha a docstring sincronizada com a assinatura real.
-- **Runtime e higiene:** prefira `stdlib` do Python 3 (sem dependências externas em utilitários de sistema), execute com `PYTHONDONTWRITEBYTECODE=1 python3 -B` (zero `__pycache__` e `*.py[cod]`) e configure `PYTHONUTF8=1` + `PYTHONIOENCODING=utf-8` (além de `stream.reconfigure(encoding="utf-8", errors="replace")` quando disponível) ao emitir UTF-8 em _pipes_ (essencial em Windows/MSYS2/Nushell).
+- **Locais permitidos (lista fechada):** (1) no máximo uma documentação curta de módulo/arquivo no topo (logo abaixo de diretivas de sistema ou cabeçalho estrutural), (2) definições de tipo (classes, structs, enums, traits, módulos) e (3) funções ou métodos (incluindo helpers quando a baseline pedir). Nunca deixe _string literals_ soltas no corpo do código nem doc-comments avulsos entre instruções.
+- **Padrão de rigor contratual:** use a sintaxe idiomática da própria linguagem; comece com uma frase direta (preferencialmente no imperativo, terminando com ponto final) e documente objetivamente parâmetros, retorno, efeitos colaterais (I/O, `stdout`/`stderr`, mutação de estado) e erros/exceções relevantes. Mantenha o texto sincronizado com a assinatura real.
+- **Separação de comentários narrativos:** mesmo em linguagens com docstrings/doc-comments, comentários internos explicando o passo a passo continuam proibidos.
+- **Notas curtas de runtime (independentes da regra universal):**
+    - _Python:_ priorize `stdlib` em utilitários de sistema, execute com `PYTHONDONTWRITEBYTECODE=1 python3 -B` (zero `__pycache__` e `*.py[cod]`) e defina `PYTHONUTF8=1` + `PYTHONIOENCODING=utf-8` (com `reconfigure(encoding="utf-8", errors="replace")` quando disponível) ao emitir UTF-8 em _pipes_ (Windows/MSYS2/Nushell).
 
 ```python
-"""Resolve o caminho canônico de um perfil local sem gerar bytecode."""
+"""Resolve o caminho canônico de um perfil local."""
 
 from pathlib import Path
 
