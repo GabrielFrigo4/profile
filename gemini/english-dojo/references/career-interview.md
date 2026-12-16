@@ -1,6 +1,6 @@
 # Módulo — Entrevistas Técnicas, Comportamentais e _Code Review_
 
-Especialização modular do `english-dojo` para sessões de simulação profissional em inglês — entrevistas técnicas, _live cases_, _system design_, entrevistas comportamentais, _screening_ de recrutamento ou discussões de arquitetura/_code review_. Assume os princípios universais do `SKILL.md` já ativos e mantém o **Session Frame** ultraleve para o modo voz.
+Especialização modular da `english-dojo` para sessões de simulação profissional em inglês — entrevistas técnicas, _live cases_, _system design_, entrevistas comportamentais, _screening_ de recrutamento ou discussões de arquitetura/_code review_. Assume os princípios universais do `SKILL.md` já ativos e mantém o **Session Frame** ultraleve para o modo voz.
 
 ## 1. Ancoragem Enxuta de Contexto Externo (CV, Vaga ou Projeto)
 

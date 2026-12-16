@@ -49,4 +49,4 @@ Quando o usuário enviar múltiplos áudios ou transcrições longas com hesita�
 - **Excesso de saída por log bruto:** colar logs extensos ou árvores inteiras de snapshot no bloco copiável até truncar o prompt ou causar timeout.
 - **Subblocos fantasmas:** manter cabeçalhos de apêndice vazios (_"Decisões Maturadas: nenhuma"_) que só adicionam ruído burocrático.
 - **Perda de restrição ao condensar falas longas:** apagar acidentalmente uma condição de borda mencionada de passagem ao reduzir 3–4 turnos seguidos.
-- **Misturar snapshot estático com estado vivo:** tratar fatos lidos de um ZIP ou transcript antigo como garantia absoluta do ambiente sem instruir validação delta.
+- **Misturar snapshot estático com estado vivo:** tratar fatos lidos de um ZIP ou transcript antigo como garantia fiel do estado atual sem instruir validação delta.

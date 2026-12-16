@@ -1,6 +1,6 @@
 # Módulo — Debriefing Estruturado Pós-Sessão
 
-Especialização modular do `english-dojo` para quando o usuário encerra uma sessão de conversação (especialmente ao voltar do modo voz para o texto) e pede análise detalhada, correção ou plano de melhoria. Assume os princípios universais do `SKILL.md` já ativos e foca em feedback pontual, concreto e de alta alavancagem.
+Especialização modular da `english-dojo` para quando o usuário encerra uma sessão de conversação (especialmente ao voltar do modo voz para o texto) e pede análise detalhada, correção ou plano de melhoria. Assume os princípios universais do `SKILL.md` já ativos e foca em feedback pontual, concreto e de alta alavancagem.
 
 ## 1. Higiene de Transcrição (ASR) Primeiro
 

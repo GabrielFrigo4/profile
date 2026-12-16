@@ -44,5 +44,5 @@ Estas diretrizes aplicam-se a qualquer modificação no repositório `Profile`. 
 ## 6. Checklist de Validação
 
 1. `git diff --check` (0 erros).
-2. `make format && make ci` (10/10 módulos em `all.py` e 0 avisos em `skills.py --strict`).
+2. `make format && make ci` (10/10 módulos em `all.py` e 0 avisos em `skills.py`, estrito por padrão).
 3. `./.githooks/pre-commit`.

@@ -1,10 +1,10 @@
 # Módulo — Automação Nativa no FreeBSD com `flua`
 
-Especialização modular da `code-craft` para escrever scripts administrativos, ferramentas de sistema e automação de jails no FreeBSD usando **`/usr/libexec/flua`** (o interpretador Lua 5.4 embutido no base system). Assume os princípios universais do `SKILL.md` já ativos — reconhecendo `flua` como exceção nativa e legítima ao POSIX puro sempre que o alvo for o ecossistema FreeBSD.
+Especialização modular da `code-craft` para escrever scripts administrativos, ferramentas de sistema e automação de jails no FreeBSD usando **`/usr/libexec/flua`** (o interpretador Lua embutido no base system). Assume os princípios universais do `SKILL.md` já ativos — reconhecendo `flua` como exceção nativa e legítima ao POSIX puro sempre que o alvo for o ecossistema FreeBSD.
 
 ## 1. Papel do `flua` e Convenção Oficial (`style.lua(9)`)
 
-O **`flua`** (`/usr/libexec/flua`) é o interpretador **Lua 5.4** mantido oficialmente no base system do FreeBSD, dispensando instalação de ports ou pacotes de terceiros para automação estruturada do sistema operacional. Embora tenha projetado da adoção de Lua no ecossistema do FreeBSD, hoje evolui continuamente em userland como alternativa mais segura, expressiva e estruturada a scripts `/bin/sh` complexos — especialmente para gerenciar jails, ler/emitir configurações UCL/JSON/YAML e executar subprocessos sem fragilidade de _word splitting_ ou _shell injection_.
+O **`flua`** (`/usr/libexec/flua`) é o interpretador **Lua** mantido oficialmente no base system do FreeBSD, dispensando instalação de ports ou pacotes de terceiros para automação estruturada do sistema operacional. Embora tenha se originado da adoção de Lua no ecossistema do FreeBSD, hoje evolui continuamente em userland como alternativa mais segura, expressiva e estruturada a scripts `/bin/sh` complexos — especialmente para gerenciar jails, ler/emitir configurações UCL/JSON/YAML e executar subprocessos sem fragilidade de _word splitting_ ou _shell injection_.
 
 Ao escrever código em `flua`, combine o Clean Code integral do `SKILL.md` com a convenção oficial `style.lua(9)` do FreeBSD:
 
@@ -29,7 +29,7 @@ Estes módulos fazem parte do ecossistema nativo do `flua` no FreeBSD moderno:
 
 ### Evolução Contínua (_Probe-First_, Sem Lista Fechada)
 
-O `flua` recebe novos módulos e expansões entre releases do FreeBSD (14.x, 15.x e futuros). Nunca trate a tabela acima como lista fechada nem afirme que um módulo não existe sem verificação no host alvo:
+O `flua` recebe novos módulos e expansões entre releases do FreeBSD. Nunca trate a tabela acima como lista fechada nem afirme que um módulo não existe sem verificação no host alvo:
 
 - **Descoberta no host FreeBSD:** oriente `man 1 flua` e `apropos 3lua` para conferir os bindings disponíveis na versão exata instalada.
 - **Carregamento defensivo em runtime:** em scripts que podem rodar em diferentes releases do FreeBSD, carregue módulos opcionais ou recentes via `pcall(require, module_name)` exibindo diagnóstico claro se o módulo não estiver presente naquela versão.
@@ -99,4 +99,4 @@ Ao automatizar provisionamento via console serial (ex.: OpenBSD/NetBSD em Bhyve 
 - **Esquecer `local` nas declarações:** Variáveis sem `local` vazam para o escopo global, dificultam depuração e violam `style.lua(9)`.
 - **Ignorar erros retornados em múltiplas variáveis:** Módulos Lua do base system seguem o idioma `value, error_message`; não checar o erro transforma falhas de permissão ou parâmetro inválido em exceções crípticas adiante.
 - **Usar `os.execute` com concatenação de texto:** Abre espaço para _shell injection_ e quebras com espaços em nomes de caminhos ou jails; prefira `jail(3lua)` diretamente ou `fbsd.exec` com lista de argumentos.
-- **Presumir paridade fixa de módulos entre releases:** Entre FreeBSD 14.x e 15.x a lista de módulos nativos expandiu; use `pcall(require, ...)` e `apropos 3lua` para confirmar suporte no host alvo.
+- **Presumir paridade fixa de módulos entre releases:** Entre releases do FreeBSD a lista de módulos nativos evolui continuamente; use `pcall(require, ...)` e `apropos 3lua` para confirmar suporte no host alvo.

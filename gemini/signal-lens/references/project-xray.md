@@ -1,6 +1,6 @@
 # Módulo — Raio-X de Projetos, Triagem Adaptativa e Guarda em _Pipe_
 
-Especialização modular da `signal-lens` para destilar repositórios/projetos compactados, conduzir triagem adaptativa diante de confusão ampla sobre material denso e atuar como responsável por manter baixa carga cognitiva em composição (_pipe_) com skills produtoras. Assume os `Invariantes Operacionais` do `SKILL.md` já ativas.
+Especialização modular da `signal-lens` para destilar repositórios/projetos compactados, conduzir triagem adaptativa diante de confusão ampla sobre material denso e atuar como responsável por manter baixa carga cognitiva em composição (_pipe_) com skills produtoras. Assume os `Invariantes Operacionais` do `SKILL.md` já ativos.
 
 ## 1. Raio-X Sintético de Projetos e Repositórios (em _Pipe_ com Estágio de Artefatos)
 

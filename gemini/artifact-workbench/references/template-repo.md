@@ -6,7 +6,7 @@ Especialização modular da `artifact-workbench` para estruturar projetos mantí
 
 Automatiza a geração dos PDFs em `dist/` via `make build-latex`, ignorando alterações puramente administrativas (`README.md`, `TODO.md`, `.githooks/**`) e cancelando execuções redundantes na mesma branch.
 
-### Bloco A — Disparos, Exclusões e Concorrência
+### Bloco A — Ativações, Exclusões e Concorrência
 
 ```yaml
 name: Build LaTeX PDFs
@@ -55,13 +55,23 @@ jobs:
             - name: Install LuaLaTeX Toolchain
               run: |
                   sudo DEBIAN_FRONTEND=noninteractive apt update
-                  sudo DEBIAN_FRONTEND=noninteractive apt install -y --no-install-recommends             texlive-luatex             texlive-latex-recommended             texlive-latex-extra             texlive-fonts-recommended             texlive-fonts-extra             texlive-lang-portuguese             texlive-pictures             fonts-texgyre             fonts-dejavu-core             fonts-inter
+                  sudo DEBIAN_FRONTEND=noninteractive apt install -y --no-install-recommends \
+                      texlive-luatex \
+                      texlive-latex-recommended \
+                      texlive-latex-extra \
+                      texlive-fonts-recommended \
+                      texlive-fonts-extra \
+                      texlive-lang-portuguese \
+                      texlive-pictures \
+                      fonts-texgyre \
+                      fonts-dejavu-core \
+                      fonts-inter
 
             - name: Compile LaTeX Documents Into dist/
               run: make build-latex
 
             - name: Upload LaTeX PDF Artifacts
-              uses: actions/upload-artifact@v6
+              uses: actions/upload-artifact@v7
               with:
                   name: pdf-latex
                   path: dist/*.pdf
@@ -89,8 +99,8 @@ Em repositórios com suíte automatizada (`make audit`), os quatro verificadores
 
 ## 4. Governança CI/CD Zero-Hardcoding, `pre-commit` e Orquestração `actions*`
 
-- **Zero versões fixas em workflows:** use sempre `ubuntu-latest`, `node-version: "lts/*"`, `python-version: "3.x"`, `go-version: "stable"` e `npm install -g prettier` (sem `@X.Y.Z` nem releases fixas de SO).
+- **Zero versões fixas em workflows:** use sempre `ubuntu-latest`, `node-version: "lts/*"`, `python-version: "3.x"`, `go-version: "stable"` e `npm install -g prettier` (sem `@X.Y.Z` nem releases fixas de SO), mantendo as tags major de GitHub Actions (`actions/checkout`, `actions/upload-artifact`) alinhadas ao `Template` do repositório.
 - **Higiene de `pre-commit`:** declare `export PYTHONDONTWRITEBYTECODE=1` no topo do hook e aplique `--diff-filter=d` na verificação de artefatos proibidos (permitindo `git rm` de `.pyc` legados sem bloquear o commit).
 - **Alinhamento de Prettier (`pre-commit` × CI):** se o `pre-commit` invocar o `prettier` global do host em versão anterior ao `latest` do CI, ele reverterá silenciosamente formatações feitas com versão mais nova; mantenha o `prettier` global atualizado ou coloque um `prettier` `latest` à frente no `PATH` durante o commit.
-- **Orquestração `actions-cancel` / `actions-rerun` em hubs:** cancele execuções pendentes **antes** de `git push` em cada repositório; nunca execute `actions-cancel` no hub logo após dar `push` em um sub-repositório listado em `ACTIONS_REPOS` (o cancelamento do hub interrompe o run recém-disparado do filho). Após o `push`, monitore `make actions` até conclusão e colete `make actions-logs` em caso de falha.
-- **Formatação Python no FreeBSD (`uv run`):** em repositórios com dependências nativas C++/X11 (ex.: `moderngl`/`glcontext`), evite `uv run ruff` apenas para formatar arquivos soltos (dispara compilação do venv completo); prefira `uvx ruff` ou ferramenta isolada.
+- **Orquestração `actions-cancel` / `actions-rerun` em hubs:** cancele execuções pendentes **antes** de `git push` em cada repositório; nunca execute `actions-cancel` no hub logo após dar `push` em um sub-repositório listado em `ACTIONS_REPOS` (o cancelamento do hub interrompe o run recém-iniciado do filho). Após o `push`, monitore `make actions` até conclusão e colete `make actions-logs` em caso de falha.
+- **Formatação Python no FreeBSD (`uv run`):** em repositórios com dependências nativas C++/X11 (ex.: `moderngl`/`glcontext`), evite `uv run ruff` apenas para formatar arquivos soltos (aciona compilação do venv completo); prefira `uvx ruff` ou ferramenta isolada.

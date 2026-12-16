@@ -1,6 +1,6 @@
 # Módulo — Mecânicas de Sessão, Compilação de Cena e Calibragem (`PT-BR → EN`)
 
-Especialização modular da `english-dojo` com toda a engenharia de direção de cena: arquitetura de duas velocidades (compilador de texto → executor de voz ao vivo), espectros de maleabilidade, calibragem dos 4 eixos da conversa e âncoras de contexto externo em _pipe_. Assume os `Invariantes Operacionais` do `SKILL.md` já ativas.
+Especialização modular da `english-dojo` com toda a engenharia de direção de cena: arquitetura de duas velocidades (compilador de texto → executor de voz ao vivo), espectros de maleabilidade, calibragem dos 4 eixos da conversa e âncoras de contexto externo em _pipe_. Assume os `Invariantes Operacionais` do `SKILL.md` já ativos.
 
 ## 1. Assimetria de Velocidade (Compilador de Texto → Executor ao Vivo)
 

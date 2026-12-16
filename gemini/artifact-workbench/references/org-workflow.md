@@ -55,7 +55,7 @@ Quando o arquivo ou trecho envolver organização, tarefas, cronogramas ou bases
 
 - **Estados e prioridades:** use `TODO`/`DONE` (ou respeite a sequência customizada declarada em `#+TODO:` no próprio arquivo), prioridades opcionais (`[#A]`, `[#B]`, `[#C]`), tags no final do heading (`:tag1:tag2:`) e checkboxes (`- [ ]` / `- [X]`) com contadores (`[/]` ou `[%]`) quando houver subtarefas.
 - **Timestamps ativos vs. inativos (distinção crítica):** use timestamps **ativos** `<YYYY-MM-DD Day>` (ou `<YYYY-MM-DD Day HH:MM>`) apenas para itens que devem aparecer na `org-agenda` (`SCHEDULED:`, `DEADLINE:` ou compromissos reais); use timestamps **inativos** `[YYYY-MM-DD Day]` para registros históricos, datas de criação ou logs que não devem poluir a agenda.
-- **Posicionamento de drawers:** blocos `:PROPERTIES:` ... `:END:` devem vir **imediatamente** após a linha do heading (ou da linha `SCHEDULED:`/`DEADLINE:` logo abaixo dele) — ou no topo absoluto do arquivo quando se tratar de propriedades de documento (ex.: `:ID:` em Org-roam). Inserir texto comum antes do drawer invalida o reconhecimento pelo Emacs.
+- **Posicionamento de drawers:** blocos `:PROPERTIES:` ... `:END:` devem vir **imediatamente** após a linha do heading (ou da linha `SCHEDULED:`/`DEADLINE:` logo abaixo dele) — ou na primeira linha do arquivo quando se tratar de propriedades de documento (ex.: `:ID:` em Org-roam). Inserir texto comum antes do drawer invalida o reconhecimento pelo Emacs.
 
 Exemplo de entrada de tarefa com drawer, planejamento e checkboxes válidos:
 

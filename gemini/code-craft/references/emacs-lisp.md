@@ -12,7 +12,7 @@ Essa linha de cabeçalho — assim como `;;;###autoload` e `;;; <arquivo>.el end
 
 Adapte a cerimônia estrutural ao destino real do código:
 
-- **Configuração pessoal (`init.el`):** enxuta e com carregamento preguiçoso. Use `setopt` (Emacs 29+) para ajustar opções `defcustom` (garantindo que setters customizados sejam executados, ao contrário de `setq`), aproveite `use-package` nativo quando alinhado ao estilo da configuração do usuário e evite `require` ansioso no startup que atrasa a abertura do Emacs.
+- **Configuração pessoal (`init.el`):** enxuta e com carregamento preguiçoso. Use `setopt` no Emacs moderno (ou `customize-set-variable` em versões sem `setopt`) para ajustar opções `defcustom`, garantindo que setters customizados sejam executados ao contrário de `setq`, aproveite `use-package` nativo quando alinhado ao estilo da configuração do usuário e evite `require` ansioso no startup que atrasa a abertura do Emacs.
 - **Pacote ou biblioteca reutilizável (`.el`):** siga a estrutura canônica (`defgroup`, `defcustom` com `:type` rigoroso, `;;;###autoload` apenas nos pontos de entrada interativos, `declare-function` para funções carregadas sob demanda sem inflar `require`, `(provide '<pacote>)` e rodapé `;;; <pacote>.el ends here` quando entregar o arquivo completo).
 
 ## 3. Namespaces, Nomes e Clean Code em Elisp
@@ -32,11 +32,11 @@ Em Emacs Lisp, docstrings não são texto acessório: elas alimentam diretamente
 - **Referências cruzadas vivas:** envolva nomes de símbolos Lisp com aspas curvas do Emacs (`` `project-notes-directory' ``, `` `user-error' ``) para virar link clicável no `*Help*`, e cite atalhos de tecla dinamicamente via `\\[nome-do-comando]` em vez de hardcodar teclas fixas.
 - **Contrato, não narração:** escreva na terceira pessoa ou imperativo (nunca _"I return..."_), descrevendo comportamento, argumentos, valor de retorno e efeitos colaterais sem repetir o código linha a linha.
 
-## 5. Idiomas Modernos de Elisp (Emacs 29+ / 30+)
+## 5. Idiomas Modernos de Elisp
 
 - **Bibliotecas modernas da distribuição padrão:** use `cl-lib` (`cl-defun`, `cl-loop`, `cl-defstruct`), `subr-x` (`string-trim`, `string-empty-p`, `when-let*`, `if-let*`), `seq` e `pcase`/`pcase-let` — nunca o pacote legado obsoleto `cl`.
 - **Preservação de estado de edição:** envolva movimentação de cursor, narrowing e troca de buffer em `save-excursion`, `save-restriction`, `with-current-buffer` e `with-temp-buffer` para nunca vazar cursor, região ou buffer ativo.
-- **Keymaps e hooks limpos:** prefira `keymap-set` / `keymap-global-set` (Emacs 29+) em vez de combinações verbosas com `define-key` + `kbd` quando o alvo for Emacs moderno; registre sempre funções nomeadas em `add-hook` (nunca `lambda` anônima) para permitir `remove-hook` limpo e rastreamento claro no `*Help*`.
+- **Keymaps e hooks limpos:** prefira `keymap-set` / `keymap-global-set` em vez de combinações verbosas com `define-key` + `kbd` quando o alvo for Emacs moderno; registre sempre funções nomeadas em `add-hook` (nunca `lambda` anônima) para permitir `remove-hook` limpo e rastreamento claro no `*Help*`.
 - **Erros de usuário vs. bugs internos:** use `user-error` para entradas inválidas ou pré-condições de uso (sem acionar stack trace quando `debug-on-error` está ligado) e `error` apenas para falhas reais de invariante.
 
 Exemplo completo de módulo `.el` aderente a `lexical-binding: t`, Clean Code integral, prefixo de namespace e regras do `checkdoc`:
@@ -93,7 +93,7 @@ Quando o sandbox não tiver `emacs` instalado, declare claramente que apenas a c
 ### Gotchas Específicos de Emacs Lisp
 
 - **Omitir `-*- lexical-binding: t; -*-`:** Deixa o arquivo preso ao escopo dinâmico legado, quebrando closures e gerando warnings no byte-compiler.
-- **Usar `setq` em opções `defcustom` com setter customizado:** Ignora a lógica `:set` do pacote e deixa o estado interno dessincronizado; use `setopt` em Emacs 29+.
+- **Usar `setq` em opções `defcustom` com setter customizado:** Ignora a lógica `:set` do pacote e deixa o estado interno dessincronizado; use `setopt` no Emacs moderno (ou `customize-set-variable` quando ausente).
 - **Registrar `lambda` anônima em hooks:** Torna quase impossível remover a função com `remove-hook` e polui `C-h v <hook>` com closures ilegíveis.
 - **Vazar estado de buffer ou cursor:** Mover o ponto ou chamar `set-buffer` sem `save-excursion` / `with-current-buffer` corrompe o estado do editor do usuário.
 - **Usar `(require 'cl)` em vez de `(require 'cl-lib)`:** O pacote `cl` é obsoleto e polui o namespace global com nomes sem prefixo `cl-`.
