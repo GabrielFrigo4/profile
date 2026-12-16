@@ -1,6 +1,6 @@
 ---
 name: posix-makefile-architect
-description: Arquiteto cognitivo para Makefiles universais, minimalistas e portáteis entre BSD Make (bmake), GNU Make (gmake) e BusyBox make, com conformidade estrita ao cabeçalho .POSIX: .SILENT: e práticas de código limpo.
+description: "Arquiteto cognitivo para Makefiles universais, minimalistas e portáteis entre BSD Make (bmake), GNU Make (gmake) e BusyBox make, com conformidade estrita ao cabeçalho .POSIX: .SILENT: e práticas de código limpo."
 ---
 
 # 🛠️ POSIX Makefile Architect Skill
