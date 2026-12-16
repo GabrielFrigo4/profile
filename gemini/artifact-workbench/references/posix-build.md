@@ -48,13 +48,21 @@ Documenta todos os comandos reais do projeto agrupados por seção semântica. A
 ### HELP & DOCUMENTATION
 ### ================================
 help:
-	_e=$$(awk 'BEGIN{printf "%c",27}'); 	cmd() { printf "    $${_e}[36mmake %-22s$${_e}[0m %s
-" "$$1" "$$2"; }; 	sec() { printf "
-  $${_e}[1;33m%s$${_e}[0m
-" "$$1"; }; 	printf "
-  $${_e}[1;37m%s — Catalogo de Comandos$${_e}[0m (v%s)
-" "$(APP)" "$(VERSION)"; 	printf "  ============================================================
-"; 	sec "Compilacao:"; 	cmd "all"            "Compila todos os documentos via lualatex em $(OUT_DIR)/"; 	cmd "build-latex"    "Compila PDFs finais em dist/ para integracao CI"; 	cmd "unit N=main"    "Compila apenas um documento especifico (ex.: make unit N=cap01)"; 	sec "Qualidade & Diagnostico:"; 	cmd "check"          "Valida toolchain (lualatex), logs sem erros/refs quebradas e PDFs"; 	sec "Manutencao & Limpeza:"; 	cmd "clean"          "Remove intermediarios de compilacao ($(BUILD_DIR)/)"; 	cmd "distclean"      "Remove $(BUILD_DIR)/ e todos os PDFs gerados"; 	echo ""
+	_e=$$(awk 'BEGIN{printf "%c",27}'); \
+	cmd() { printf "    $${_e}[36mmake %-22s$${_e}[0m %s\n" "$$1" "$$2"; }; \
+	sec() { printf "\n  $${_e}[1;33m%s$${_e}[0m\n" "$$1"; }; \
+	printf "\n  $${_e}[1;37m%s — Catalogo de Comandos$${_e}[0m (v%s)\n" "$(APP)" "$(VERSION)"; \
+	printf "  ============================================================\n"; \
+	sec "Compilacao:"; \
+	cmd "all"            "Compila todos os documentos via lualatex em $(OUT_DIR)/"; \
+	cmd "build-latex"    "Compila PDFs finais em dist/ para integracao CI"; \
+	cmd "unit N=main"    "Compila apenas um documento especifico (ex.: make unit N=cap01)"; \
+	sec "Qualidade & Diagnostico:"; \
+	cmd "check"          "Valida toolchain (lualatex), logs sem erros/refs quebradas e PDFs"; \
+	sec "Manutencao & Limpeza:"; \
+	cmd "clean"          "Remove intermediarios de compilacao ($(BUILD_DIR)/)"; \
+	cmd "distclean"      "Remove $(BUILD_DIR)/ e todos os PDFs gerados"; \
+	echo ""
 ```
 
 ### Bloco C — Compilação Isolada em Dupla Passagem (`all`, `build`, `build-latex` e `unit`)
@@ -66,9 +74,21 @@ Verifica a presença de `lualatex`, isola intermediários em `$(BUILD_DIR)` e ex
 ### BUILD ORCHESTRATION
 ### ================================
 all:
-	set -e; 	if ! command -v $(LUA_ENGINE) > "/dev/null" 2>&1; then 		printf 'Erro: %s nao encontrado no PATH.
-' "$(LUA_ENGINE)" >&2; 		exit 1; 	fi; 	mkdir -p "$(BUILD_DIR)" "$(OUT_DIR)"; 	for document in $(DOCUMENTS); do 		printf '[build] %s.tex -> %s/%s.pdf
-' "$$document" "$(OUT_DIR)" "$$document"; 		mkdir -p "$(BUILD_DIR)/$$document"; 		TEXINPUTS=".:$(SRC_DIR):$(STYLE_DIR):$${TEXINPUTS:-}" 			$(LUA_ENGINE) $(LUA_FLAGS) -output-directory="$(BUILD_DIR)/$$document" "$$document.tex" > "$(BUILD_DIR)/$$document/build.log" 2>&1; 		TEXINPUTS=".:$(SRC_DIR):$(STYLE_DIR):$${TEXINPUTS:-}" 			$(LUA_ENGINE) $(LUA_FLAGS) -output-directory="$(BUILD_DIR)/$$document" "$$document.tex" >> "$(BUILD_DIR)/$$document/build.log" 2>&1; 		cp "$(BUILD_DIR)/$$document/$$document.pdf" "$(OUT_DIR)/$$document.pdf"; 	done
+	set -e; \
+	if ! command -v $(LUA_ENGINE) > "/dev/null" 2>&1; then \
+		printf 'Erro: %s nao encontrado no PATH.\n' "$(LUA_ENGINE)" >&2; \
+		exit 1; \
+	fi; \
+	mkdir -p "$(BUILD_DIR)" "$(OUT_DIR)"; \
+	for document in $(DOCUMENTS); do \
+		printf '[build] %s.tex -> %s/%s.pdf\n' "$$document" "$(OUT_DIR)" "$$document"; \
+		mkdir -p "$(BUILD_DIR)/$$document"; \
+		TEXINPUTS=".:$(SRC_DIR):$(STYLE_DIR):$${TEXINPUTS:-}" \
+			$(LUA_ENGINE) $(LUA_FLAGS) -output-directory="$(BUILD_DIR)/$$document" "$$document.tex" > "$(BUILD_DIR)/$$document/build.log" 2>&1; \
+		TEXINPUTS=".:$(SRC_DIR):$(STYLE_DIR):$${TEXINPUTS:-}" \
+			$(LUA_ENGINE) $(LUA_FLAGS) -output-directory="$(BUILD_DIR)/$$document" "$$document.tex" >> "$(BUILD_DIR)/$$document/build.log" 2>&1; \
+		cp "$(BUILD_DIR)/$$document/$$document.pdf" "$(OUT_DIR)/$$document.pdf"; \
+	done
 
 build: all
 
@@ -76,8 +96,12 @@ build-latex:
 	$(MAKE) all OUT_DIR=dist
 
 unit:
-	set -e; 	if [ -z "$${N}" ]; then 		printf 'Uso: make unit N=<nome_base>
-' >&2; 		exit 1; 	fi; 	$(MAKE) all DOCUMENTS="$${N}"
+	set -e; \
+	if [ -z "$${N}" ]; then \
+		printf 'Uso: make unit N=<nome_base>\n' >&2; \
+		exit 1; \
+	fi; \
+	$(MAKE) all DOCUMENTS="$${N}"
 ```
 
 ### Bloco D — Diagnóstico e Auditoria (`check`, `audit`, `ci`)
@@ -89,11 +113,19 @@ Valida a toolchain disponível e varre os logs de compilação em busca de erros
 ### QUALITY & VERIFICATION
 ### ================================
 check:
-	set -e; 	command -v $(LUA_ENGINE) > "/dev/null" 2>&1 || { printf 'Erro: %s ausente.
-' "$(LUA_ENGINE)" >&2; exit 1; }; 	for document in $(DOCUMENTS); do 		if [ ! -s "$(OUT_DIR)/$$document.pdf" ]; then 			printf 'Ausente ou vazio: %s/%s.pdf
-' "$(OUT_DIR)" "$$document" >&2; 			exit 1; 		fi; 		if [ -f "$(BUILD_DIR)/$$document/$$document.log" ] && grep -E '^(![ ]|LaTeX Warning: There were undefined references)' "$(BUILD_DIR)/$$document/$$document.log" > "/dev/null" 2>&1; then 			printf 'Falha detectada no log de %s
-' "$$document" >&2; 			exit 1; 		fi; 	done; 	printf '[ok] Verificacao concluida sem erros.
-'
+	set -e; \
+	command -v $(LUA_ENGINE) > "/dev/null" 2>&1 || { printf 'Erro: %s ausente.\n' "$(LUA_ENGINE)" >&2; exit 1; }; \
+	for document in $(DOCUMENTS); do \
+		if [ ! -s "$(OUT_DIR)/$$document.pdf" ]; then \
+			printf 'Ausente ou vazio: %s/%s.pdf\n' "$(OUT_DIR)" "$$document" >&2; \
+			exit 1; \
+		fi; \
+		if [ -f "$(BUILD_DIR)/$$document/$$document.log" ] && grep -E '^(![ ]|LaTeX Warning: There were undefined references)' "$(BUILD_DIR)/$$document/$$document.log" > "/dev/null" 2>&1; then \
+			printf 'Falha detectada no log de %s\n' "$$document" >&2; \
+			exit 1; \
+		fi; \
+	done; \
+	printf '[ok] Verificacao concluida sem erros.\n'
 ```
 
 ### Bloco E — Higiene em Dois Níveis (`clean` e `distclean`)
@@ -108,7 +140,11 @@ clean:
 	rm -rf "$(BUILD_DIR)"
 
 distclean: clean
-	set -e; 	for document in $(DOCUMENTS); do 		rm -f "$(OUT_DIR)/$$document.pdf" "dist/$$document.pdf"; 	done; 	rm -rf dist
+	set -e; \
+	for document in $(DOCUMENTS); do \
+		rm -f "$(OUT_DIR)/$$document.pdf" "dist/$$document.pdf"; \
+	done; \
+	rm -rf dist
 ```
 
 ## 3. Adaptações para Outros Motores (Chromium / WeasyPrint / Pandoc)
