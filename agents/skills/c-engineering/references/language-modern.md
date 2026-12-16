@@ -1,8 +1,6 @@
-# ⚡ Recursos Contemporâneos do C Moderno (C23)
+# Recursos Contemporâneos do C Moderno (C23)
 
 Este documento aprofunda os recursos introduzidos pelo padrão **ISO/IEC 9899:2024 (C23)**, substituindo práticas arcaicas por garantias estáticas de compilação.
-
----
 
 ## 1. Tipagem e Ponteiros: `nullptr` Nativo
 
@@ -13,8 +11,6 @@ void *p = nullptr;
 int *q = nullptr;
 ```
 
----
-
 ## 2. Constantes em Tempo de Compilação: `constexpr` e `typeof`
 
 Substitua macros `#define` por `constexpr` para valores numéricos e arrays imutáveis. Utilize `typeof` para inferência de tipos limpa e segura:
@@ -23,8 +19,6 @@ Substitua macros `#define` por `constexpr` para valores numéricos e arrays imut
 constexpr size_t buffer_size = 4096;
 typeof(buffer_size) allocated_bytes = 0;
 ```
-
----
 
 ## 3. Aritmética Segura Contra Overflow: `<stdckdint.h>`
 
@@ -48,8 +42,6 @@ Funções canônicas disponíveis:
 - `ckd_sub(result, a, b)`: Subtração aritmética verificada.
 - `ckd_mul(result, a, b)`: Multiplicação aritmética verificada.
 
----
-
 ## 4. Atributos Padronizados: `[[nodiscard]]` e `[[maybe_unused]]`
 
 Exija que chamadores inspecionem retornos críticos (status de erro, ponteiros alocados, descritores):
@@ -61,8 +53,6 @@ Exija que chamadores inspecionem retornos críticos (status de erro, ponteiros a
 void handle_signal([[maybe_unused]] int sig) {}
 ```
 
----
-
 ## 5. Inicialização Limpa e Segura: `= {}`
 
 Estruturas, buffers e uniões são inicializados integralmente com zeros usando `{}` vazio, sem sintaxes legadas `{0}` ou chamadas manuais a `memset`:
@@ -72,8 +62,6 @@ struct sockaddr_storage addr = {};
 int counters[64] = {};
 ```
 
----
-
 ## 6. Asserções Estáticas Nativas: `static_assert`
 
 Valide alinhamentos e restrições arquiteturais em tempo de compilação sem macros:
@@ -82,8 +70,6 @@ Valide alinhamentos e restrições arquiteturais em tempo de compilação sem ma
 static_assert(sizeof(uint64_t) == 8, "uint64_t deve possuir 64 bits");
 static_assert(sizeof(size_t) >= 4, "Arquitetura com espaço de memória incompatível");
 ```
-
----
 
 ## 7. Booleanos e Tipos de Largura Exata
 

@@ -1,8 +1,26 @@
-# 🛠️ Padrões Multi-Shell Antifrágil & Anti-Patterns
+# Padrões de Engenharia Antifrágil e Multi-Shell
 
-> Implementações de referência em POSIX `sh`, NuShell e PowerShell, mais armadilhas clássicas de fragilidade e suas correções.
+Módulo de referência da skill `unix-philosophy-auditor` reunindo os 5 pilares de auto-cura, implementações em POSIX `sh`, NuShell e PowerShell, e anti-patterns comuns.
 
----
+## Os 5 Pilares da Engenharia Antifrágil
+
+1. **Cascata Ativa de Descoberta (Local > Global):**
+    1. Variável explícita da sessão com validação física (`[ -f "${VAR}" ]`).
+    2. Contexto local do projeto ou diretório ativo do componente (`${APP_HOME}/...`).
+    3. XDG Data (`${XDG_DATA_HOME:-${HOME}/.local/share}/<app>/...`).
+    4. XDG Config (`${XDG_CONFIG_HOME:-${HOME}/.config}/<app>/...`).
+    5. Fallback clássico (`${HOME}/.<app>/...`) e espaço global (`/usr/local/share/<app>/...`, `/etc/<app>/...`).
+2. **Auto-Cura em Tempo de Voo:** repare permissões restritas antes de usar credenciais ou chaves:
+
+```sh
+if [ -n "${_found_key}" ] && [ -f "${_found_key}" ]; then
+	chmod 0600 "${_found_key}" 2> "/dev/null" || true
+fi
+```
+
+3. **Auto-Correção da Sessão:** ao resolver dinamicamente um caminho ausente, reexporte a variável (`export SERVICE_KEY="${_resolved_key}"`) para subprocessos.
+4. **Zero Falha Cega e Argument Forwarding:** não injete flags vazias (`-i ""`); preserve argumentos (`"$@"` em POSIX, `...$rest` em NuShell, `@args` em PowerShell).
+5. **Invariante Out-of-the-Box:** registre `0755`/`0644` no Git Index, crie diretórios sob demanda (`mkdir -p`) e aplique auto-cura de bits POSIX em filesystems que não os preservam.
 
 ## 1. Padrão Universal POSIX `sh`
 
@@ -47,8 +65,6 @@ connect_server() {
 }
 ```
 
----
-
 ## 2. Padrão NuShell
 
 ```nu
@@ -63,8 +79,6 @@ def --wrapped server-connect [...rest] {
 	}
 }
 ```
-
----
 
 ## 3. Padrão PowerShell
 
@@ -82,8 +96,6 @@ function Resolve-Asset([string]$explicitPath, [string]$relativeSubpath) {
 	return $null
 }
 ```
-
----
 
 ## 4. Anti-Patterns da Fragilidade
 

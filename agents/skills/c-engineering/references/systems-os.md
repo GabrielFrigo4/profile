@@ -1,8 +1,6 @@
-# 🌐 Engenharia de Sistemas POSIX.1-2024 / FreeBSD / Linux
+# Engenharia de Sistemas POSIX.1-2024 / FreeBSD / Linux
 
 Este documento estabelece as diretrizes de baixo nível para programação de sistemas robusta, segura e auditável em **C Moderno (C23)** sobre plataformas **POSIX.1-2024**.
-
----
 
 ## 1. Descritores de Arquivo Defensivos (`O_CLOEXEC`)
 
@@ -21,8 +19,6 @@ Em sistemas multithread e multiprocesso, descritores de arquivo devem ser aberto
 ```
 
 Ao operar em diretórios, prefira a família `*at()` (`openat`, `fstatat`, `unlinkat`), ancorando operações em um `dirfd` e eliminando TOCTOU (_Time-of-Check to Time-of-Use_).
-
----
 
 ## 2. Gerenciamento Seguro de Processos e Zumbis
 
@@ -46,8 +42,6 @@ void setup_child_reaper(void) {
 }
 ```
 
----
-
 ## 3. Substituição de Funções Vulneráveis da libc
 
 Evite o uso de APIs obsoletas sem verificação de limites:
@@ -63,8 +57,6 @@ if (written < 0 || (size_t)written >= sizeof(buffer)) {
     return -1;
 }
 ```
-
----
 
 ## 4. Limpeza Automática de Recursos via Atributos
 

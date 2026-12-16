@@ -1,18 +1,13 @@
 ---
 name: primary-source-research
-description: >-
-    Protocolo para investigação de causa raiz e verificação ativa em fontes primárias
-    (código-fonte upstream, especificações formais, manpages e release notes). Ativar
-    ao diagnosticar falhas, validar schemas ou selecionar versões atuais de ferramentas.
+description: "ATIVE ao diagnosticar falhas, validar schemas, checar APIs de sistema operacional ou selecionar versões atuais contra fontes primárias upstream (código-fonte, especificações formais, manpages e release notes) antes de propor correções."
 ---
 
-# 🔍 Primary Source Research — Causa Raiz & Fontes Primárias
+# Primary Source Research — Causa Raiz & Fontes Primárias
 
 Esta skill estabelece o protocolo investigativo contra suposições estáticas e soluções paliativas ao diagnosticar falhas de compilação, schemas, APIs de sistemas operacionais ou seleção de versões estáveis.
 
----
-
-## 🏛️ 1. Hierarquia de Autoridade das Fontes
+## 1. Hierarquia de Autoridade das Fontes
 
 Consulte sempre do maior para o menor grau de autoridade técnica:
 
@@ -21,9 +16,7 @@ Consulte sempre do maior para o menor grau de autoridade técnica:
 3. **Nível 3 — Release Notes & Changelogs Oficiais:** Notas de lançamento oficiais (`releases`, changelogs no repositório, repositórios de pacotes como FreshPorts, Fedora, Debian Tracker, Arch).
 4. **Nível 4 (Não Autoritativo):** Posts de blog antigos, tutoriais de terceiros sem curadoria e suposições baseadas em memória estática de treinamento.
 
----
-
-## ⚖️ 2. Postura Investigativa vs. Especulação
+## 2. Postura Investigativa vs. Especulação
 
 | Dimensão               | Evite (Anti-padrão)                       | Use (Investigação Primária)                               |
 | :--------------------- | :---------------------------------------- | :-------------------------------------------------------- |
@@ -33,18 +26,14 @@ Consulte sempre do maior para o menor grau de autoridade técnica:
 | **Temporização/Rede**  | Inserir `sleep` arbitrários               | Inspecionar retornos de syscalls, sockets e handshakes    |
 | **Contorno de Falha**  | Mascarar erros com redirects ou shims     | Corrigir a causa raiz na definição canônica               |
 
----
-
-## 📋 3. Protocolo Operacional em 4 Etapas
+## 3. Protocolo Operacional em 4 Etapas
 
 1. **Isolar & Reproduzir:** Capture a linha exata, código de retorno, sinal ou chave rejeitada com reprodução mínima determinística.
 2. **Apurar Versão & Ground Truth:** Verifique via busca ativa ou CLI (`gh release view`, manpage local) a versão estável corrente, breaking changes, depreciações e suporte nos sistemas alvo (usando `command -v` quando houver diferença entre plataformas).
 3. **Diagnosticar a Causa Raiz:** Explique estruturalmente por que a falha ocorre antes de editar arquivos.
 4. **Corrigir na Origem:** Aplique alteração limpa e atômica sem shims residuais e valide com linters e suíte de testes.
 
----
-
-## ✅ 4. Checklist Pré-Implementação
+## 4. Checklist Pré-Implementação
 
 - [ ] A versão estável e sintaxe atual foram verificadas em fonte oficial ou release notes recentes?
 - [ ] Métodos ou chaves marcados como obsoletos no changelog foram substituídos pela alternativa moderna?

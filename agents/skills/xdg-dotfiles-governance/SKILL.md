@@ -1,18 +1,13 @@
 ---
 name: xdg-dotfiles-governance
-description: >-
-    Governança de dotfiles declarativos, conformidade com a especificação XDG Base
-    Directory, cascata de resolução Local > Global, auditoria POSIX de symlinks,
-    validação sintática de JSON/JSONC/YAML/TOML e disciplina de permissões octais.
+description: "ATIVE para organizar dotfiles declarativos, aplicar a especificação XDG Base Directory, precedência Local > Global, auditoria POSIX de symlinks, validação sintática de JSON/JSONC/YAML/TOML e disciplina de permissões octais em 4 dígitos."
 ---
 
-# 🏛️ Governança de Dotfiles & Especificação XDG Base Directory
+# Governança de Dotfiles & Especificação XDG Base Directory
 
 Diretrizes normativas para organização de dotfiles rootless, precedência Local > Global, integridade de links simbólicos, validação sintática declarativa e permissões octais.
 
----
-
-## 🧭 1. Segregação Canônica XDG Base Directory
+## 1. Segregação Canônica XDG Base Directory
 
 Aplicações e dotfiles no espaço do usuário operam em modo rootless sem privilégios administrativos (`root`/`sudo`), respeitando a hierarquia XDG:
 
@@ -27,19 +22,17 @@ Aplicações e dotfiles no espaço do usuário operam em modo rootless sem privi
 - **Segredos e Credenciais:** Arquivos confidenciais nunca residem em `/etc` e exigem permissões restritas (`0700` diretórios, `0600` arquivos).
 - **Zero-Pollution no `$HOME`:** Prefira `$XDG_CONFIG_HOME` e `$XDG_DATA_HOME` antes de criar dotfiles na raiz de `$HOME`.
 
----
-
-## 📐 2. Cascata Universal de Resolução POSIX (Local > Global)
+## 2. Cascata Universal de Resolução POSIX (Local > Global)
 
 Resolva caminhos com precedência estrita **Local > Global** usando expansão de parâmetros POSIX:
 
 1. **Variável Explícita de Sessão:** `${APP_DIR}` ou `${APP_CONFIG}` quando definida e existente.
 2. **Contexto Local do Projeto:** `./.<app>/` ou manifesto local no diretório corrente.
-3. **Escopo do Usuário (XDG Data $\rightarrow$ XDG Config $\rightarrow$ Fallback Home):**
+3. **Escopo do Usuário (XDG Data → XDG Config → Fallback Home):**
     - `${XDG_DATA_HOME:-${HOME}/.local/share}/<app>`
     - `${XDG_CONFIG_HOME:-${HOME}/.config}/<app>`
     - `${HOME}/.<app>`
-4. **Escopo Global do Sistema:** `/usr/local/share/<app>` $\rightarrow$ `/etc/<app>`.
+4. **Escopo Global do Sistema:** `/usr/local/share/<app>` → `/etc/<app>`.
 
 ```sh
 config_dir="${XDG_CONFIG_HOME:-${HOME}/.config}/appname"
@@ -48,9 +41,7 @@ state_dir="${XDG_STATE_HOME:-${HOME}/.local/state}/appname"
 cache_dir="${XDG_CACHE_HOME:-${HOME}/.cache}/appname"
 ```
 
----
-
-## 🔍 3. Auditoria POSIX de Symlinks & Validação Declarativa
+## 3. Auditoria POSIX de Symlinks & Validação Declarativa
 
 Verifique symlinks órfãos de forma portátil (sem `-xtype l` exclusivo do GNU find):
 
@@ -67,9 +58,7 @@ python3 -c 'import yaml, glob; [yaml.safe_load(open(f)) for f in glob.glob("conf
 python3 -c 'import tomllib, glob; [tomllib.load(open(f, "rb")) for f in glob.glob("config/**/*.toml", recursive=True)]'
 ```
 
----
-
-## 🔒 4. Permissões Octais & Referências
+## 4. Permissões Octais & Referências
 
 - **Dotfiles, configs e docs (`*.json`, `*.toml`, `*.md`):** `0644` (`100644` no Git Index).
 - **Scripts de automação, hooks e entrypoints (`#!`):** `0755` (`100755` no Git Index).

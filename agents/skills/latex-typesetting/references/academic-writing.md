@@ -1,14 +1,10 @@
-# ✍️ Redação Acadêmica Direta (No-Fluff & Math-First)
+# Redação Acadêmica Direta (No-Fluff & Math-First)
 
 > Diretrizes para clareza conceitual, rigor formal e legibilidade internacional em documentos técnicos e científicos.
-
----
 
 ## 1. O Teste do Leitor Não-Nativo
 
 Um leitor não-nativo (ou ferramenta acadêmica de tradução) deve compreender cada proposição diretamente, sem decifrar regionalismos, metáforas literárias ou períodos excessivamente aninhados.
-
----
 
 ## 2. Regras de Estilo Científico
 

@@ -1,8 +1,6 @@
-# ⚡ Multiplexação de I/O & Event Loops em C++23 (kqueue / epoll)
+# Multiplexação de I/O & Event Loops em C++23 (kqueue / epoll)
 
 Este documento orienta o encapsulamento moderno de mecanismos de multiplexação de E/S orientados a objetos, combinando `kqueue` e `epoll` com lambdas e handlers desacoplados.
-
----
 
 ## 1. Loop de Eventos Orientado a Lambdas com `kqueue`
 
@@ -56,8 +54,6 @@ public:
 };
 #endif
 ```
-
----
 
 ## 2. Padrões de I/O de Alta Velocidade em C++23
 

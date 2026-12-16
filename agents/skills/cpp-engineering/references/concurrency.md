@@ -1,8 +1,6 @@
-# 🧵 Concorrência & Threads em C++ Moderno (C++20/C++23)
+# Concorrência & Threads em C++ Moderno (C++20/C++23)
 
 Este documento estabelece as diretrizes de concorrência segura, threads cooperativas com cancelamento estrito e primitivas de sincronização contemporâneas.
-
----
 
 ## 1. Threads com Junção Automática: `std::jthread` & `std::stop_token`
 
@@ -28,8 +26,6 @@ int main() {
 }
 ```
 
----
-
 ## 2. Primitivas de Sincronização: `std::latch` e `std::barrier`
 
 Para sincronizar inicialização de subsistemas ou fases de processamento sem o overhead de mutexes manuais:
@@ -51,8 +47,6 @@ void init_subsystems(int thread_count) {
     }
 }
 ```
-
----
 
 ## 3. Atômicos e Ordenação de Memória
 

@@ -1,10 +1,8 @@
-# ⚡ Gestão Assíncrona e Declarativa de Pacotes: Elpaca
+# Gestão Assíncrona e Declarativa de Pacotes: Elpaca
 
 O gerenciador síncrono legado `package.el` bloqueia o loop de eventos durante downloads e compilação. Em configurações modernas, adota-se o **Elpaca** como gerenciador assíncrono declarativo.
 
----
-
-## 🚀 Desativação de Pacotes Legados
+## Desativação de Pacotes Legados
 
 No arquivo `early-init.el`, desative a inicialização síncrona do `package.el`:
 
@@ -14,9 +12,7 @@ No arquivo `early-init.el`, desative a inicialização síncrona do `package.el`
 (setq package-enable-at-startup nil)
 ```
 
----
-
-## 📦 Bootstrap Hermético do Elpaca
+## Bootstrap Hermético do Elpaca
 
 Mantenha o bootstrap isolado (ex.: `etc/init/init-elpaca.el`), redirecionando caches para `var/cache/elpaca/` com auto-cura na primeira execução:
 
@@ -62,9 +58,7 @@ Mantenha o bootstrap isolado (ex.: `etc/init/init-elpaca.el`), redirecionando ca
   (elpaca-post-init))
 ```
 
----
-
-## 🎯 Integração Declarativa com `use-package`
+## Integração Declarativa com `use-package`
 
 ```elisp
 (elpaca elpaca-use-package
@@ -80,9 +74,7 @@ Mantenha o bootstrap isolado (ex.: `etc/init/init-elpaca.el`), redirecionando ca
   :hook ((c-ts-mode . eglot-ensure)))
 ```
 
----
-
-## 🛡️ Sincronização Controlada em Modo Batch
+## Sincronização Controlada em Modo Batch
 
 Em scripts de CI ou batch que precisem aguardar a fila antes de prosseguir:
 

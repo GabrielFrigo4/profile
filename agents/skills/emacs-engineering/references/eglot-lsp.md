@@ -1,10 +1,8 @@
-# 📡 Eglot: LSP Nativo Integrado e Desacoplado
+# Eglot: LSP Nativo Integrado e Desacoplado
 
 O **Eglot** é o cliente de Language Server Protocol (LSP) embutido no GNU Emacs, delegando navegação e diagnósticos às primitivas nativas (`xref`, `project.el`, `eldoc`, `flymake`).
 
----
-
-## 🎯 Configuração Canônica
+## Configuração Canônica
 
 ```elisp
 ;;; -*- lexical-binding: t -*-
@@ -21,9 +19,7 @@ O **Eglot** é o cliente de Language Server Protocol (LSP) embutido no GNU Emacs
   (setq eglot-ignored-server-capabilities '(:inlayHintProvider)))
 ```
 
----
-
-## 🛠️ Associação de Servidores de Linguagem
+## Associação de Servidores de Linguagem
 
 ```elisp
 (with-eval-after-load 'eglot
@@ -44,9 +40,7 @@ O **Eglot** é o cliente de Language Server Protocol (LSP) embutido no GNU Emacs
                '(go-ts-mode . ("gopls"))))
 ```
 
----
-
-## 🚀 Integração com Corfu & Eldoc
+## Integração com Corfu & Eldoc
 
 ```elisp
 (use-package corfu

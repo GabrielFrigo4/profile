@@ -1,10 +1,43 @@
-# 🖥️ Virtual Consoles (TTY), Keymaps & Framebuffer Architecture
+# Consoles Virtuais e Armadilhas de TTY em CI Headless
+
+## Armadilhas de TTY em CI Headless
+
+> Análise de comportamento de drivers TTY em pipelines de automação e integração contínua sem terminal controlador.
+
+### 1. Divergência de Kernels na Syscall `tcsetpgrp()`
+
+Ao executar testes de inicialização interativa (`-i`) em runners headless (CI/CD, SSH sem PTY, VMs):
+
+1. **Linux & macOS:** Retornam `ENOTTY`/`EPERM` na ausência de terminal controlador e prosseguem executando os arquivos RC com aviso não fatal.
+2. **OpenBSD & NetBSD:** Retornam erro sem suspender o processo.
+3. **FreeBSD (`kern/kern_tty.c`):** Envia `SIGTTIN` (sinal `21`) a processos em background sem PTY controlador que invoquem `tcsetpgrp()`, suspendendo o processo em estado `T` (`SIGSTOP`) e travando o pipeline.
+
+### 2. Alocação de PTY Sob Demanda com `script(1)`
+
+Em vez de suprimir `-i` (o que aciona a guarda interativa dos dotfiles e gera falsos positivos), aloque um pseudo-terminal (`/dev/pts`):
+
+```sh
+script -q /dev/null bash -i -c 'echo "Prompt OK: ${PS1}"'
+ENV="${HOME}/.shrc" script -q /dev/null sh -i -c 'echo "Prompt OK: ${PS1}"'
+```
+
+### 3. Alternativa em GNU Bash (`+m`)
+
+```sh
+bash +m -i -c 'echo "Prompt OK: ${PS1}"'
+```
+
+A flag `+m` desativa o _monitor mode_ (job control), evitando chamadas a `tcsetpgrp()` enquanto mantém o carregamento completo do `.bashrc`.
+
+### 4. Importância da Flag `-i` em Testes de Dotfiles
+
+Arquivos RC iniciam com guarda interativa (`case "$-" in *i*) ;; *) return ;; esac`). O modo `-i` garante validação real de aliases, prompts, detecção de ambiente e temas de ponta a ponta.
+
+## Consoles Virtuais, Keymaps e Framebuffer
 
 > Comparativo arquitetural de consoles virtuais de kernel entre **Linux**, **FreeBSD** e **OpenBSD**, anomalias de sequências de escape (F1–F4), fontes bitmap KMS e leitores framebuffer.
 
----
-
-## 🧭 1. Comparativo Arquitetural de Consoles Virtuais
+### 1. Comparativo Arquitetural de Consoles Virtuais
 
 | Atributo                      | Linux (`fbcon` / `vt`)                           | FreeBSD (`vt(4)`)                                  | OpenBSD (`wscons(4)`)               |
 | :---------------------------- | :----------------------------------------------- | :------------------------------------------------- | :---------------------------------- |
@@ -19,16 +52,12 @@
 | **Comportamento do Cursor**   | `sysfs` / softcursor (`cursor_blink=0`)          | Estático por padrão (`vt(4)` sem pisque no kernel) | `wsconsctl display.cursor=...`      |
 | **Silenciamento de Bell**     | `bind 'set bell-style none'` / `\e[10;0]`        | `kern.vt.enable_bell=0` + `settc bl "$<0>"`        | `wsconsctl keyboard.bell.volume=0`  |
 
----
-
-## 🔢 2. Limites de TTY no Kernel: Linux (63) vs. FreeBSD (16)
+### 2. Limites de TTY no Kernel: Linux (63) vs. FreeBSD (16)
 
 - **Linux (`include/uapi/linux/vt.h`):** `MAX_NR_CONSOLES = 63`, alocados sob demanda via `openvt` e alternáveis via `Ctrl+Alt+F1..F12` ou `chvt N`.
 - **FreeBSD (`sys/dev/vt/vt.h`):** `VT_MAXWINDOWS = 16`, mapeados em hexadecimal (`/dev/ttyv0` a `/dev/ttyvf`), configurados em `/etc/ttys` com `getty`.
 
----
-
-## ⌨️ 3. Anomalia de Escape Keys no Linux TTY (F1–F4)
+### ⌨️ 3. Anomalia de Escape Keys no Linux TTY (F1–F4)
 
 Em aplicações TUI modernas, pressionar `F4` no Linux Console pode emitir `'D'` literal porque o keymap padrão legado envia `\e[[A`..`\e[[D`, enquanto parsers VT100/VT220 esperam `\eOP`..`\eOS` (comportamento já nativo no `vt(4)` / `teken` do FreeBSD).
 
@@ -36,9 +65,7 @@ Em aplicações TUI modernas, pressionar `F4` no Linux Console pode emitir `'D'`
 printf 'string F1 = "\x1bOP"\nstring F2 = "\x1bOQ"\nstring F3 = "\x1bOR"\nstring F4 = "\x1bOS"\n' | loadkeys -
 ```
 
----
-
-## 📄 4. Leitura e Visualização de Documentos em TTY Puro
+### 4. Leitura e Visualização de Documentos em TTY Puro
 
 - **`fbpdf` / `fbida`:** Renderizadores leves sobre Poppler/Framebuffer diretamente em `/dev/fb0`.
 - **Pipeline Headless (`pdftoppm` + `fbi`):**
@@ -51,9 +78,7 @@ printf 'string F1 = "\x1bOP"\nstring F2 = "\x1bOQ"\nstring F3 = "\x1bOR"\nstring
     pdftotext -layout documento.pdf - | less
     ```
 
----
-
-## 🎨 5. Degradação de Editores & Fontes Bitmap Spleen
+### 5. Degradação de Editores & Fontes Bitmap Spleen
 
 Quando sem servidor gráfico (`RAW_TTY=1` ou `[ -z "$DISPLAY$WAYLAND_DISPLAY" ]`):
 

@@ -1,8 +1,6 @@
-# 🧬 Propagação Atômica de Contratos & ABI Poliglotas
+# Propagação Atômica de Contratos & ABI Poliglotas
 
 > Coordenação paralela de alterações estruturais de dados entre múltiplas camadas a partir de uma Fonte Única da Verdade (SSOT).
-
----
 
 ## 1. Particionamento por Camada Tecnológica
 
@@ -14,15 +12,11 @@ Ao alterar uma entidade central de domínio (novo campo, tipo, layout binário o
 4. **Pipeline Gráfico / Shaders (`shaders/`):** Uniform/Storage Buffers com alinhamento `std140`/`std430`.
 5. **Documentação & Contratos (`docs/`):** Diagramas `erDiagram` e especificações atualizadas.
 
----
-
 ## 2. Invariantes de Paridade & Validação Cruzada
 
 - **Verificação Estática de Layout:** Valide tamanhos e alinhamentos via `static_assert(sizeof(...) == X)` e `offsetof` entre structs de CPU e buffers de GPU.
-- **Testes Round-Trip:** Execute serialização ponta a ponta através das fronteiras (Baixo Nível $\rightarrow$ Backend $\rightarrow$ Cliente) garantindo zero truncamento ou divergência de endianness.
+- **Testes Round-Trip:** Execute serialização ponta a ponta através das fronteiras (Baixo Nível → Backend → Cliente) garantindo zero truncamento ou divergência de endianness.
 - **Atomicidade Transversal:** Integre todas as camadas somente após todas compilarem e passarem nos testes conjuntos.
-
----
 
 ## 3. Template de Propagação de Contrato
 

@@ -1,8 +1,6 @@
-# ⚡ Recursos Contemporâneos do C++ Moderno (C++23)
+# Recursos Contemporâneos do C++ Moderno (C++23)
 
 Este documento detalha os recursos expressivos introduzidos pelos padrões **ISO/IEC 14882:2020/2024 (C++20/C++23)**, priorizando segurança monádica e zero abstração de custo em tempo de execução.
-
----
 
 ## 1. Tratamento Monádico de Erros: `std::expected<T, E>`
 
@@ -33,8 +31,6 @@ auto parsed = read_config("settings.json")
     });
 ```
 
----
-
 ## 2. Saída Tipada e Formatação de Alta Velocidade: `<print>`
 
 Substitua `printf` (vulnerável a incompatibilidade de tipos) e `std::cout << ... << std::endl` (lento e com flushes excessivos) pelo header `<print>` do C++23, que compila com checagem estática de formato:
@@ -49,8 +45,6 @@ int main() {
     return 0;
 }
 ```
-
----
 
 ## 3. Concepts e Constraints: Restrições Formais de Tipos
 
@@ -67,8 +61,6 @@ template <Numeric T>
     return (val < min) ? min : (val > max) ? max : val;
 }
 ```
-
----
 
 ## 4. Ranges e Pipelines Funcionais: `std::views`
 
@@ -89,8 +81,6 @@ void process_metrics(const std::vector<int> &data) {
     }
 }
 ```
-
----
 
 ## 5. Avaliação em Tempo de Compilação: `consteval` e `constexpr`
 

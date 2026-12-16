@@ -1,8 +1,6 @@
-# 🛡️ Abstrações RAII para Sistemas Operacionais (POSIX) em C++23
+# Abstrações RAII para Sistemas Operacionais (POSIX) em C++23
 
 Este documento estabelece as diretrizes de encapsulamento RAII (_Resource Acquisition Is Initialization_) de recursos nativos de sistemas operacionais (POSIX / FreeBSD / Linux) em C++ Moderno.
-
----
 
 ## 1. `UniqueFd`: O Descritor de Arquivo com Destruição Determinística
 
@@ -52,8 +50,6 @@ public:
 };
 ```
 
----
-
 ## 2. `MMapRegion`: Memória Mapeada com Desmapeamento Automático
 
 Mapeamentos de memória via `mmap(2)` devem possuir ciclo de vida garantido por RAII:
@@ -89,8 +85,6 @@ public:
     [[nodiscard]] size_t size() const noexcept { return m_length; }
 };
 ```
-
----
 
 ## 3. `ProcessGuard`: Gerenciamento Seguro de Subprocessos
 

@@ -24,7 +24,7 @@ O repositório **Profile** mantém dois catálogos distintos de skills de IA con
 
 | Catálogo                         | Runtime Alvo                              | Sincronização (`profile.sh sync`) | Arquitetura                                                                     |
 | :------------------------------- | :---------------------------------------- | :-------------------------------: | :------------------------------------------------------------------------------ |
-| [`agents/`](../agents/README.md) | CLI & IDEs locais (`~/.gemini/config/`)   |     ✅ Automática via symlink     | 19 skills portáteis + 4 rules globais (`always_on`)                             |
+| [`agents/`](../agents/README.md) | CLI & IDEs locais (`~/.gemini/config/`)   |     ✅ Automática via symlink     | 17 skills portáteis + 4 rules globais (`always_on`)                             |
 | **`gemini/`** _(esta pasta)_     | **Gemini Web** (ambiente web com sandbox) |    📦 Versionado (upload/sync)    | [`PROMPT.md`](./PROMPT.md) + 7 skills componíveis (32 módulos em `references/`) |
 
 As skills em `gemini/` não são linkadas em `~/.gemini/config/` pelo `profile.sh sync`; este diretório funciona como fonte canônica versionada para auditoria, evolução e empacotamento das skills do Gemini Web.

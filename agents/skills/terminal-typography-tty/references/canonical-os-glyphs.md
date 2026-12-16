@@ -1,10 +1,8 @@
-# 🗺️ Matriz Canônica de Glifos de Sistemas & Terminal
+# Matriz Canônica de Glifos de Sistemas & Terminal
 
 Esta referência estabelece a tabela oficial de correspondência entre sistemas operacionais, distribuições, elementos de controle de versão (VCS) e seus glifos vetoriais canônicos no ecossistema soberano.
 
----
-
-## 🏛️ Sistemas Operacionais & Núcleos
+## Sistemas Operacionais & Núcleos
 
 | Sistema / Família   | Glifo | Nome Nerd Fonts           | Codepoint | Família Primária | Fallback ASCII  |
 | :------------------ | :---: | :------------------------ | :-------- | :--------------- | :-------------- |
@@ -24,9 +22,7 @@ Esta referência estabelece a tabela oficial de correspondência entre sistemas 
 | **Windows / MSYS2** | ` `  | `nf-custom-windows`       | `U+E62A`  | Custom PUA       | `[WIN]`         |
 | **UNIX Genérico**   | ` `  | `nf-md-server_network`    | `U+E8CC`  | Material Design  | `[UNIX]`        |
 
----
-
-## 🐧 Distribuições Linux
+## Distribuições Linux
 
 | Distribuição       | Glifo | Nome Nerd Fonts         | Codepoint | Família Primária | Fallback ASCII |
 | :----------------- | :---: | :---------------------- | :-------- | :--------------- | :------------- |
@@ -42,9 +38,7 @@ Esta referência estabelece a tabela oficial de correspondência entre sistemas 
 | **Ubuntu**         | ` `  | `nf-linux-ubuntu`       | `U+F31B`  | Font Logos       | `[UBUNTU]`     |
 | **Void Linux**     | ` `  | `nf-linux-void`         | `U+F32E`  | Font Logos       | `[VOID]`       |
 
----
-
-## 🌿 VCS & Estado do Shell
+## VCS & Estado do Shell
 
 | Elemento Semântico    | Glifo | Nome Nerd Fonts     | Codepoint | Finalidade                           |
 | :-------------------- | :---: | :------------------ | :-------- | :----------------------------------- |

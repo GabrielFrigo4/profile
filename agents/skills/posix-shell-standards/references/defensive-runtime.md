@@ -1,10 +1,8 @@
-# 🛡️ Práticas Defensivas de Tempo de Execução
+# Práticas Defensivas de Tempo de Execução
 
 Scripts de shell corporativos e de automação de infraestrutura devem operar com garantias antifrágeis e tolerância a falhas.
 
----
-
-## 🔒 Quoting Rigoroso sem Chaves Supérfluas
+## Quoting Rigoroso sem Chaves Supérfluas
 
 1. **Proteção Contra Word-Splitting e Globbing:** Sempre envolva variáveis em aspas duplas (`rm -f "$target_file"`, evitando `rm -f $target_file`):
     ```sh
@@ -14,9 +12,7 @@ Scripts de shell corporativos e de automação de infraestrutura devem operar co
     - Use chaves apenas quando concatenar caracteres adjacentes: `"${prefix}_suffix"`.
     - Use chaves para operadores POSIX: `"${path:-/tmp}"`, `"${filename%.*sh}"`, `"${#string}"`.
 
----
-
-## 🛑 Gestão Segura de Sinais e Limpeza com `trap`
+## Gestão Segura de Sinais e Limpeza com `trap`
 
 Arquivos temporários e recursos alocados devem ser limpos incondicionalmente em caso de término normal ou interrupção (`SIGINT`, `SIGTERM`):
 
@@ -32,9 +28,7 @@ cleanup() {
 trap cleanup EXIT INT TERM HUP
 ```
 
----
-
-## 🌊 Subshells em Pipelines
+## Subshells em Pipelines
 
 No padrão POSIX, cada estágio de um pipeline (`cmd1 | cmd2`) executa em um subshell separado. Variáveis modificadas dentro de loops no pipe (`cat data.txt | while ...`) perdem seu valor fora dele (`count` volta `0`). Utilize redirecionamento direto de entrada:
 
@@ -46,9 +40,7 @@ done < data.txt
 echo "Total: $count"
 ```
 
----
-
-## 📁 Redirecionamentos Citados
+## Redirecionamentos Citados
 
 Sempre envolva destinos de redirecionamento em aspas para consistência sintática:
 

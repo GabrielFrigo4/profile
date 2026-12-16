@@ -1,8 +1,6 @@
-# 📋 Templates de Spawn, Delegação & Relatório
+# Templates de Spawn, Delegação & Relatório
 
 > Contratos estruturados para instanciação de subagentes com herança dinâmica e fechamento rastreável.
-
----
 
 ## 1. Definição e Invocação de Subagente
 
@@ -32,8 +30,6 @@
 }
 ```
 
----
-
 ## 2. Payload de Delegação (Master -> Worker)
 
 ```markdown
@@ -55,8 +51,6 @@
     - [Critério 2: linters e verificadores estáticos sem avisos]
 - **Formato de Retorno:** Responda usando o Template de Relatório de Entrega.
 ```
-
----
 
 ## 3. Relatório de Entrega (Worker -> Master)
 

@@ -1,8 +1,6 @@
-# 🏛️ Governance Lifecycle & Scaffold Reference
+# Governance Lifecycle & Scaffold Reference
 
 > Padrões estruturais de diretórios, Makefile POSIX portátil e ciclo de inicialização de repositórios.
-
----
 
 ## 1. Estrutura Canônica de Repositório
 
@@ -28,8 +26,6 @@
 └── .github/workflows/
 ```
 
----
-
 ## 2. Perfis de Stack Suportados
 
 | Perfil        | Stack Principal | Convenções Base                                              |
@@ -40,8 +36,6 @@
 | `go-binary`   | Go              | Binário único estático, embed de assets, SQLite WAL          |
 | `python-pure` | Python          | Stdlib ou dependências mínimas, `pyproject.toml`, type hints |
 | `latex-doc`   | LaTeX / TeX     | Compilação isolada `-outdir=build`, Makefile POSIX limpo     |
-
----
 
 ## 3. Makefile Base Portátil (`bmake` & `gmake`)
 
@@ -92,8 +86,6 @@ format:
 clean:
 	rm -rf bin/
 ```
-
----
 
 ## 4. Inicialização & Validação Pós-Scaffold
 

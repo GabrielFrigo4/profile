@@ -1,8 +1,6 @@
-# 🏗️ Makefile POSIX & `.gitignore` Canônico para LaTeX
+# Makefile POSIX & `.gitignore` Canônico para LaTeX
 
-> Receita de build isolado em `build/` compatível com `bmake`/`gmake` e blindagem de artefatos temporários no controle de versão.
-
----
+> Receita de build isolado em `build/` compatível com `bmake`/`gmake` e isolamento de artefatos temporários no controle de versão.
 
 ## 1. Makefile Silencioso (`latexmk` com Fallback)
 
@@ -46,8 +44,6 @@ distclean: clean
 	printf "%s\n" "🗑️  Removendo diretório $(OUTDIR)/..."
 	rm -rf $(OUTDIR)
 ```
-
----
 
 ## 2. `.gitignore` para Projetos TeX
 

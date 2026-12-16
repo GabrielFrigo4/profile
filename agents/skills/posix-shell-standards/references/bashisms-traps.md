@@ -1,10 +1,8 @@
-# 🪤 Armadilhas de Bashismos & Portabilidade Estrita
+# Armadilhas de Bashismos & Portabilidade Estrita
 
-Extensões exclusivas do GNU Bash falham sob shells POSIX como FreeBSD `sh` ou OpenBSD `/bin/ksh`. A matriz de shells suportada no ecossistema abrange: `zsh`, `bash`, FreeBSD `sh` e OpenBSD `ksh`. Shells ultra-restritos de recuperação (Debian `dash`, NetBSD `sh`) estão fora de escopo. Abaixo estão as incompatibilidades comuns e seus equivalentes POSIX portáteis:
+Extensões exclusivas do GNU Bash falham sob shells POSIX como FreeBSD `sh` ou OpenBSD `/bin/ksh`. Scripts portáveis `sh` (sem `local`) devem operar em `dash`, FreeBSD `sh`, NetBSD `sh` e illumos `ksh93`; já o runtime interativo (Classe Ouro: `zsh`, `bash`, FreeBSD `sh` e OpenBSD `ksh`) aceita `local` em funções. Abaixo estão as incompatibilidades comuns e seus equivalentes POSIX portáteis:
 
----
-
-## 📊 Matriz Comparativa: Bashismo vs POSIX Canônico
+## Matriz Comparativa: Bashismo vs POSIX Canônico
 
 | Recurso / Sintaxe          | Incompatibilidade (`bash`)        | Padrão POSIX Recomendado (`sh`)       |
 | :------------------------- | :-------------------------------- | :------------------------------------ |
@@ -23,9 +21,7 @@ Extensões exclusivas do GNU Bash falham sob shells POSIX como FreeBSD `sh` ou O
 | **Leitura Silenciosa**     | `read -s -p "Prompt: " pass`      | `stty -echo; read -r pass; stty echo` |
 | **Incremento Aritmético**  | `((count++))` ou `let count++`    | `count=$((count + 1))`                |
 
----
-
-## 🔍 Exemplos Práticos de Refatoração
+## Exemplos Práticos de Refatoração
 
 ### 1. Testes e Avaliações Lógicas
 

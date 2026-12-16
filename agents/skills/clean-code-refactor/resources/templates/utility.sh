@@ -4,35 +4,33 @@
 # ----------------------------------------------------------------
 set -eu
 
-_has_tty_color() {
-	[ -t 1 ] && [ "${TERM:-dumb}" != "dumb" ]
-}
+_ESC=""
+if [ "${TERM:-dumb}" != "dumb" ] && { [ -t 1 ] || [ -t 2 ]; }; then
+	_ESC="$(awk 'BEGIN { printf "%c", 27 }')"
+fi
 
 _log_step() {
-	if _has_tty_color; then
-		echo -n $'\e[1;36m==>\e[0m '
+	if [ -n "${_ESC}" ] && [ -t 1 ]; then
+		printf '%s[1;36m==>%s[0m %s\n' "${_ESC}" "${_ESC}" "$*"
 	else
-		echo -n "==> "
+		printf '==> %s\n' "$*"
 	fi
-	echo "$*"
 }
 
 _log_ok() {
-	if _has_tty_color; then
-		echo -n $'\e[1;32m  OK\e[0m '
+	if [ -n "${_ESC}" ] && [ -t 1 ]; then
+		printf '%s[1;32m  OK%s[0m %s\n' "${_ESC}" "${_ESC}" "$*"
 	else
-		echo -n "  OK "
+		printf '  OK %s\n' "$*"
 	fi
-	echo "$*"
 }
 
 _log_err() {
-	if _has_tty_color; then
-		echo -n $'\e[1;31m  ERRO\e[0m ' >&2
+	if [ -n "${_ESC}" ] && [ -t 2 ]; then
+		printf '%s[1;31m  ERRO%s[0m %s\n' "${_ESC}" "${_ESC}" "$*" >&2
 	else
-		echo -n "  ERRO " >&2
+		printf '  ERRO %s\n' "$*" >&2
 	fi
-	echo "$*" >&2
 }
 
 _log_step "Verificando dependências do sistema..."

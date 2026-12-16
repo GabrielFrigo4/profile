@@ -1,8 +1,6 @@
-# 🧵 Concorrência & Threads em C Moderno (Pthreads & Atomics)
+# Concorrência & Threads em C Moderno (Pthreads & Atomics)
 
 Este documento estabelece as diretrizes de concorrência defensiva, sincronização livre de deadlocks e operações atômicas em C23.
-
----
 
 ## 1. Mutexes com Detecção de Erros (`PTHREAD_MUTEX_ERRORCHECK`)
 
@@ -22,8 +20,6 @@ Mutexes padrão (`PTHREAD_MUTEX_NORMAL`) causam undefined behavior ou deadlocks 
     return res;
 }
 ```
-
----
 
 ## 2. Aritmética e Flags Atômicas: `<stdatomic.h>`
 
@@ -47,8 +43,6 @@ bool check_shutdown(const ServerMetrics *m) {
     return atomic_load_explicit(&m->is_shutdown, memory_order_acquire);
 }
 ```
-
----
 
 ## 3. Diretrizes de Prevenção de Deadlock
 

@@ -1,10 +1,8 @@
-# 🎨 Design & Arquitetura de READMEs Institucionais
+# Design & Arquitetura de READMEs Institucionais
 
 O `README.md` raiz de um repositório é seu cartão de visitas e sua especificação executiva. Ele deve sintetizar propósito, status operacional, arquitetura e instruções em menos de 10 segundos de leitura.
 
----
-
-## 💎 Engenharia de Badges (Shields.io + Simple Icons)
+## Engenharia de Badges (Shields.io + Simple Icons)
 
 Badges comunicam metadados instantaneamente (CI, plataformas, linters, licença). O padrão canônico utiliza **logos vetoriais em SVG puro** via API do Shields.io:
 
@@ -22,9 +20,7 @@ Badges comunicam metadados instantaneamente (CI, plataformas, linters, licença)
 ![OpenBSD](https://img.shields.io/badge/OpenBSD-Supported-yellow?logo=openbsd&logoColor=white)
 ```
 
----
-
-## 🧩 Slugs Canônicos & Associações Inteligentes
+## Slugs Canônicos & Associações Inteligentes
 
 Quando uma tecnologia não possuir slug direto no Simple Icons, aplique associações simétricas:
 
@@ -36,9 +32,7 @@ Quando uma tecnologia não possuir slug direto no Simple Icons, aplique associa�
 | **OpenBSD `/bin/ksh`** |     `openbsd`     | Identifica que o alvo `ksh` é o interpretador do OpenBSD       |
 | **Fish Shell**         |    `fishshell`    | Peixe estilizado oficial do interpretador                      |
 
----
-
-## 🏛️ Estrutura Canônica de Hero Section
+## Estrutura Canônica de Hero Section
 
 ```markdown
 # 🏛️ Nome do Projeto

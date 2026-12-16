@@ -1,8 +1,6 @@
-# 🌳 Game of Trees (Got) & Sincronização Resiliente
+# Game of Trees (Got) & Sincronização Resiliente
 
 > Interoperabilidade prática sobre repositórios `.git`, normalização de finais de linha e sincronização POSIX em 4 fases.
-
----
 
 ## 1. Fluxo Diário com `got` e `tog`
 
@@ -24,8 +22,6 @@ tog blame arquivo.c
 tog tree
 ```
 
----
-
 ## 2. Normalização `.gitattributes`
 
 ```gitattributes
@@ -36,8 +32,6 @@ Makefile text eol=lf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
 ```
-
----
 
 ## 3. Sincronização Resiliente em 4 Fases (POSIX `sh`)
 
@@ -83,8 +77,6 @@ if [ "${_pull_ok}" -eq 1 ]; then
 	fi
 fi
 ```
-
----
 
 ## 4. Referências Oficiais
 

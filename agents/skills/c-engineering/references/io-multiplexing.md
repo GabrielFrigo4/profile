@@ -1,8 +1,6 @@
-# ⚡ Multiplexação de I/O & Event Loops em C (kqueue / epoll / poll)
+# Multiplexação de I/O & Event Loops em C (kqueue / epoll / poll)
 
 Este documento orienta a implementação de loops de eventos de altíssima performance e baixa latência em C Moderno, cobrindo as interfaces nativas dos kernels BSD e Linux.
-
----
 
 ## 1. `kqueue(2)` — O Padrão Canônico no FreeBSD, macOS e OpenBSD
 
@@ -41,8 +39,6 @@ void event_loop(int kq) {
 #endif
 ```
 
----
-
 ## 2. `poll(2)` — O Baseline Portátil POSIX.1-2024
 
 Para ferramentas de linha de comando ou utilitários que devem compilar de forma 100% agnóstica sem `#ifdef` de kernel:
@@ -65,8 +61,6 @@ Para ferramentas de linha de comando ou utilitários que devem compilar de forma
     }
 }
 ```
-
----
 
 ## 3. Diretrizes de Performance para Event Loops em C
 

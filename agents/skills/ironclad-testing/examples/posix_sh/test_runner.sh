@@ -43,7 +43,8 @@ test_directory_parsing() {
 	_weird_path="${_temp_dir}/pasta com espacos"
 	mkdir -p "${_weird_path}"
 
-	assert_eq "1" "$([ -d "${_weird_path}" ] && echo 1 || echo 0)" "Diretório complexo criado"
+	if [ -d "${_weird_path}" ]; then _dir_ok="1"; else _dir_ok="0"; fi
+	assert_eq "1" "${_dir_ok}" "Diretório complexo criado"
 	assert_fails "ls '${_temp_dir}/inexistente'" "Arquivo inexistente deve retornar erro"
 }
 

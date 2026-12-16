@@ -1,15 +1,13 @@
 ---
 name: c-engineering
-description: Runbook cognitivo definitivo para engenharia de software em C Moderno (C23) e programação de sistemas POSIX.1-2024 / FreeBSD / Linux, cobrindo segurança de tipos, aritmética imune a overflow (<stdckdint.h>), atributos [[nodiscard]], sanitizers, multiplexação de I/O (kqueue/poll), descritores defensivos, IPC e pthreads.
+description: "ATIVE para escrever, refatorar ou auditar código em C moderno (C23) e programação de sistemas POSIX.1-2024 com segurança de tipos, stdckdint.h, sanitizers, kqueue/poll, IPC e pthreads; para C++, use cpp-engineering."
 ---
 
-# ⚙️ Engenharia de Software em C Moderno (C23) & Sistemas POSIX
+# Engenharia de Software em C Moderno (C23) & Sistemas POSIX
 
 Esta habilidade orienta o desenvolvedor e o agente de IA na concepção, escrita, refatoração e auditoria de código em **C Contemporâneo (C23 - ISO/IEC 9899:2024)** integrado à programação de sistemas **POSIX.1-2024 / FreeBSD / Linux**.
 
----
-
-## 🏛️ Manifesto: C Moderno Não É C Legado
+## Manifesto: C Moderno Não É C Legado
 
 Durante décadas, o C foi associado a práticas inseguras herdadas do C89/C99: macros opacas, casts inseguros, ausência de aritmética verificada e tratamento ingênuo de erros. O **C Moderno (C23)** redefine a linguagem trazendo garantias estáticas de compilação, tipos seguros e controle determinístico:
 
@@ -33,9 +31,7 @@ flowchart TD
     POSIX ==> BIN
 ```
 
----
-
-## 🗂️ Matriz Simétrica de Referências (Tier 2 Extended)
+## Matriz Simétrica de Referências (Tier 2 Extended)
 
 Para consultar especificações detalhadas, implementações de referência e snippets de baixo nível, acerte o subdomínio correspondente:
 
@@ -46,9 +42,7 @@ Para consultar especificações detalhadas, implementações de referência e sn
 | **Multiplexação de I/O**        | [`references/io-multiplexing.md`](references/io-multiplexing.md) | Loops de eventos de alta performance com `kqueue(2)` no FreeBSD/macOS, `epoll(7)` no Linux e `poll(2)` portátil.   |
 | **Concorrência & Threads**      | [`references/concurrency.md`](references/concurrency.md)         | Pthreads defensivo com `PTHREAD_MUTEX_ERRORCHECK`, atômicos padronizados `<stdatomic.h>` e prevenção de deadlocks. |
 
----
-
-## 🔨 Flags Canônicas de Compilação & Sanitizers
+## Flags Canônicas de Compilação & Sanitizers
 
 Todo projeto em C Moderno deve compilar sem avisos com compiladores conformes a C23 (Clang ou GCC modernos):
 
@@ -66,9 +60,7 @@ CFLAGS   += -std=c23 \
 DEBUG_FLAGS = -g3 -O0 -fsanitize=address,undefined -fno-omit-frame-pointer
 ```
 
----
-
-## 📚 Obras de Referência Canônicas
+## Obras de Referência Canônicas
 
 1. **Modern C (2nd Edition - C23)** — _Jens Gustedt_ (2024, Manning).
 2. **Advanced Programming in the UNIX Environment (APUE)** — _W. Richard Stevens & Stephen A. Rago_ (3ª ed., Addison-Wesley).

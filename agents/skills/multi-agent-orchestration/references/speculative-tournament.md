@@ -1,8 +1,6 @@
-# 🏆 Torneio Especulativo N-Versões em Worktrees
+# Torneio Especulativo N-Versões em Worktrees
 
 > Exploração paralela de alternativas algorítmicas divergentes com seleção estritamente baseada em benchmarks determinísticos.
-
----
 
 ## 1. Arquitetura em Worktrees Isoladas
 
@@ -15,8 +13,6 @@ git worktree add -b "exp/cand-2" ".worktrees/cand-2"
 
 - Cada Worker (`Model: 'inherit'`) escreve exclusivamente em sua própria worktree e implementa rigorosamente a mesma assinatura pública de entrada e saída.
 - Competidores não consultam o código uns dos outros durante a execução.
-
----
 
 ## 2. Julgamento Empírico & Teardown
 
@@ -32,8 +28,6 @@ Integre apenas a branch vencedora e remova todas as worktrees e branches descart
 git worktree remove --force ".worktrees/cand-1"
 git branch -D "exp/cand-1"
 ```
-
----
 
 ## 3. Template de Torneio Especulativo
 

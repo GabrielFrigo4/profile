@@ -1,46 +1,44 @@
 ---
 name: posix-shell-standards
-description: Manual cognitivo e validador de padrões de shell POSIX, baseline FreeBSD sh, taxonomia de emissão (echo vs echo -n $'\e...' vs printf), quoting rigoroso e programação defensiva.
+description: "ATIVE para escrever, revisar ou portar scripts em shell POSIX (sh portável e shells interativos) e Makefiles universais (.POSIX: .SILENT:) compatíveis com bmake, gmake, pdpmake e BusyBox, evitando bashismos e escapes octais."
 ---
 
-# 🐚 Padrões de Shell POSIX & Portabilidade Rigorosa
+# Padrões de Shell POSIX e Makefiles Universais
 
-Esta habilidade orienta a escrita, revisão e refatoração de scripts de shell no ecossistema soberano, garantindo código portátil, limpo, defensivo e aderente ao **Tier 2 (Extended)** sob as duas classes de shells: **Classe Ouro POSIX/BSD** (**`zsh`**, **`bash`**, **FreeBSD `sh`**, **OpenBSD `ksh`** — usando `local` dentro de funções para evitar vazamento de escopo) e **Classe Alternativa** (`fish`, `nushell`, `pwsh`, `cmd`+Clink). Interpretadores ultra-restritos (`dash`, NetBSD `sh`, illumos `ksh93`) estão fora de escopo.
+Diretrizes para escrita, revisão e refatoração de scripts POSIX e Makefiles portáteis entre `bmake`, `gmake`, `pdpmake` e BusyBox. Regras gerais de tom, escapes e réguas 64/32 vivem em `rules/tone-and-economy.md` e `.agents/rules/clean-code.md`.
 
----
+## Separação de Escopo: Script Portável vs. Shell Interativo
 
-## 🧭 Pilares de Portabilidade & Engenharia UNIX
+- **Scripts portáveis (`sh`):** em `Setup`, hooks, CI e utilitários multi-SO, use `#!/usr/bin/env sh`, `set -eu`, `printf` para formatação ou escapes e **sem `local`** (compatível com `dash`, FreeBSD `sh`, NetBSD `sh` e illumos `ksh93`).
+- **Shells interativos (Classe Ouro):** `zsh`, `bash`, FreeBSD `sh` e OpenBSD `/bin/ksh` aceitam `local` dentro de funções interativas para evitar vazamento de escopo.
+- **Shells alternativos (paridade):** `fish`, `nushell`, `pwsh` e CMD+Clink (+ `aweshell`).
 
-1. **Baseline FreeBSD `sh`:** O shell nativo do FreeBSD é o piso universal de compatibilidade. Shebang obrigatório: `#!/usr/bin/env sh`.
-2. **Taxonomia Estrita de Emissão:** `echo "$msg"` para texto simples; `echo -n` para fluxos sem quebra e sequências de escape ANSI; `printf` reservado estritamente para formatação de tabelas e padding posicional.
-3. **Escapes ANSI & Banimento de Octal:** Não use notação octal (`\033`, `\001`) para escapes ou bytes de controle. Use escapes hexadecimais (`\x1b`, `\x01`) ou `$'\e...'`. Octais são admitidos exclusivamente em permissões POSIX (`chmod 0755`, `0644`, `0700`, `0600`).
-4. **Quoting Defensivo & Zero Chaves Supérfluas:** Empregar `"$var"` sem chaves desnecessárias. Reservar `"${var}"` unicamente para concatenações contíguas (`"${prefix}_suffix"`) ou expansões de parâmetros POSIX (`"${var:-default}"`).
-5. **Comentários Estruturais em 3 Camadas:** Headers com 64 hífens nas linhas 2-4 (`# ----------------------------------------------------------------`), seções principais (`### ================================`) e subseções (`### --------------------------------`) com réguas de 32 colunas e títulos estritamente em MAIÚSCULO (sem parênteses ou colchetes), e zero comentários narrativos inline.
-6. **Resolução Antifrágil de Aplicativos:** Descoberta em cascata resiliente de binários e ferramentas de sistema: `Binário Nativo` $\rightarrow$ `Flatpak` $\rightarrow$ `Snap` $\rightarrow$ `AppImage` $\rightarrow$ `/opt` $\rightarrow$ `Compat Layer (Linuxulator/Bhyve/macOS/MSYS2)`.
+## Pilares de Portabilidade
 
----
+1. **Shebang e modo defensivo:** inicie scripts com `#!/usr/bin/env sh` e `set -eu` (exceto bibliotecas internas `0644` carregadas via `.` ou interpretador explícito).
+2. **Emissão limpa:** em scripts portáveis, use `printf` para texto sem quebra, entradas arbitrárias e escapes (evitando `echo -n`); em contextos interativos Classe Ouro, `echo "$msg"` serve para texto simples sem hífen inicial.
+3. **Escapes ANSI sem octal:** use `$'\e'` ou `\x1b` onde suportado (e `awk 'BEGIN { printf "%c", 27 }'` em `sh` universal incluindo `dash` e OpenBSD `ksh`). Reserve notação octal para permissões POSIX (`0755`, `0644`, `0700`, `0600`, `umask 022`).
+4. **Quoting rigoroso:** proteja variáveis (`"$var"`) e redirecionamentos (`> "/dev/null" 2>&1`). Use `"${var}"` em concatenações contíguas (`"${prefix}_suffix"`) ou expansões de parâmetros (`"${var:-default}"`).
+5. **Elevação segura:** verifique `doas` apenas quando `doas.conf` existir (`/etc/doas.conf`, `/usr/local/etc/doas.conf` ou `/usr/pkg/etc/doas.conf`); caso contrário, use `sudo`.
+6. **Resolução em cascata de aplicativos:** `Binário Nativo` → `Flatpak` → `Snap` → `AppImage` → `/opt` → `Compat Layer (Linuxulator/Bhyve/macOS/MSYS2)`.
+7. **Makefiles silenciosos:** cabeçalho `.POSIX:`, `.SILENT:`, `MAKEFLAGS += --no-print-directory -s`, subshell `(cd subdir && $(MAKE) target)` (sem `-C`) e `!=` em vez de `$(shell ...)`.
 
-## 📚 Módulos Especializados da Subpasta references/
+## Módulos de Referência (`references/`)
 
-Consulte as regras detalhadas e especificações técnicas nos subarquivos:
+| Objetivo                                                                                | Módulo                                                                 |
+| :-------------------------------------------------------------------------------------- | :--------------------------------------------------------------------- |
+| Bashismos vs. equivalentes POSIX (`[[ ]]`, arrays, `source`, `&>`, herestring)          | [`references/bashisms-traps.md`](references/bashisms-traps.md)         |
+| Sequências ANSI, `printf` no FreeBSD `sh`, OpenBSD `ksh` (`\x01`) e emissão             | [`references/ansi-sequences.md`](references/ansi-sequences.md)         |
+| Traps, `mktemp`, sanitização de caminhos, subshells em pipelines e `command -v`         | [`references/defensive-runtime.md`](references/defensive-runtime.md)   |
+| Makefiles POSIX completos (`.POSIX:`, `.SILENT:`, `!=`, `?=`, validação `make`/`bmake`) | [`references/makefile-standards.md`](references/makefile-standards.md) |
 
-- **[bashisms-traps.md](references/bashisms-traps.md):** Catálogo de armadilhas não-portáteis (`[[ ]]` vs `[ ]`, arrays vs parâmetros posicionais, `source` vs `.`, `&>` vs `> ... 2>&1`, substituição de processo).
-- **[ansi-sequences.md](references/ansi-sequences.md):** Engenharia de sequências ANSI e escapes, supressão de `printf` supérfluo, peculiaridades de prompt no OpenBSD `ksh` (`\x01`) e diretrizes de terminal TTY.
-- **[defensive-runtime.md](references/defensive-runtime.md):** Práticas de tempo de execução (traps de saída, arquivos temporários com `mktemp`, sanitização de caminhos, subshells em pipelines e verificação via `command -v`).
+## Ordem Canônica em Benchmarks e Testes Interativos
 
----
+1. **`zsh`** (ergonomia interativa e autocompletion).
+2. **`bash`** (compatibilidade ampla).
+3. **`sh`** (FreeBSD `sh`) ou **`ksh`** (OpenBSD `/bin/ksh`).
 
-## 👑 Hierarquia Canônica de Shells
-
-Em documentações, benchmarks, Makefiles e testes interativos, respeite sempre a ordem canônica:
-
-1. **`zsh`** (ergonomia máxima de terminal e autocompletion interativo)
-2. **`bash`** (padrão de compatibilidade e ecossistemas corporativos)
-3. **`sh`** (FreeBSD `sh` base) ou **`ksh`** (OpenBSD `/bin/ksh` base)
-
----
-
-## 🔗 Referências Oficiais
+## Referências Oficiais
 
 - [POSIX.1-2024 Shell Command Language (IEEE 1003.1)](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/sh.html)
 - [FreeBSD sh(1) Manual Page](https://man.freebsd.org/sh)

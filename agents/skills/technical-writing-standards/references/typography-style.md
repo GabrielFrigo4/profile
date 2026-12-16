@@ -1,10 +1,8 @@
-# 🔤 Tipografia, Semântica e Acessibilidade em Markdown
+# Tipografia, Semântica e Acessibilidade em Markdown
 
 Documentos técnicos devem ser visualmente limpos, confortáveis para longas leituras e livres de ambiguidades para parsers e leitores de tela.
 
----
-
-## 💻 Identificadores Canônicos de Blocos de Código
+## Identificadores Canônicos de Blocos de Código
 
 - **Padrão Universal `sh`:** Todo bloco de comandos de terminal, clonagem git, chamadas de build (`make`) e comandos de pacotes (`pkg`, `apt`) deve usar `sh`:
     ````markdown
@@ -16,9 +14,7 @@ Documentos técnicos devem ser visualmente limpos, confortáveis para longas lei
 - **Proibições:** Nunca use `shell`, `console`, `terminal` ou `prompt`.
 - **Identificadores Específicos:** Use `zsh`, `bash`, `fish`, `pwsh`, `nu`, `lua`, `elisp`, `toml`, `json`, `yaml`, `make` exclusivamente quando o código exigir a sintaxe ou interpretador daquela linguagem específica.
 
----
-
-## 📊 Alinhamento de Tabelas Markdown
+## Alinhamento de Tabelas Markdown
 
 - `:---` (Alinhamento à esquerda): Descrições, textos explicativos, nomes de ferramentas e caminhos de arquivo.
 - `:---:` (Alinhamento central): Status, emojis, flags booleanas, versões curtas e ícones.
@@ -31,9 +27,7 @@ Documentos técnicos devem ser visualmente limpos, confortáveis para longas lei
 | Sync       |   ✅   |     45ms |
 ```
 
----
-
-## 🚨 Admonitions Semânticas do GitHub Flavored Markdown (GFM)
+## Admonitions Semânticas do GitHub Flavored Markdown (GFM)
 
 Use as caixas de alerta padrão do GitHub:
 
@@ -45,9 +39,7 @@ Use as caixas de alerta padrão do GitHub:
 
 Evite colocar múltiplos alertas de forma consecutiva sem parágrafos intermediários.
 
----
-
-## 🛡️ Proteção de Links e Acessibilidade
+## Proteção de Links e Acessibilidade
 
 1. **URLs com Parênteses:** Sempre envolva a URL em colchetes angulares `<...>` caso o link possua parênteses:
     ```markdown

@@ -1,10 +1,8 @@
-# 📐 Geometria de Prompt, Delimitadores de Largura Zero & `wcwidth`
+# Geometria de Prompt, Delimitadores de Largura Zero & `wcwidth`
 
 Este documento aborda os fundamentos de cálculo métrico de colunas de terminal, a mecânica de editores de linha de comando (`readline` e `ZLE`) e a aplicação correta de delimitadores de largura zero para prevenir bugs de quebra de linha fantasma (_ghost line wrap_) e desvio de cursor.
 
----
-
-## 🔍 O Problema Fundamental da Posição do Cursor
+## O Problema Fundamental da Posição do Cursor
 
 Um emulador de terminal opera como uma matriz bidimensional de células (linhas × colunas). Quando o usuário digita comandos interativos:
 
@@ -17,9 +15,7 @@ Um emulador de terminal opera como uma matriz bidimensional de células (linhas 
 
 Se o shell acreditar que o prompt tem 40 colunas, mas ele ocupa fisicamente apenas 20 colunas na tela (porque 20 caracteres eram sequências de escape ANSI de cor invisíveis), **o cursor quebrará a linha prematuramente**, 20 colunas antes da borda direita da janela.
 
----
-
-## 🛑 Delimitadores de Largura Zero por Shell
+## Delimitadores de Largura Zero por Shell
 
 Para evitar que códigos de controle ANSI sejam contabilizados na largura do prompt, cada shell fornece um mecanismo formal de marcação:
 
@@ -55,13 +51,11 @@ PROMPT="%{\x1b[1;34m%}[   Linux ]%{\x1b[0m%}─[ %~ ] %# "
 - O interpretador padrão `sh` POSIX não implementa biblioteca complexa de edição de linha multilinha como `readline`.
 - Em scripts utilitários e shells básicos de recuperação, mantenha o prompt minimalista, estático e com escape direto sem sobrecarregar com lógicas dependentes de buffer.
 
----
-
-## 📊 Display Width (`wcwidth`) vs. Contagem de Bytes
+## Display Width (`wcwidth`) vs. Contagem de Bytes
 
 Em arquiteturas modernas com UTF-8:
 
-1. **Bytes $\neq$ Caracteres $\neq$ Colunas de Tela:**
+1. **Bytes ≠ Caracteres ≠ Colunas de Tela:**
     - O caractere ASCII `'A'` = 1 byte = 1 caractere = 1 coluna visual.
     - O glifo Tux `''` (`U+F31A`):
         - **Tamanho em Bytes (UTF-8):** 3 bytes (`0xEF 0x8C 0x9A`).
@@ -70,9 +64,7 @@ Em arquiteturas modernas com UTF-8:
 2. **Anti-Padrão:**
    Utilizar `${#string}` ou `expr length` para calcular o tamanho de um prompt contendo glifos multibyte gera contagens infladas em ambientes onde a expansão opera sobre bytes em vez de pontos de código.
 
----
-
-## 🔤 A Regra do Espaço de Respiro (Trailing Space)
+## A Regra do Espaço de Respiro (Trailing Space)
 
 Em fontes monoespaçadas com patch Nerd Fonts:
 

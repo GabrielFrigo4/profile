@@ -1,18 +1,14 @@
-# 🖥️ Tipografia em Consoles Virtuais TTY & Cursor Estático
+# Tipografia em Consoles Virtuais TTY & Cursor Estático
 
 Este documento técnico detalha os fundamentos da arquitetura de consoles virtuais de texto (**Linux VT** e **FreeBSD `vt(4)`**), a mecânica de fontes bitmap PSF/FNT de 256 vs 512 glifos, o bug histórico de deslocamento de atributos no kernel Linux e a parametrização matemática para cursor estático em bloco sólido imune a distorções cromáticas.
 
----
-
-## 🏛️ Consoles Virtuais vs Emuladores Gráficos PTY
+## Consoles Virtuais vs Emuladores Gráficos PTY
 
 Emuladores de terminal gráficos modernos (como Alacritty, Kitty, Foot e WezTerm) operam sobre pseudo-terminais (PTY) e renderizam glifos vetoriais através de shaders OpenGL/Vulkan com suporte pleno a 24-bit TrueColor, fontes OpenType/TrueType e Nerd Fonts completas.
 
 Em contrapartida, os consoles virtuais nativos do kernel (`/dev/tty[1-6]` no Linux com driver VT/fbcon, ou `ttyv0` a `ttyv7` no FreeBSD sob `vt(4)`) são drivers de framebuffer de baixo nível operando diretamente no hardware de vídeo com tabelas de glifos em bitmap matricial.
 
----
-
-## 📐 Fontes Matriciais & A Arquitetura de 512 Glifos
+## Fontes Matriciais & A Arquitetura de 512 Glifos
 
 ### 1. Limitações de Resolução em Telas Modernas
 
@@ -31,9 +27,7 @@ Nos adaptadores de vídeo compatíveis com VGA e nos drivers de framebuffer:
 - **Modo 256 Glifos:** O mapa de caracteres armazena 256 glifos. O byte de atributo de cor utiliza 4 bits para o primeiro plano (_foreground_ - 16 cores) e 4 bits para o fundo (_background_ - 16 cores ou 8 cores + atributo blink).
 - **Modo 512 Glifos (Spleen 12x24):** Para exibir conjuntos completos de caracteres internacionais, caixas de desenho ANSI e símbolos Unicode, o console aloca 512 glifos. O kernel Linux ativa o bit de alta ordem `vc_hi_font_mask = 0x0100` (`drivers/tty/vt/vt.c`), "roubando" 1 bit do atributo de cor para selecionar a segunda página de caracteres.
 
----
-
-## 🐛 O Bug Histórico de Deslocamento de Cor no Linux VT
+## O Bug Histórico de Deslocamento de Cor no Linux VT
 
 ### 1. Reorganização dos Bits de Atributo
 
@@ -80,9 +74,7 @@ Quando o usuário emprega a sequência genérica de cursor de software (`112 = 1
 
 O kernel aciona as macros `CUR_ALWAYS_BG` e `CUR_INVERT_FG_BG`, aplicando a máscara defeituosa `0x7000`. Isso inverte o bit 12 (deixando o texto em intensidade alterada) e os bits 13 e 14 (azul + verde = ciano), enquanto o bit 15 (vermelho) permanece intocado. **Resultado visual: o cursor adquire um fundo ciano brilhante em vez de branco!**
 
----
-
-## 🎯 A Solução Matemática: Máscara XOR Exata (`0xee`)
+## A Solução Matemática: Máscara XOR Exata (`0xee`)
 
 Para obter um bloco de cursor sólido, estático e puramente branco com texto preto sobre ele, elimina-se o uso das macros automáticas quebradas do kernel, utilizando exclusivamente a máscara XOR de software.
 
@@ -92,12 +84,12 @@ A sequência `\e[?p1;p2;p3c` aceita três argumentos:
 
 - **`p1` (Flags de Tipo):**
     - Deve ser estritamente `16` (`CUR_SW`).
-    - **NÃO** incluir `32` (`CUR_ALWAYS_BG`) nem `64` (`CUR_INVERT_FG_BG`).
+    - **não** incluir `32` (`CUR_ALWAYS_BG`) nem `64` (`CUR_INVERT_FG_BG`).
 - **`p2` (Máscara XOR):**
     - Define quais bits de atributo devem ser invertidos na célula sob o cursor.
     - Bits a inverter:
-        - Fundo (bits 13 a 15): `0xe000` $\rightarrow$ no byte correspondente de cor: `0xe0` (`1110 0000b` = 224).
-        - Primeiro plano (bits 9 a 11): `0x0e00` $\rightarrow$ no byte de cor: `0x0e` (`0000 1110b` = 14).
+        - Fundo (bits 13 a 15): `0xe000` → no byte correspondente de cor: `0xe0` (`1110 0000b` = 224).
+        - Primeiro plano (bits 9 a 11): `0x0e00` → no byte de cor: `0x0e` (`0000 1110b` = 14).
         - Máscara combinada: `0xe0 | 0x0e = 0xee` (`1110 1110b` = **238** em decimal).
 - **`p3` (Máscara SET):**
     - Deve ser `0` (nenhum bit forçado estaticamente).
@@ -106,16 +98,15 @@ A sequência `\e[?p1;p2;p3c` aceita três argumentos:
 
 No kernel Linux, o macro `CUR_MAKE` empacota os parâmetros em um inteiro de 16 bits:
 
-$$\text{cur\_default} = \text{CUR\_MAKE}(p1, p2, p3) = (p1 \ \& \ \text{CUR\_SWMASK}) \mid (p2 \ll 8) \mid (p1 \ \& \ \text{CUR\_HWMASK})$$
+`cur_default = CUR_MAKE(p1, p2, p3) = (p1 & CUR_SWMASK) | (p2 << 8) | (p1 & CUR_HWMASK)`
 
-Com $p1 = 16$ (`0x10`), $p2 = 238$ (`0xee`) e $p3 = 0$:
-$$\text{cur\_default} = 0x0010 \mid (0xee \ll 8) = 0xee10 = 60944 \text{ (decimal)}$$
+Com `p1 = 16` (`0x10`), `p2 = 238` (`0xee`) e `p3 = 0`:
 
----
+`cur_default = 0x0010 | (0xee << 8) = 0xee10 = 60944` (decimal)
 
-## 🚀 Implementação nos Sistemas Operacionais
+## Implementação nos Sistemas Operacionais
 
-### 1. 🐧 Linux (Infraestrutura & Boot)
+### 1. Linux (Infraestrutura & Boot)
 
 #### A. Parâmetro de Kernel (GRUB / systemd-boot)
 
@@ -145,11 +136,9 @@ Injeção no topo de `/etc/issue` para garantir terminal limpo e decodificador U
 
 #### D. Sanitização UTF-8 (`\e%G`)
 
-Se um comando acidental despejar caracteres binários no terminal, o decodificador do console Linux pode desviar para ISO-8859-1 ou modo de gráficos de linha DEC. O comando `\e%G` (Select UTF-8) força o retorno imediato ao parser UTF-8 nativo.
+Se um comando acidental emitir caracteres binários no terminal, o decodificador do console Linux pode desviar para ISO-8859-1 ou modo de gráficos de linha DEC. O comando `\e%G` (Select UTF-8) força o retorno imediato ao parser UTF-8 nativo.
 
----
-
-### 2. 😈 FreeBSD (Driver `vt(4)` & Emulador `teken`)
+### 2. FreeBSD (Driver `vt(4)` & Emulador `teken`)
 
 No FreeBSD moderno, o antigo driver `syscons(4)` (`sc`, que operava em modo texto VGA restrito com `cons25`) foi substituído pelo **`vt(4)`** (Newcons), cujo núcleo de emulação terminal reside na biblioteca kernel **`teken`** (`sys/teken/`):
 
@@ -184,9 +173,7 @@ service syscons restart
 > [!NOTE]
 > No FreeBSD moderno com driver `vt(4)`, o cursor é **estático por arquitetura de kernel** (`sys/dev/vt/vt_core.c`). O utilitário legado `vidcontrol -c normal,noblink` pertencia ao antigo driver `sc(4)` e é obsoleto no `vt(4)` (gerando erro de ioctl). O driver `vt(4)` desenha um bloco invertido diretamente no framebuffer sem temporizador de pisque no kernel.
 
----
-
-## 🐚 O Contrato de Auto-Cura no Shell Interativo
+## O Contrato de Auto-Cura no Shell Interativo
 
 Emuladores de terminal ou editores de texto modais (Helix, Vim) utilizam a sequência DEC `\e[?1 q` (bloco piscante) ao entrar em modos de inserção ou navegação. Ao sair, se a aplicação for abortada ou não restaurar o terminal, o console permanece piscando.
 
@@ -206,9 +193,7 @@ if [ -t 1 ]; then
 fi
 ```
 
----
-
-## 📝 Integração com Editores Modais (Vim, NeoVim, Emacs & Helix)
+## Integração com Editores Modais (Vim, NeoVim, Emacs & Helix)
 
 Enquanto emuladores gráficos PTY suportam as sequências DECSCUSR (`\e[1 q` a `\e[6 q`), os consoles virtuais puros do Linux VT suportam **5 formatos nativos de hardware** via sequências privativas CSI (`\e[?2c` a `\e[?6c`).
 

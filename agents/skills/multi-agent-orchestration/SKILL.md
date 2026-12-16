@@ -1,43 +1,32 @@
 ---
 name: multi-agent-orchestration
-description: >-
-    Runbook para orquestração multi-agente Master-Worker agnóstica de modelo, com
-    herança dinâmica (Model: 'inherit'), pools limitados (2 a 8 workers), isolamento
-    de escopo, verificação adversarial, torneios especulativos e propagação de contratos ABI.
+description: "ATIVE para delegar tarefas em paralelo, coordenar subagentes Master-Worker com herança dinâmica de modelo, isolar escopos de arquivos, propagar contratos ABI ou conduzir verificação adversarial; não use para estruturar .agents/ de um repositório."
 ---
 
-# 🏛️ Orquestração Multi-Agente Master-Worker
+# Orquestração Multi-Agente Master-Worker
 
 Diretrizes operacionais para decomposição paralela com subagentes efêmeros, isolamento estrito de arquivos, herança dinâmica de modelo e validação independente de qualidade.
 
----
-
-## 👑 1. Papéis Arquiteturais & Profundidade
+## 1. Papéis Arquiteturais & Profundidade
 
 - **Master Orchestrator / Planner:** Decompõe o problema, emite contratos isolados, gerencia o pool de concorrência e sintetiza entregas.
 - **Specialist Sub-Agent / Execution Worker:** Executa uma tarefa atômica no escopo delimitado (`EnableSubagentTools: false`, profundidade máxima `1`).
 - **Adversarial Verifier / QA Agent:** Audita entregas contra critérios de aceite, casos de borda e regressões de forma independente.
 
----
-
-## ⚡ 2. Política de Modelos, Swarm & Polling
+## 2. Política de Modelos, Swarm & Polling
 
 - **Herança Dinâmica (`Model: 'inherit'`):** Declare explicitamente `"Model": "inherit"` nas chamadas de delegação (ou utilize tier rápido apenas se exposto dinamicamente pelo runtime). Não fixe nomes comerciais ou versões de modelos.
 - **Interdição de Mesh (`swarm`):** Não invoque ferramentas `swarm` por iniciativa própria; restrinja seu uso a pedidos literais por `"swarm"`.
 - **Proibição de Polling (`schedule`):** Não agende crons periódicos para monitorar subagentes; utilize conclusão reativa baseada em eventos.
 
----
-
-## 🚦 3. Pool de Concorrência & Isolamento de Escopo
+## 3. Pool de Concorrência & Isolamento de Escopo
 
 - **Limites do Pool:** `MIN_ACTIVE = 2`, `AVERAGE_ACTIVE = 4`, `MAX_ACTIVE = 8`. Planos maiores são particionados em lotes sequenciais com encerramento formal (`kill`) entre lotes.
 - **Zero Colisão de Escrita:** Dois Workers ativos nunca recebem permissão para editar o mesmo arquivo simultaneamente.
 - **Escopo Estrito de Mutação:** Restrinja edições exclusivamente aos arquivos autorizados da tarefa.
 - **Canal de Esclarecimento:** Em caso de ambiguidade ou conflito, o Worker interrompe mutações e envia `### [CLARIFICATION REQUEST]` ao Master via mensageria (`send_message`).
 
----
-
-## 🔄 4. Ciclo de Vida & Sub-Protocolos Especializados
+## 4. Ciclo de Vida & Sub-Protocolos Especializados
 
 1. **Decomposição:** Defina `TASK_ID`, caminhos autorizados, regras e critérios objetivos de aceite.
 2. **Despacho:** Invoque o lote com contexto mínimo e `"Model": "inherit"`.

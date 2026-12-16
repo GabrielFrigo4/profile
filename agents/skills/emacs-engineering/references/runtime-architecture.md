@@ -1,10 +1,8 @@
-# 🏛️ Runtime, Compilação Nativa e Arquitetura FHS
+# Runtime, Compilação Nativa e Arquitetura FHS
 
 Em instalações modernas do GNU Emacs, a estabilidade e velocidade de boot dependem de compilação nativa (`libgccjit`), backend gráfico PGTK Wayland, isolamento FHS e testes em batch mode.
 
----
-
-## ⚡ Redirecionamento da Compilação Nativa (`libgccjit`)
+## Redirecionamento da Compilação Nativa (`libgccjit`)
 
 Isole o cache `.eln` em `var/cache/eln-cache/` e ajuste o Garbage Collector durante o boot no `early-init.el`:
 
@@ -31,9 +29,7 @@ Isole o cache `.eln` em `var/cache/eln-cache/` e ajuste o Garbage Collector dura
                   gc-cons-percentage 0.1)))
 ```
 
----
-
-## 📂 Layout FHS Modular
+## Layout FHS Modular
 
 ```text
 ~/.emacs.d/
@@ -51,9 +47,7 @@ Isole o cache `.eln` em `var/cache/eln-cache/` e ajuste o Garbage Collector dura
     └── run/
 ```
 
----
-
-## 🛡️ Programação Defensiva com `condition-case`
+## Programação Defensiva com `condition-case`
 
 ```elisp
 (condition-case err
@@ -63,19 +57,15 @@ Isole o cache `.eln` em `var/cache/eln-cache/` e ajuste o Garbage Collector dura
             (error-message-string err))))
 ```
 
----
-
-## 🧪 Testabilidade em Modo Batch Hermético
+## Testabilidade em Modo Batch Hermético
 
 ```sh
 emacs -Q --batch -l early-init.el -l init.el --eval '(message "Emacs Batch OK")'
 ```
 
----
+## Autodocumentação Introspectiva (`C-h f` / `C-h v` / `which-key`)
 
-## 📖 Autodocumentação Introspectiva (`C-h f` / `C-h v` / `which-key`)
-
-1. **Primeira Linha Autônoma ($\le 80$ colunas):** Resumo completo sem depender de linhas seguintes.
+1. **Primeira Linha Autônoma (≤ 80 colunas):** Resumo completo sem depender de linhas seguintes.
 2. **Parâmetros em `MAIÚSCULAS` e Links `` `simbolo' ``:** Geram hiperlinks clicáveis nos buffers `*Help*`.
 
 ```elisp

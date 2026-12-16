@@ -51,14 +51,14 @@ flowchart TD
         ED["💻 Editores (VSCode, VSCodium, Zed, Antigravity)"]
         TR["📟 Terminais (Foot, XTerm, Konsole, WT, Tmux, Zellij)"]
         TL["🛠️ Linters (.clang-format, prettier, stylua, ruff)"]
-        SK["🧠 Portable AI Agents (19 Skills & 4 Rules)"]
+        SK["🧠 Portable AI Agents (17 Skills & 4 Rules)"]
     end
 
     GW["✨ Gemini Web Skills (7 Skills Modulares em gemini/)"]
 
     PR_REPO --> SYNC
     SYNC -->|"Symlinks (dotfiles) + Cópia adaptativa (GTK/Cursor)"| TARGETS
-    PR_REPO -.->|"Catálogo versionado (Núcleo + Cartuchos)"| GW
+    PR_REPO -.->|"Catálogo versionado (Núcleo + Módulos)"| GW
 ```
 
 ---
@@ -83,8 +83,8 @@ Diferente do **Setup** (que exige `sudo`/`root` para instalar pacotes no sistema
 - **[`terminals/`](terminals/README.md)** — **Emuladores & Multiplexadores:** Foot, XTerm, Konsole, Windows Terminal, Tmux, Zellij e Terminfo (os runtimes de shells alternativos pertencem ao Universal Shell).
 - **[`tools/`](tools/README.md)** — **Formatadores & Linters Globais:** `.clang-format`, `.editorconfig`, `.prettierrc`, `.stylua.toml`, `clangd.yaml`, `ruff.toml` e configurações Mermaid.
 - **[`browsers/`](browsers/README.md)** — **Navegadores:** Ajustes e perfis de navegadores (Firefox e Chromium).
-- **[`agents/`](agents/README.md)** — **Artefatos de IA Locais (Skills & Rules):** Catálogo de 19 skills cognitivas e 4 regras canônicas transversais para Google Antigravity/Gemini CLI com sincronização automatizada em `~/.gemini/config/`.
-- **[`gemini/`](gemini/README.md)** — **Gemini Web Skills (Núcleo + Cartuchos):** Pré-prompt global ([`PROMPT.md`](gemini/PROMPT.md)) e catálogo versionado de 7 skills componíveis (25 cartuchos em `references/`) projetadas para o ambiente Gemini Web.
+- **[`agents/`](agents/README.md)** — **Artefatos de IA Locais (Skills & Rules):** Catálogo de 17 skills cognitivas e 4 regras canônicas transversais para Google Antigravity/Gemini CLI com sincronização automatizada em `~/.gemini/config/`.
+- **[`gemini/`](gemini/README.md)** — **Gemini Web Skills (Núcleo + Módulos):** Pré-prompt global ([`PROMPT.md`](gemini/PROMPT.md)) e catálogo versionado de 7 skills componíveis (32 módulos em `references/`) projetadas para o ambiente Gemini Web.
 - **[`.scripts/audit/`](.scripts/audit/README.md)** — Suíte de validação estática de integridade, formatos e links.
 - **[`docs/`](docs/README.md)** — Documentação técnica completa da estação de trabalho e arquitetura.
 

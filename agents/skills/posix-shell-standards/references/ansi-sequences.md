@@ -1,10 +1,8 @@
-# 🎨 Engenharia de Sequências ANSI & Escapes
+# Engenharia de Sequências ANSI & Escapes
 
 O ecossistema adota normas estritas para sequências visuais ANSI, eliminando ruído, garantindo portabilidade em terminais heterogêneos e erradicando notações obsoletas.
 
----
-
-## 🚫 Regra de Escapes: Banimento de Octal para Caracteres e Bytes
+## Regra de Escapes: Restrição a Octal para Caracteres e Bytes
 
 Não utilize notação octal (`\033`, `\001`, `\077`) para caracteres de escape ou bytes de controle:
 
@@ -21,12 +19,10 @@ Não utilize notação octal (`\033`, `\001`, `\077`) para caracteres de escape 
 2. **Bytes de Controle:** Para delimitadores de prompt ou bytes arbitrários, use notação hexadecimal (`\x01`) apenas onde suportado pelo interpretador.
 3. **Exceção Única para Octal:** Octais são aceitos e exigidos **exclusivamente** em utilitários POSIX de arquivos baseados em base 8 (`chmod 0755`, `chmod 0644`, `chmod 0700`, `chmod 0600`, `umask 022`).
 
----
+## Emissão Limpa: `echo -n` vs `printf`
 
-## 🎯 Emissão Limpa: `echo -n` vs `printf`
-
-- **Sempre prefira `echo -n` a `printf`** para emitir sequências de escape e texto contínuo sem quebra de linha quando não houver formatação posicional.
-- Evite chamadas `printf` gratuitas. `printf` deve ser reservado para tabulações e alinhamento de colunas:
+- **Scripts portáveis (`sh`):** use `printf` com `_esc="$(awk 'BEGIN { printf "%c", 27 }')"` para evitar `echo -n` (não padronizado em SysV/`dash`) e `$'\e'` (não suportado em OpenBSD `ksh`/`dash`).
+- **Shells interativos (Classe Ouro, exceto OpenBSD `ksh`):** `$'\e'` e `echo -n` podem ser usados quando não houver formatação posicional; reserve `printf` para alinhamento e entradas arbitrárias:
 
     ```sh
     [ -t 1 ] && echo -n $'\e[1;32m'
@@ -36,9 +32,7 @@ Não utilize notação octal (`\033`, `\001`, `\077`) para caracteres de escape 
     printf "%-20s %-12s %s\n" "$pacote" "$versao" "$status"
     ```
 
----
-
-## ⚠️ Armadilha Crítica do OpenBSD `ksh` (PD-KSH)
+## Armadilha Crítica do OpenBSD `ksh` (PD-KSH)
 
 O `ksh` padrão do OpenBSD (`/bin/ksh` e `oksh`) não suporta expansão ANSI-C `$''`. Ele emite literalmente a string `$\e...`:
 

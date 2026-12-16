@@ -2,9 +2,7 @@
 
 > [Declaração de missão institucional e invariantes do repositório em uma ou duas frases].
 
----
-
-## 🏛️ Arquitetura & Escopo
+## Arquitetura & Escopo
 
 | Componente   | Papel Central                            | Escopo & Privilégios                    |
 | :----------- | :--------------------------------------- | :-------------------------------------- |
@@ -13,23 +11,17 @@
 | **Config**   | Arquivos declarativos de configuração    | XDG Base Directory (`~/.config/<app>/`) |
 | **Tests**    | Suítes unitárias, integração e auditoria | Execução hermética offline              |
 
----
-
-## 📂 Catálogo de Diretórios
+## Catálogo de Diretórios
 
 | Diretório | Descrição                                       |
 | :-------- | :---------------------------------------------- |
 | `pasta/`  | Descrição do propósito dos arquivos nesta pasta |
 
----
-
-## 🚀 Como Usar
+## Como Usar
 
 [Instruções concisas de clone, build ou execução].
 
----
-
-## 🧪 Auditoria & Quality Gates
+## Auditoria & Quality Gates
 
 ```sh
 make test

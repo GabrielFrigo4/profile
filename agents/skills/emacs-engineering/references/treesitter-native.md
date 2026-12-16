@@ -1,10 +1,8 @@
-# 🌳 Tree-sitter Nativo Integrado
+# Tree-sitter Nativo Integrado
 
 Em versões modernas do GNU Emacs, o parser sintático Tree-sitter integra-se diretamente no núcleo C via `treesit.c`, eliminando dependências externas legadas e gargalos de regex backtracking.
 
----
-
-## 🔍 Verificação de Suporte do Runtime
+## Verificação de Suporte do Runtime
 
 ```elisp
 (when (and (fboundp 'treesit-available-p)
@@ -12,9 +10,7 @@ Em versões modernas do GNU Emacs, o parser sintático Tree-sitter integra-se di
   (message "Tree-sitter nativo ativo. ABI: %s" (treesit-library-abi-version)))
 ```
 
----
-
-## 🗺️ Fontes de Gramáticas e Instalação Automatizada
+## Fontes de Gramáticas e Instalação Automatizada
 
 Declare as gramáticas compartilhadas via `treesit-language-source-alist`:
 
@@ -39,9 +35,7 @@ Declare as gramáticas compartilhadas via `treesit-language-source-alist`:
       (treesit-install-language-grammar lang))))
 ```
 
----
-
-## 🔄 Remapeamento Universal de Modos Principais
+## Remapeamento Universal de Modos Principais
 
 Redirecione os modos clássicos para variantes `-ts-mode` usando `major-mode-remap-alist`:
 
@@ -60,9 +54,7 @@ Redirecione os modos clássicos para variantes `-ts-mode` usando `major-mode-rem
           (rust-mode       . rust-ts-mode))))
 ```
 
----
-
-## ⚡ Níveis de Font-Lock
+## Níveis de Font-Lock
 
 Configure o nível máximo (`4`) para destaque semântico completo de tipos, operadores e atributos:
 
