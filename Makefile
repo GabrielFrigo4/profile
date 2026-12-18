@@ -1,20 +1,41 @@
 .POSIX:
 .SILENT:
+# template:sync
 
 MAKEFLAGS += --no-print-directory -s
 
+# template:sync:local:start header
 # ----------------------------------------------------------------
 # Makefile: Profile Dotfiles
 # ----------------------------------------------------------------
+# template:sync:local:end header
 
-.PHONY: actions actions-audit actions-logs actions-logs-all actions-rerun actions-cancel help hooks audit sync sync-editors test format prettier fix-banners ci clean
+PYTHON          ?= python3
+PY_ENV           = PYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1 PYTHONIOENCODING=utf-8 PYTHON_LAZY_IMPORTS=all
+PY               = $(PY_ENV) $(PYTHON) -B
+TASKS            = $(PY) .scripts/tasks
+UI               = sh .scripts/ui.sh
+DOCTEST_OPTIONAL = if [ "$$($(TASKS) check-py 2> "/dev/null" || true)" = "ok" ]; then $(TASKS) doctest; else $(UI) info "Python 3.11+ ausente; pulando doctests."; fi
 
-ACTIONS_REPOS = .
-UI            = sh .scripts/ui.sh
+LOCAL_PHONY      =
+ACTIONS_REPOS    = .
+HOOKS_REPOS      = .
+PRETTIER_REPOS   = .
+CLEAN_ARGS       =
+CLEAN_SUBDIRS    =
+FORMAT_DEPS      =
+
+# template:sync:local:start vars
+CLEAN_ARGS       = --dir bin
+LOCAL_PHONY      = audit sync sync-editors test fix-banners ci
+# template:sync:local:end vars
+
+.PHONY: help hooks format prettier lint lint-format doctest clean actions actions-audit actions-logs actions-logs-all actions-rerun actions-cancel $(LOCAL_PHONY)
 
 ### ================================
 ### HELP & DOCUMENTATION
 ### ================================
+# template:sync:local:start help
 help:
 	. ./.scripts/ui.sh; \
 	_ui_help_header "Universal Profile — Dotfiles Declarativos & Skills de IA"; \
@@ -25,6 +46,7 @@ help:
 	_ui_help_cmd "sync-editors"     "Gera settings.json de VS Code/VSCodium/Antigravity a partir de common/"; \
 	_ui_help_sec "Qualidade & Auditoria:"; \
 	_ui_help_cmd "test"             "Valida sintaxe POSIX dos scripts utilitários"; \
+	_ui_help_cmd "doctest"          "Executa doctests Python filtrados via AST"; \
 	_ui_help_cmd "audit"            "Executa auditoria estática completa (JSON/YAML/TOML/links)"; \
 	_ui_help_cmd "format"           "Formata documentações Markdown com Prettier"; \
 	_ui_help_cmd "prettier"         "Formata documentações Markdown com Prettier"; \
@@ -39,35 +61,75 @@ help:
 	_ui_help_cmd "actions-rerun"    "Re-executa apenas jobs falhos/cancelados"; \
 	_ui_help_cmd "actions-cancel"   "Cancela todos os runs ativos/travados"; \
 	printf '\n'
+# template:sync:local:end help
 
 ### ================================
-### GIT HOOKS & PERMISSIONS
+### SHARED TASKS & HOOKS
 ### ================================
 hooks:
-	$(UI) step "Configurando ganchos Git (.githooks)..."
-	chmod 0755 .githooks/pre-commit .githooks/commit-msg 2> "/dev/null" || true
-	git config core.hooksPath .githooks 2> "/dev/null" || true
-	$(UI) ok "Profile: core.hooksPath -> .githooks"
+	$(TASKS) hooks $(HOOKS_REPOS)
 
+doctest:
+	$(TASKS) doctest
+
+format: $(FORMAT_DEPS) prettier
+
+prettier:
+	$(TASKS) prettier $(PRETTIER_REPOS)
+
+lint:
+	$(TASKS) prettier --check $(PRETTIER_REPOS)
+
+lint-format: lint
+
+clean:
+	for _r in $(CLEAN_SUBDIRS) ""; do \
+		if [ -n "$$_r" ] && [ -e "$$_r/Makefile" ]; then \
+			(cd "$$_r" && $(MAKE) clean) 2> "/dev/null" || true; \
+		fi; \
+	done
+	$(TASKS) clean $(CLEAN_ARGS)
+
+### ================================
+### GITHUB ACTIONS CLI
+### ================================
+actions:
+	$(TASKS) actions summary $(ACTIONS_REPOS)
+
+actions-audit:
+	$(TASKS) actions audit $(ACTIONS_REPOS)
+
+actions-logs:
+	$(TASKS) actions logs-failed $(ACTIONS_REPOS)
+
+actions-logs-all:
+	$(TASKS) actions logs-all $(ACTIONS_REPOS)
+
+actions-rerun:
+	$(TASKS) actions rerun $(ACTIONS_REPOS)
+
+actions-cancel:
+	$(TASKS) actions cancel $(ACTIONS_REPOS)
+
+# template:sync:local:start local
 ### ================================
 ### ACTIONS & AUDITING
 ### ================================
 audit:
-	$(UI) step "Executando suíte de auditoria do Profile..."
-	PYTHONPYCACHEPREFIX="$${PYTHONPYCACHEPREFIX:-$$HOME/.cache/pycache}" PYTHONDONTWRITEBYTECODE=1 python3 .scripts/audit/all.py
+	$(TASKS) audit
 
 sync:
 	sh profile.sh sync
 
 sync-editors:
-	python3 editors/sync-settings.py
+	$(PY) editors/sync-settings.py
 	$(UI) ok "Editores sincronizados a partir de editors/common/settings.json"
 
 test:
 	$(UI) step "Validando sintaxe POSIX dos scripts..."
 	find . -name "*.sh" ! -path "*/.git/*" -exec sh -c 'for _f in "$$@"; do sh -n "$${_f}" || exit 1; done' sh {} +
 	$(UI) sub "Verificando paridade de editors/*/settings.json com editors/common/settings.json..."
-	python3 editors/sync-settings.py --check
+	$(PY) editors/sync-settings.py --check
 	$(UI) sub "Verificando conformidade GTK 3/4 e limpeza de temas legados..."
 	test ! -e desktop/themes/Emacs-Doom-Dark
 	test ! -f editors/emacs/emacs.desktop
@@ -88,11 +150,9 @@ test:
 			desktop-file-validate "$$f" || exit 1; \
 		done; \
 	fi
-	$(UI) sub "Verificando ausência de __pycache__ e *.pyc no Profile..."
-	if [ -n "$$(find . -type d -name "__pycache__" ! -path "*/.git/*")" ] || [ -n "$$(find . -type f -name "*.pyc" ! -path "*/.git/*")" ]; then \
-		$(UI) err "__pycache__ ou *.pyc encontrados!"; \
-		exit 1; \
-	fi
+	$(DOCTEST_OPTIONAL)
+	$(UI) sub "Verificando ausência de __pycache__ e *.py[cod] no Profile..."
+	$(TASKS) check-bytecode
 	$(UI) sub "Validando isolamento de cópias gerenciadas (_profile_item)..."
 	_tmp_sync=$$(mktemp -d); \
 	trap 'rm -rf "$$_tmp_sync"' EXIT; \
@@ -102,53 +162,11 @@ test:
 	rm -rf "$${_tmp_sync}"
 	$(UI) ok "Todos os testes do Profile aprovados"
 
-format: prettier
-	$(UI) ok "Formatação concluída"
-
-prettier:
-	$(UI) step "Formatando documentações e configurações com Prettier..."
-	if command -v prettier > "/dev/null" 2>&1; then \
-		prettier --write --ignore-unknown .; \
-	elif command -v npx > "/dev/null" 2>&1; then \
-		npx --yes prettier --write --ignore-unknown .; \
-	else \
-		$(UI) warn "Prettier não encontrado no PATH."; \
-	fi
-
 fix-banners:
 	$(UI) step "Normalizando réguas de banners de cabeçalho e seções..."
-	PYTHONPYCACHEPREFIX="$${PYTHONPYCACHEPREFIX:-$$HOME/.cache/pycache}" PYTHONDONTWRITEBYTECODE=1 python3 .scripts/audit/banners.py --fix
+	$(PY) .scripts/audit/banners.py --fix
 	$(UI) ok "Réguas de banners normalizadas"
 
 ci: test audit
 	$(UI) ok "Profile 100% aprovado no CI local"
-
-### ================================
-### CLEANUP
-### ================================
-clean:
-	$(UI) step "Limpando artefatos temporários, caches e ambientes virtuais..."
-	rm -rf .venv bin/ build/ dist/ .tmp/ *.log
-	find . -type d -name "__pycache__" -exec rm -rf {} + 2> "/dev/null" || true
-	$(UI) ok "Workspace limpo"
-
-### ================================
-### GITHUB ACTIONS CLI
-### ================================
-actions:
-	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py summary $(ACTIONS_REPOS)
-
-actions-audit:
-	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py audit $(ACTIONS_REPOS)
-
-actions-logs:
-	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py logs-failed $(ACTIONS_REPOS)
-
-actions-logs-all:
-	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py logs-all $(ACTIONS_REPOS)
-
-actions-rerun:
-	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py rerun $(ACTIONS_REPOS)
-
-actions-cancel:
-	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py cancel $(ACTIONS_REPOS)
+# template:sync:local:end local
