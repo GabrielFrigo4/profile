@@ -8,8 +8,9 @@ set -eu
 ### ACTIVE SHELL ELEVATION GUARD
 ### --------------------------------
 if [ -z "${ZSH_VERSION:-}" ]; then
+	# shellcheck disable=SC3003
 	_esc_test=$'\e'
-	if [ "${_esc_test}" = '\e' ] || ! (eval 'f-f() { :; }') 2> "/dev/null"; then
+	if [ "${#_esc_test}" -ne 1 ] || ! (eval 'f-f() { :; }') 2> "/dev/null"; then
 		unset _esc_test
 		if command -v zsh > "/dev/null" 2>&1; then
 			exec zsh "$0" "$@"
@@ -71,11 +72,14 @@ _profile_is_sourced() {
 		case "${ZSH_EVAL_CONTEXT:-}" in *:file*) return 0 ;; *) return 1 ;; esac
 	fi
 	if [ -n "${BASH_VERSION:-}" ]; then
-		if [ "${BASH_SOURCE[0]}" != "$0" ]; then
+		_bash_src=""
+		eval '_bash_src="${BASH_SOURCE[0]:-}"'
+		if [ -n "${_bash_src}" ] && [ "${_bash_src}" != "${0}" ]; then
+			unset _bash_src
 			return 0
-		else
-			return 1
 		fi
+		unset _bash_src
+		return 1
 	fi
 	case "${0##*/}" in profile.sh) return 1 ;; *) return 0 ;; esac
 }
@@ -137,7 +141,7 @@ _profile_test() {
 _profile_audit() {
 	_ui_step "Executando auditoria estatica..."
 	if command -v python3 > "/dev/null" 2>&1 && [ -f "${_PROFILE_ROOT}/.scripts/audit/all.py" ]; then
-		PYTHONPYCACHEPREFIX="${PYTHONPYCACHEPREFIX:-${HOME}/.cache/pycache}" PYTHONDONTWRITEBYTECODE=1 python3 "${_PROFILE_ROOT}/.scripts/audit/all.py"
+		PYTHONPYCACHEPREFIX="${PYTHONPYCACHEPREFIX:-${HOME}/.cache/pycache}" PYTHONDONTWRITEBYTECODE=1 python3 -B "${_PROFILE_ROOT}/.scripts/audit/all.py"
 	else
 		_ui_info "Python3 ou .scripts/audit/all.py ausente; executando apenas teste sintatico."
 		_profile_test
