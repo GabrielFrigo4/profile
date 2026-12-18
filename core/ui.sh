@@ -7,6 +7,7 @@ set -eu
 ### ================================
 ### ANSI ESCAPE SEQUENCES
 ### ================================
+# shellcheck disable=SC3003
 _ui_escape=$'\e'
 if [ "${#_ui_escape}" -ne 1 ]; then
 	_ui_escape="$(printf '\x1b')"
@@ -15,6 +16,7 @@ if [ "${#_ui_escape}" -ne 1 ]; then
 	_ui_escape="$(awk 'BEGIN { printf "%c", 27 }')"
 fi
 _ui_color_reset="${_ui_escape}[0m"
+# shellcheck disable=SC2034
 _ui_color_bold="${_ui_escape}[1m"
 _ui_color_cyan="${_ui_escape}[1;36m"
 _ui_color_green="${_ui_escape}[1;32m"
@@ -22,10 +24,12 @@ _ui_color_yellow="${_ui_escape}[1;33m"
 _ui_color_red="${_ui_escape}[1;31m"
 _ui_color_blue="${_ui_escape}[1;34m"
 _ui_color_magenta="${_ui_escape}[1;35m"
+# shellcheck disable=SC2034
 _ui_color_dim="${_ui_escape}[2m"
 
 _ui_has_color() {
 	[ -z "${NO_COLOR:-}" ] || return 1
+	[ "${CLICOLOR:-}" != "0" ] || return 1
 	[ -t "${1:-1}" ] || return 1
 	case "${TERM:-}" in
 		dumb|"") return 1 ;;
@@ -68,7 +72,7 @@ _ui_sub() {
 
 _ui_ok() {
 	if _ui_has_icons; then
-		printf "%s  ✅%s %s\n" "${_ui_color_green}" "${_ui_color_reset}" "$*"
+		printf "%s  ✔%s %s\n" "${_ui_color_green}" "${_ui_color_reset}" "$*"
 	elif _ui_has_color; then
 		printf "%s  OK%s %s\n" "${_ui_color_green}" "${_ui_color_reset}" "$*"
 	else
@@ -78,7 +82,7 @@ _ui_ok() {
 
 _ui_warn() {
 	if _ui_has_icons 2; then
-		printf "%s  ⚠️ %s %s\n" "${_ui_color_yellow}" "${_ui_color_reset}" "$*" >&2
+		printf "%s  %s %s\n" "${_ui_color_yellow}" "${_ui_color_reset}" "$*" >&2
 	elif _ui_has_color 2; then
 		printf "%s  WARN%s %s\n" "${_ui_color_yellow}" "${_ui_color_reset}" "$*" >&2
 	else
@@ -88,7 +92,7 @@ _ui_warn() {
 
 _ui_err() {
 	if _ui_has_icons 2; then
-		printf "%s  ❌%s %s\n" "${_ui_color_red}" "${_ui_color_reset}" "$*" >&2
+		printf "%s  ✘%s %s\n" "${_ui_color_red}" "${_ui_color_reset}" "$*" >&2
 	elif _ui_has_color 2; then
 		printf "%s  FAIL%s %s\n" "${_ui_color_red}" "${_ui_color_reset}" "$*" >&2
 	else
@@ -98,7 +102,7 @@ _ui_err() {
 
 _ui_info() {
 	if _ui_has_icons; then
-		printf "%s  ℹ️ %s %s\n" "${_ui_color_magenta}" "${_ui_color_reset}" "$*"
+		printf "%s  %s %s\n" "${_ui_color_magenta}" "${_ui_color_reset}" "$*"
 	elif _ui_has_color; then
 		printf "%s  INFO%s %s\n" "${_ui_color_magenta}" "${_ui_color_reset}" "$*"
 	else
