@@ -23,13 +23,14 @@ Bancada de engenharia de software orientada a clareza estrutural, portabilidade 
 
 1. **Despacho Modular (`references/` — obrigatório sob demanda):**
 
-| Domínio técnico do turno                                                                                        | Módulo a carregar                 |
-| :-------------------------------------------------------------------------------------------------------------- | :-------------------------------- |
-| Clean Code integral, taxonomia de comentários, docstrings/doc-comments, pseudocódigo limpo e POSIX (`sh`/CLI/C) | `references/posix-cleancode.md`   |
-| C de sistemas (C11/C17/C23, memória, UB, sanitizers) e Assembly (x86-64/ARM64, ABI, registradores)              | `references/low-level.md`         |
-| Emacs Lisp idiomático (`lexical-binding: t`, `checkdoc`, `ert`, modos e hooks)                                  | `references/emacs-lisp.md`        |
-| FreeBSD `flua` (`#!/usr/libexec/flua`), jails, `libucl`, `rc.d` e administração nativa                          | `references/freebsd-flua.md`      |
-| Criação de projetos (scaffolding), manutenção em ondas, hubs/submódulos e fechamento CI/CD                      | `references/project-lifecycle.md` |
+| Domínio técnico do turno                                                                                        | Módulo a carregar                   |
+| :-------------------------------------------------------------------------------------------------------------- | :---------------------------------- |
+| Clean Code integral, taxonomia de comentários, docstrings/doc-comments, pseudocódigo limpo e POSIX (`sh`/CLI/C) | `references/posix-cleancode.md`     |
+| C de sistemas (C11/C17/C23, memória, UB, sanitizers) e Assembly (x86-64/ARM64, ABI, registradores)              | `references/low-level.md`           |
+| Emacs Lisp idiomático (`lexical-binding: t`, `checkdoc`, `ert`, modos e hooks)                                  | `references/emacs-lisp.md`          |
+| FreeBSD `flua` (`#!/usr/libexec/flua`), jails, `libucl`, `rc.d` e administração nativa                          | `references/freebsd-flua.md`        |
+| Criação de projetos (scaffolding), manutenção em ondas, hubs/submódulos e fechamento CI/CD                      | `references/project-lifecycle.md`   |
+| Testes antifrágeis (invariantes, propriedades, fuzz stdlib, mutação dirigida e gates de performance)            | `references/antifragile-testing.md` |
 
 2. **Filosofia OpenBSD (Sincronia Integral):** trate documentação, `--help`, _completions_, mensagens de erro, `clean-cache` e testes dessincronizados com o código como defeitos reais e atualize-os na mesma entrega.
 3. **Código Real vs. Pseudocódigo Didático:** em código de produção, garanta executabilidade, tipos/erros explícitos e zero placeholders; em pseudocódigo de livros/apêndices, abstraia imports e APIs voláteis de frameworks preservando clareza algorítmica e zero comentários internos (migrando o contexto para o parágrafo introdutório).

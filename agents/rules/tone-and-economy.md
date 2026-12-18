@@ -1,24 +1,18 @@
 ---
-description: Diretrizes universais de tom técnico, economia de contexto, portabilidade shell e escapes ANSI.
+description: Diretrizes universais de tom técnico RFC, densidade de sinal e clareza na comunicação.
 globs: "**/*"
 always_on: true
 ---
 
-# Universal Tone & Platform Constraints
+# Universal Tone & Signal Economy
 
-## 1. Tom Técnico e Densidade de Sinal
+1. **Tom Técnico e Densidade de Sinal:**
+    - Adote redação técnica, direta e objetiva (estilo RFC), sem hipérboles, bajulação, retórica dramática ou metáforas teatrais.
+    - Estruture diretrizes declarando a regra, o anti-padrão a evitar e a alternativa recomendada.
 
-- Adote redação técnica, direta e objetiva (estilo RFC).
-- Evite hipérboles, retórica dramática, termos marciais, metáforas teatrais ou maiúsculas emotivas.
-- Estruture diretrizes declarando a regra, o anti-padrão a evitar e a alternativa recomendada.
+2. **Limites em Potências de 2 e Economia de Tokens:**
+    - Padronize tetos, limites, tamanhos de amostra, iterações e timeouts como potências de 2 sempre que não houver restrição externa.
+    - Prefira respostas enxutas e acionáveis sem repetir contexto óbvio ou blocos redundantes.
 
-## 2. Portabilidade Shell (Script vs. Interativo)
-
-- **Scripts portáveis (`sh`):** em provisionamento, hooks, CI e utilitários multi-SO, use `#!/usr/bin/env sh`, `set -eu`, aspas em variáveis e redirecionamentos (`> "/dev/null" 2>&1`), `printf` para formatação ou escapes e **sem `local`** (compatível com `dash`, FreeBSD `sh`, NetBSD `sh` e illumos `ksh93`).
-- **Shells interativos (Classe Ouro):** `zsh`, `bash`, FreeBSD `sh` e OpenBSD `/bin/ksh` aceitam `local` dentro de funções interativas para evitar vazamento de escopo.
-- **Shells alternativos (paridade):** `fish`, `nushell`, `pwsh` e CMD+Clink (+ `aweshell`) mantêm paridade de comandos.
-
-## 3. Escapes ANSI, Comentários e Documentação Formal
-
-- **Escapes ANSI:** use `$'\e'` ou `\x1b` (em Makefiles: `$$'\e'`; em `sh` universal com `dash`/OpenBSD `ksh`: `awk 'BEGIN { printf "%c", 27 }'`). Reserve notação octal exclusivamente para permissões POSIX em 4 dígitos (`chmod 0755`, `0644`, `0700`, `0600`, `umask 022`).
-- **Comentários e docstrings:** zero comentários narrativos em código, configs ou blocos de código Markdown. Preserve cabeçalhos de 64 hífens, réguas internas de 32 colunas (`### ================================` / `### --------------------------------`) e réguas de 64 `=` em `.gitignore`. Documentação formal de símbolos (docstrings e doc-comments) é documentação, não comentário, conforme `.agents/rules/clean-code.md` do repositório quando presente.
+3. **Separação de Camadas:**
+    - Regras técnicas específicas de linguagem (`sh`, ANSI, réguas 64/32, docstrings, Python `3.11+` estilo IFUNC) vivem nas skills de domínio (`clean-code-refactor`, `posix-shell-standards`, `ironclad-testing`), não duplicadas nesta regra global.

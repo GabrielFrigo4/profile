@@ -22,7 +22,13 @@ Padrões de qualidade defensiva e testes adversariais para validação de softwa
 4. **Barreira 3 — Harness Hermético:** `make test` ou `make check` local, offline, reproduzível e rápido (`< 1s` para unitários).
 5. **Barreira 4 — Quality Gates:** hooks `.githooks/pre-commit` e CI estéril.
 
-Para detalhamento completo das 5 barreiras, o checklist de 8 perguntas e as referências oficiais, carregue [`references/barriers-and-checklist.md`](references/barriers-and-checklist.md).
+## Módulos de Referência (`references/`)
+
+| Domínio de Teste                                        | Quando Carregar                                                                                                          | Referência                                                                       |
+| :------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------- |
+| **Barreiras, Anti-Padrões "Primo 2" e Checklist**       | Revisão de cobertura real e eliminação de testes cosméticos/tautológicos                                                 | [`references/barriers-and-checklist.md`](references/barriers-and-checklist.md)   |
+| **Testes de Propriedade, Invariantes e Fuzz Stdlib**    | Testar universos inteiros com `random.Random(seed)`, _shrinking_ e corpus adversarial (Python 3.11+ stdlib + POSIX `sh`) | [`references/property-and-contracts.md`](references/property-and-contracts.md)   |
+| **Mutação Dirigida & Gate Dual de Performance (`bsh`)** | Validar auditores/parsers via mutação real e proteger latência de boot sem flakiness                                     | [`references/mutation-and-perf-gates.md`](references/mutation-and-perf-gates.md) |
 
 ## Implementações de Referência (`examples/`)
 

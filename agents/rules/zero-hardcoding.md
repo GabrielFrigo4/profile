@@ -15,7 +15,7 @@ always_on: true
     - Se a resolução dinâmica falhar, aborte com erro explícito (_fail-closed_) em vez de degradar para uma versão obsoleta.
 
 3. **Exceção para Padrões Canônicos de Especificação:**
-    - Identificadores formais de especificações e normas de linguagem (como ISO C23, ISO C++23, POSIX.1-2024, PDF 2.0 e XDG Base Directory) são permitidos quando designam o contrato técnico alvo, nunca como versão fixa de compilador ou pacote.
+    - Identificadores formais de especificações, normas de linguagem e pisos mínimos de stdlib com detecção dinâmica estilo IFUNC (como ISO C23, ISO C++23, POSIX.1-2024, Python 3.11+ stdlib, PDF 2.0 e XDG Base Directory) são permitidos quando designam o contrato técnico alvo, nunca como versão fixa de compilador ou pacote.
 
 4. **Atemporalidade em Regras e Skills:**
     - Documente apenas tracks simbólicos, placeholders e variáveis conceituais (`RELEASE`, `stable`, `<host>`, `$WORKSPACE_DIR`).

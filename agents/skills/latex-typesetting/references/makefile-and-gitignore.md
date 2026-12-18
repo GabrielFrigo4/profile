@@ -18,7 +18,7 @@ TARGET   = relatorio
 .PHONY: all clean distclean
 
 all: $(OUTDIR)/$(TARGET).pdf
-	printf "%s\n" "✅ [LuaLaTeX]: Documento compilado em $(OUTDIR)/$(TARGET).pdf"
+	printf "%s\n" "  OK [LuaLaTeX]: Documento compilado em $(OUTDIR)/$(TARGET).pdf"
 
 $(OUTDIR)/$(TARGET).pdf: $(TARGET).tex
 	mkdir -p $(OUTDIR)

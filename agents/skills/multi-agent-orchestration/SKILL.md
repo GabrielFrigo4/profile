@@ -19,12 +19,14 @@ Diretrizes operacionais para decomposição paralela com subagentes efêmeros, i
 - **Interdição de Mesh (`swarm`):** Não invoque ferramentas `swarm` por iniciativa própria; restrinja seu uso a pedidos literais por `"swarm"`.
 - **Proibição de Polling (`schedule`):** Não agende crons periódicos para monitorar subagentes; utilize conclusão reativa baseada em eventos.
 
-## 3. Pool de Concorrência & Isolamento de Escopo
+## 3. Paralelismo Assimétrico, Wave-0 & Isolamento de Escopo
 
-- **Limites do Pool:** `MIN_ACTIVE = 2`, `AVERAGE_ACTIVE = 4`, `MAX_ACTIVE = 8`. Planos maiores são particionados em lotes sequenciais com encerramento formal (`kill`) entre lotes.
-- **Zero Colisão de Escrita:** Dois Workers ativos nunca recebem permissão para editar o mesmo arquivo simultaneamente.
-- **Escopo Estrito de Mutação:** Restrinja edições exclusivamente aos arquivos autorizados da tarefa.
-- **Canal de Esclarecimento:** Em caso de ambiguidade ou conflito, o Worker interrompe mutações e envia `### [CLARIFICATION REQUEST]` ao Master via mensageria (`send_message`).
+- **Wave-0 (Read-Before-Write):** nunca despache escritores sem antes concluir a leitura/auditoria dos arquivos alvo.
+- **Paralelismo Assimétrico:**
+    - **Auditores Read-Only:** podem rodar em lotes amplos em paralelo sem risco de colisão; devem atuar com postura investigativa e devolver um bloco `Achados Adjacentes` (problemas B, C, D encontrados além de A).
+    - **Escritores (`WRITE_LOCK`):** `MIN_ACTIVE = 2`, `AVERAGE_ACTIVE = 4`, `MAX_ACTIVE = 8`, sempre com **manifesto de arquivos disjunto** (zero sobreposição). Arquivos compartilhados (`README.md`, `TODO.md`, `Makefile`, artefatos gerados) ficam bloqueados para workers e são atualizados apenas por um integrador sequencial no fim.
+- **Orçamento Compacto de Retorno:** cada worker devolve apenas caminhos, linhas, evidências objetivas, veredito e `Achados Adjacentes` (sem colar arquivos inteiros).
+- **Trava de Soberania & Esclarecimento:** nenhum worker pode violar a **Trava de Soberania do Dono** do `AGENTS.md`. Em caso de ambiguidade ou conflito, pausa mutações e envia `### [CLARIFICATION REQUEST]` ao Master.
 
 ## 4. Ciclo de Vida & Sub-Protocolos Especializados
 
