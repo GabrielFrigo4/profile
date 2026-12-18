@@ -72,6 +72,7 @@ Diferente do **Setup** (que exige `sudo`/`root` para instalar pacotes no sistema
 3. **Symlinks Estáticos vs. Materialização Adaptativa (GTK & Cursor):**
     - **Modo Residente (Recomendado):** Clone o repositório em `~/.local/share/profile` e execute `sh profile.sh sync`. Dotfiles estáticos (editores, terminais, linters, atalhos `.desktop` e skills em `agents/`) recebem symlinks atômicos (`ln -sf`); já `gtk-3.0/gtk.css`, `gtk-4.0/gtk.css`, `gtk-3.0/settings.ini`, `gtk-4.0/settings.ini` (`core/desktop.sh`) e `icons/default/index.theme` (`core/display.sh`) são materializados por cópia gerada diretamente no destino (`0644`) adaptando `@import 'colors.css'`, tema claro/escuro e cursor conforme o DE detectado.
     - **Modo Estático / RAW:** Copie arquivos avulsos diretamente pela interface do GitHub para máquinas temporárias.
+4. **Runtime POSIX Puro & Ferramental Python 3.11+:** A camada residente (`profile.sh`, `install.sh` e `core/*.sh`) permanece em POSIX `sh` puro sem exigir Python em tempo de execução, alinhada à arquitetura híbrida do ecossistema (`Python 3.11+` stdlib com aprimoramento progressivo por detecção de capacidades em tempo de execução, estilo `IFUNC`, além de `flua` no FreeBSD). O Python fica restrito às ferramentas de manutenção e qualidade (`.scripts/audit/`, `.scripts/actions.py` e ganchos `.githooks/`), enquanto `.scripts/_compat.py` segue estritamente _opt-in_.
 
 ---
 
