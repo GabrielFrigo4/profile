@@ -1,5 +1,7 @@
 # Padrões de Ondas Multi-Agente (Gemini Web)
 
+Padrões de execução para **Divisão e Conquista**: **Dividir** em eixos disjuntos, **Conquistar** em paralelo com critérios objetivos e **Combinar** na raiz.
+
 ## 1. Wave-0: Fan-Out de Auditoria + Revisão Adversarial
 
 Ideal para decisões arquiteturais, planejamento de ondas e pente-fino em repositórios inteiros:

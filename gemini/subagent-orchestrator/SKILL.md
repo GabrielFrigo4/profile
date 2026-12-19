@@ -1,11 +1,17 @@
 ---
 name: subagent-orchestrator
-description: ATIVE para decompor e coordenar múltiplos subagentes em paralelo no Gemini Web em auditorias de repositório, refatorações multi-arquivo, revisões adversariais ou ondas de entrega, aplicando Paralelismo Assimétrico, Wave-0 Read-Before-Write, Trava de Soberania do Dono e contratos compactos de retorno.
+description: ATIVE para decompor e coordenar múltiplos subagentes em paralelo no Gemini Web por Divisão e Conquista em auditorias de repositório, refatorações multi-arquivo, revisões adversariais ou ondas de entrega, aplicando Paralelismo Assimétrico, Wave-0 Read-Before-Write, Trava de Soberania do Dono e contratos compactos de retorno.
 ---
 
 # Subagent Orchestrator
 
 Motor de coordenação multi-agente calibrado para o runtime do Gemini Web (modelo herdado automaticamente, profundidade máxima 1, despertar assíncrono orientado a eventos).
+
+## Princípio Fundador: Divisão e Conquista
+
+1. **Dividir:** decomponha o problema em subproblemas disjuntos com fronteiras claras (arquivos, domínios ou eixos independentes), explicitando `READ_ONLY` vs. `WRITE_SCOPED`.
+2. **Conquistar:** resolva cada subproblema em paralelo com critérios objetivos de aceite, contexto autocontido e zero colisão de escrita.
+3. **Combinar:** integre e valide os resultados na raiz (conflitos, arquivos compartilhados, geradores e testes globais).
 
 ## Invariantes Operacionais
 
@@ -26,7 +32,7 @@ Motor de coordenação multi-agente calibrado para o runtime do Gemini Web (mode
 
 ## Ciclo de Execução
 
-1. **Particionar:** divida o trabalho por domínio ou fronteira de arquivos disjuntos; defina claramente se cada worker é `READ_ONLY` ou `WRITE_SCOPED`.
-2. **Disparar em paralelo:** emita todas as chamadas de subagente do lote no mesmo turno e encerre sem fazer polling manual.
+1. **Particionar (Dividir):** divida o trabalho por domínio ou fronteira de arquivos disjuntos; defina claramente se cada worker é `READ_ONLY` ou `WRITE_SCOPED`.
+2. **Disparar em paralelo (Conquistar):** emita todas as chamadas de subagente do lote no mesmo turno e encerre sem fazer polling manual.
 3. **Aguardar eventos:** a cada notificação automática, verifique o status dos subagentes ativos; enquanto houver workers ativos, responda apenas com a frase de espera exigida pelo runtime.
-4. **Consolidar e integrar:** leia todas as saídas completas em paralelo, resolva conflitos, aplique a integração final (docs, geradores, testes globais) e entregue uma síntese única e limpa ao usuário.
+4. **Consolidar e integrar (Combinar):** leia todas as saídas completas em paralelo, resolva conflitos, aplique a integração final (docs, geradores, testes globais) e entregue uma síntese única e limpa ao usuário.
