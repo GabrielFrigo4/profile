@@ -2,11 +2,11 @@
 
 ## 1. Prompt Autocontido Obrigatório
 
-Subagentes não herdam o histórico do chat principal. Todo prompt de delegação deve conter:
+Subagentes recém-criados não herdam o histórico do chat principal. Todo prompt de delegação deve conter:
 
 - **Papel e modo:** `READ_ONLY` ou `WRITE_SCOPED` (com lista fechada de arquivos).
 - **Âncora de ambiente:** caminho absoluto da árvore de trabalho e data atual.
-- **Trava de Soberania:** lista curta dos invioláveis do repositório que não podem ser alterados.
+- **Soberania do Dono:** lista curta das decisões arquiteturais do repositório que não podem ser alteradas.
 - **Formato de saída compacto:** limite explícito de resposta (tabelas curtas, caminhos + linhas exatas, zero dump integral de arquivos).
 
 ## 2. Contrato de Retorno Compacto
@@ -21,3 +21,11 @@ Peça sempre que o subagente devolva:
 
 - Se um worker falhar ou devolver saída rasa, não repita o mesmo prompt cosmeticamente: corrija a fronteira de contexto ou assuma diretamente após no máximo 1 retry direcionado.
 - Nunca confie em afirmações sem evidência de arquivo/linha; valide tudo no integrador com testes reais antes de reportar ao usuário.
+
+## 4. Protocolo de Continuação e Reset de Escopo no Reuso
+
+Ao reutilizar um subagente concluído via mensagem de continuação para uma nova onda:
+
+- **Declare explicitamente a troca de tarefa:** abra o follow-up com `NOVO ESCOPO (Onda X) — encerre a tarefa anterior e não repita achados já fechados`.
+- **Atualize âncoras mutáveis:** informe o novo diretório de trabalho (se mudou de `work_A` para `work_B`), a data atual e os arquivos exatos da nova rodada.
+- **Evite contaminação cruzada:** só reutilize um subagente em tarefas do mesmo domínio ou de revisão geral; nunca misture domínios incompatíveis no mesmo histórico se houver risco de o worker carregar premissas obsoletas.
