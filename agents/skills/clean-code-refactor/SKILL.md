@@ -10,7 +10,7 @@ Diretrizes para análise estática, padronização POSIX, remoção de resíduos
 ## 1. Invariantes de Código e Portabilidade POSIX
 
 1. **Shebang universal e modo defensivo:** use `#!/usr/bin/env sh` ou `#!/usr/bin/env python3`, `set -eu`, variáveis com aspas duplas (`"$var"`) e redirecionamentos com aspas (`> "/dev/null" 2>&1`).
-2. **Orçamento de linhas:** scripts entre `8` e `256` linhas (meta `16` a `128`); `SKILL.md` entre `17` e `128` linhas (`<= 6.144` B).
+2. **Orçamento de linhas:** scripts entre `8` e `256` linhas (meta `16` a `128`); `SKILL.md` entre `16` e `128` linhas (`<= 8.192` B).
 3. **Taxonomia tripartite de comentários:**
     - _Sistema (permitido):_ shebangs, pragmas, diretivas de linter (`shellcheck`, `noqa`, `lexical-binding`) e `# template:sync`.
     - _Estrutural (permitido):_ cabeçalho de 64 hífens e réguas 32/64 conforme `rules/tone-and-economy.md`.

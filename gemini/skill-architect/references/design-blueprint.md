@@ -73,7 +73,7 @@ Toda skill (incluindo `SKILL.md`, `references/*.md`, `README.md` e `PROMPT.md`) 
 
 Um módulo só funciona em um chat novo se a skill for ativada automaticamente na situação certa e o `SKILL.md` apontar exatamente **quando** carregá-lo:
 
-- **Frontmatter (`description` _Trigger-First_):** mantenha descrição curta e de alto sinal (**meta operacional `<= 360` caracteres**, teto rígido `1024`), abrindo com a condição principal de ativação na primeira frase e deixando listas exaustivas no corpo ou nos módulos. Em skills de arquivos/mídia, cubra ações explícitas e **entradas passivas/opacas** (`Collection Metadata`, prévia truncada ou bytes brutos).
+- **Frontmatter (`description` _Trigger-First_):** mantenha descrição curta e de alto sinal (**meta operacional `<= 512` caracteres**, teto rígido `1024`), abrindo com a condição principal de ativação na primeira frase e deixando listas exaustivas no corpo ou nos módulos. Em skills de arquivos/mídia, cubra ações explícitas e **entradas passivas/opacas** (`Collection Metadata`, prévia truncada ou bytes brutos).
 - **Despacho em 2 níveis (Fluxo Comum ↔ Especialidade):** para fluxos rotineiros muito frequentes, embuta um mini-checklist enxuto no núcleo e reserve o carregamento obrigatório de `references/` para especialidades. Em _pipe_, a degradação parcial de uma skill (ex.: ausência de Python) nunca dispensa os módulos das parceiras que seguem atuando.
 - **Tabela de despacho no `SKILL.md`:** mapeie condições concretas do pedido → caminho exato do módulo em `references/` (ex.: `references/archive-core.md`, `references/low-level.md`, `references/freebsd-flua.md`, `references/emacs-lisp.md`, `references/package-audit.md`).
 - **Carregamento explícito antes de agir:** reforce no passo inicial de `Steps` o carregamento dos módulos aplicáveis **antes** de inspecionar/estruturar/auditar — inclusive após turnos de espera (_ativação adiada_), combinando múltiplos módulos apenas quando o pedido cruzar escopos.
@@ -81,9 +81,9 @@ Um módulo só funciona em um chat novo se a skill for ativada automaticamente n
 
 ## 5. Orçamento de Topologia (Realocação Sem Perda)
 
-- **Núcleo (`SKILL.md`):** meta operacional **`<= 6 KB`** (`17` a `128` linhas, ideal 45–80 linhas). Nunca corte conteúdo valioso só para bater tamanho: **realoque** detalhes profundos, tabelas longas e rotinas para `references/`.
-- **Módulos (`references/<escopo>-<modo>.md`):** foque em subdomínio ou frequência coesa (**teto operacional `<= 20 KB`**; ideal `<= 12–18 KB`, preservando folga para alinhamento de tabelas pelo Prettier).
-- **`description` (_Trigger-First_):** meta operacional **`<= 360` caracteres** (teto rígido `1024`) abrindo pela condição principal de ativação.
+- **Núcleo (`SKILL.md`):** meta operacional **`<= 8 KB`** (`16` a `128` linhas, ideal 45–80 linhas). Nunca corte conteúdo valioso só para bater tamanho: **realoque** detalhes profundos, tabelas longas e rotinas para `references/`.
+- **Módulos (`references/<escopo>-<modo>.md`):** foque em subdomínio ou frequência coesa (**teto operacional `<= 16 KB`**; ideal `<= 12–18 KB`, preservando folga para alinhamento de tabelas pelo Prettier).
+- **`description` (_Trigger-First_):** meta operacional **`<= 512` caracteres** (teto rígido `1024`) abrindo pela condição principal de ativação.
 - **Tom técnico uniforme:** 100% da prosa em estilo RFC sóbrio, garantindo legibilidade consistente em modelos leves e avançados.
 
 ## 6. Matriz de 3 Regimes de Capacidade (Padrão Dual-Mode)

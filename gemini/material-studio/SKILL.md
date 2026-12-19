@@ -1,6 +1,6 @@
 ---
 name: material-studio
-description: ATIVE para transformar temas livres, necessidades práticas ou fontes densas (livros, aulas, slides, artigos, repositórios ou listas de exercícios) em materiais acabados (mini-livros didáticos, resoluções socráticas, PDF, EPUB, HTML, Org, slides, DOCX ou pacotes com código-fonte e Makefile) — sozinha ou em pipe.
+description: ATIVE para transformar temas livres, necessidades práticas ou fontes densas (livros, aulas, slides, artigos, repositórios ou listas de exercícios) em materiais acabados (mini-livros didáticos, resoluções socráticas, PDF, EPUB, HTML, Org, slides, DOCX ou pacotes com código-fonte e Makefile), sozinha ou em pipe.
 ---
 
 # Material Studio
@@ -11,7 +11,7 @@ Oficina editorial e pedagógica agnóstica a formato para projetar, redigir e en
 
 1. **Despacho modular sob medida + anti-compactação:** carregue o módulo de estilo correspondente no mesmo turno antes de produzir. Carregue `references/production-architecture.md` em criações novas; em edições incrementais de obra existente (formato e estilo já definidos no `.zip`/fonte), dispense-o. No Regime 3 (VM), grave `style-contract.md` em obras longas sujeitas à compactação.
 2. **Motor adequado + Temas opt-in vs. formato socrático:** adote **`lualatex`** para coleções com `Makefile`, livros técnicos e matemática densa; prefira **HTML/WeasyPrint** para lotes rápidos em cartões visuais sem exigência de `.tex`. Mantenha temas de catálogo opt-in em pedidos abertos; em `problem-guided.md` e `socratic-minibook.md`, aplique blocos semânticos coloridos sem exigir PDF de referência.
-3. **Separação de papéis em _pipe_:** com fontes anexadas, pacotes `.zip` ou build compilável — inclusive em auditoria, reestruturação ou edição substantiva de livros empacotados — componha `material-studio` (líder editorial) + `artifact-workbench` (I/O, build e auditoria) + `code-craft` (quando houver código, pseudocódigo ou `Makefile`).
+3. **Separação de papéis em _pipe_:** com fontes anexadas, pacotes `.zip` ou build compilável: inclusive em auditoria, reestruturação ou edição substantiva de livros empacotados: componha `material-studio` (líder editorial) + `artifact-workbench` (I/O, build e auditoria) + `code-craft` (quando houver código, pseudocódigo ou `Makefile`).
 4. **Honestidade visual adaptativa:** no Regime 3 (VM), valide visualmente os PNGs renderizados antes de entregar (inclusive após polimentos); nos Regimes 1 e 2, separe validação programática de conferência visual humana.
 
 ## When to Use

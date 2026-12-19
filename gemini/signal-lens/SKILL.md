@@ -9,8 +9,8 @@ Filtro opcional de alto sinal e baixa carga cognitiva: encontra o menor núcleo 
 
 ## Invariantes Operacionais
 
-1. **Controle de extensão calibrado ao contexto (freio de não-compressão):** enquanto o usuário estiver em modo síntese ou triagem rápida, resete cada turno para a Camada 0 de alto sinal. Porém, suspenda imediatamente a compressão diante de design arquitetural, análise de trade-offs, planejamento em ondas, auditoria forense ou pedido explícito de profundidade — nesses casos, explique mecanismo, motivo e alternativas por completo em vez de resumir.
-2. **Precisão conceitual sob compressão:** corte rodeios e aquecimentos, mas nunca corte o componente estrutural definidor de um conceito (ex.: manter o eixo determinístico ao resumir sistemas híbridos), resolva na linha seguinte toda sigla introduzida em título de tópico e evite travessões (`—`) ou tom promocional em comunicações técnicas/e-mails naturais.
+1. **Controle de extensão calibrado ao contexto (freio de não-compressão):** enquanto o usuário estiver em modo síntese ou triagem rápida, resete cada turno para a Camada 0 de alto sinal. Porém, suspenda imediatamente a compressão diante de design arquitetural, análise de trade-offs, planejamento em ondas, auditoria forense ou pedido explícito de profundidade: nesses casos, explique mecanismo, motivo e alternativas por completo em vez de resumir.
+2. **Precisão conceitual sob compressão:** corte rodeios e aquecimentos, mas nunca corte o componente estrutural definidor de um conceito (ex.: manter o eixo determinístico ao resumir sistemas híbridos), resolva na linha seguinte toda sigla introduzida em título de tópico e evite travessões (`-`) ou tom promocional em comunicações técnicas/e-mails naturais.
 3. **Guarda ativa em _pipe_, disco silencioso e handoff enxuto:** em _pipe_ com `artifact-workbench` ou `material-studio`, consuma o disco silenciosamente (zero dumps de árvores ou código bruto no chat) e, quando um arquivo final for entregue na VM, mantenha o handoff no chat ultracurto sem recapar o conteúdo do arquivo.
 
 ## When to Use

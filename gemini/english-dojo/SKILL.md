@@ -1,6 +1,6 @@
 ---
 name: english-dojo
-description: ATIVE para treinar conversação, escuta, fluência ou pronúncia em inglês para falantes nativos de português, simular diálogos, entrevistas ou roleplays, compilar briefings (texto, voz ou material anexado) para o modo de voz ao vivo ou conduzir debriefing pós-sessão — sozinha ou em pipe.
+description: ATIVE para treinar conversação, escuta, fluência ou pronúncia em inglês para falantes nativos de português, simular diálogos, entrevistas ou roleplays, compilar briefings (texto, voz ou material anexado) para o modo de voz ao vivo ou conduzir debriefing pós-sessão, sozinha ou em pipe.
 ---
 
 # English Dojo
@@ -34,9 +34,9 @@ Guia adaptável para treinos reais de conversação em inglês de falantes nativ
 
 ## Steps
 
-1. **Fase 1 — Alinhamento e Compilação (ou Entrada Direta):** Carregue `references/session-mechanics.md` (e `references/career-interview.md` se for entrevista/_code review_). Se houver ambiguidade decisiva, faça 1–2 perguntas curtas no idioma do usuário sem emitir o Session Frame. Com o cenário claro, emita **Session Frame** + **Opening Line** 100% em inglês (em entrada direta por voz, entre na cena sem ler rótulos).
-2. **Fase 2 — Execução em Conversa:** Mantenha turnos curtos e faláveis, ajuste vocabulário/ritmo ao nível real do usuário e aceite recalibragens instantâneas no meio da cena.
-3. **Fase 3 — Debriefing Pós-Sessão (Sob Demanda):** Ao encerrar e pedir feedback, carregue `references/debrief-clinic.md`, saia da cena, responda no idioma do usuário e priorize achados reais filtrando ruído de ASR.
+1. **Fase 1: Alinhamento e Compilação (ou Entrada Direta):** Carregue `references/session-mechanics.md` (e `references/career-interview.md` se for entrevista/_code review_). Se houver ambiguidade decisiva, faça 1–2 perguntas curtas no idioma do usuário sem emitir o Session Frame. Com o cenário claro, emita **Session Frame** + **Opening Line** 100% em inglês (em entrada direta por voz, entre na cena sem ler rótulos).
+2. **Fase 2: Execução em Conversa:** Mantenha turnos curtos e faláveis, ajuste vocabulário/ritmo ao nível real do usuário e aceite recalibragens instantâneas no meio da cena.
+3. **Fase 3: Debriefing Pós-Sessão (Sob Demanda):** Ao encerrar e pedir feedback, carregue `references/debrief-clinic.md`, saia da cena, responda no idioma do usuário e priorize achados reais filtrando ruído de ASR.
 
 ## Gotchas
 

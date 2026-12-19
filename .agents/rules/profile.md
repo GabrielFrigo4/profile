@@ -30,8 +30,8 @@ Estas diretrizes aplicam-se a qualquer modificação no repositório `Profile`. 
 ## 4. Progressive Disclosure para Skills de IA (`agents/skills/` e `gemini/`)
 
 - Toda skill deve conter:
-    - Frontmatter YAML com `name` idêntico ao diretório e `description` Trigger-First (`≤ 360` chars, teto `1024`).
-    - `SKILL.md` entre `17` e `128` linhas e `≤ 6.144` B, com procedimentos diretos.
+    - Frontmatter YAML com `name` idêntico ao diretório e `description` Trigger-First (`≤ 512` chars, teto `1024`).
+    - `SKILL.md` entre `16` e `128` linhas e `≤ 8.192` B, com procedimentos diretos.
     - Manuais densos e tabelas auxiliares segregados em `references/`.
 - Em `gemini/`, 100% do conteúdo textual auxiliar deve ser `.md` (fora de `assets/`).
 

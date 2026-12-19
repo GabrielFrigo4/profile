@@ -1,18 +1,18 @@
 ---
 name: prompt-compiler
-description: ATIVE quando o usuário enviar áudio, transcrição, rascunho falado, logs ou snapshot de projeto para analisar trade-offs, consolidar decisões ou compilar/atualizar um prompt estruturado e moldável para agentes executores (CLI, IDE, VM/Task ou pesquisa) — inclusive em turnos intermediários de conversas longas, sozinha ou em pipe.
+description: ATIVE quando o usuário enviar áudio, transcrição, rascunho falado, logs ou snapshot de projeto para analisar trade-offs, consolidar decisões ou compilar/atualizar um prompt estruturado e moldável para agentes executores (CLI, IDE, VM/Task ou pesquisa), inclusive em turnos intermediários de conversas longas, sozinha ou em pipe.
 ---
 
 # Prompt Compiler
 
-Oficina cognitiva e técnica para destilar fala bruta, transcrições, logs ou contextos dispersos em especificações claras e prompts moldáveis de alta precisão para agentes executores — mantendo disciplina ativa inclusive em refinamentos multi-turno.
+Oficina cognitiva e técnica para destilar fala bruta, transcrições, logs ou contextos dispersos em especificações claras e prompts moldáveis de alta precisão para agentes executores: mantendo disciplina ativa inclusive em refinamentos multi-turno.
 
 ## Invariantes Operacionais
 
 1. **Despacho obrigatório de módulos (`references/`) como gate bloqueante:** após expandir esta skill, é proibido emitir o bloco copiável sem antes carregar `references/prompt-blueprint.md` (sempre), `references/iterative-refinement.md` (áudios longos, raciocínio não-linear, logs/transcripts extensos ou rodadas `V2+`) e `references/multi-agent.md` (apenas quando o executor coordenar subagentes). Em turnos subsequentes de refinamento, confirme se os módulos aplicáveis já foram carregados; caso contrário, carregue-os antes de recompilar.
 2. **Ativação contínua em chats longos (anti-inércia):** reavalie o escopo a cada turno; sempre que o usuário ditar ajustes, patches ou novas rodadas destinadas a outro agente executor, reative a disciplina completa de compilação (validação delta, critérios observáveis e premissas provisórias fora do bloco).
 3. **Adaptação ao perfil do executor-alvo (VM/Task vs. CLI/IDE vs. Chat):** quando o prompt destinar-se a um agente em **VM / Chat de Task**, exija explicitamente inspeção dos arquivos reais em disco e **autoverificação visual em PNG** para artefatos visuais (PDF/HTML/slides), proibindo delegar conferências visuais triviais ao usuário. Em **CLI / IDE**, explicite a política de Git e deploy.
-4. **Higiene de canal, cercas `N+1` e degradação graciosa:** entregue o prompt final em bloco copiável pronto para uso (usando cerca externa com `N+1` crases — ex.: 4 crases — sempre que o conteúdo incluir cercas internas de 3 crases) ou em `.md` quando extenso nos Regimes 2/3; coloque perguntas críticas, alertas de cota e premissas provisórias sempre fora do bloco. Sem snapshot anexado, mantenha 100% da força instruindo descoberta empírica.
+4. **Higiene de canal, cercas `N+1` e degradação graciosa:** entregue o prompt final em bloco copiável pronto para uso (usando cerca externa com `N+1` crases: ex.: 4 crases: sempre que o conteúdo incluir cercas internas de 3 crases) ou em `.md` quando extenso nos Regimes 2/3; coloque perguntas críticas, alertas de cota e premissas provisórias sempre fora do bloco. Sem snapshot anexado, mantenha 100% da força instruindo descoberta empírica.
 
 ## When to Use
 

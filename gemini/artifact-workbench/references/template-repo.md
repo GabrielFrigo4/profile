@@ -94,7 +94,7 @@ Em repositórios com suíte automatizada (`make audit`), os quatro verificadores
 
 1. **Sintaxe de shell e build:** `sh -n` em scripts `.sh` e auditoria POSIX do `Makefile`.
 2. **Higiene de bytecode/temporários:** falha imediata se restarem `__pycache__`, `*.pyc` ou `*.log` no repositório após `make clean`.
-3. **Orçamento de skills (quando houver `gemini/` ou `skills/`):** `SKILL.md` entre 17 e 128 linhas (teto rígido 256), `name` idêntico ao diretório e zero escapes octais em blocos de código.
+3. **Orçamento de skills (quando houver `gemini/` ou `skills/`):** `SKILL.md` entre 16 e 128 linhas (teto rígido 256), `name` idêntico ao diretório e zero escapes octais em blocos de código.
 4. **Taxonomia de comentários:** permitir apenas diretivas de sistema (shebangs/pragmas) e separadores estruturais padronizados, barrando comentários narrativos redundantes.
 
 ## 4. Governança CI/CD Zero-Hardcoding, `pre-commit` e Orquestração `actions*`

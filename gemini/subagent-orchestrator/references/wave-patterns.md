@@ -1,11 +1,11 @@
 # Padrões de Ondas Multi-Agente (Gemini Web)
 
-## 1. Wave-0: Fan-Out de Auditoria + Advogado do Diabo
+## 1. Wave-0: Fan-Out de Auditoria + Revisão Adversarial
 
 Ideal para decisões arquiteturais, planejamento de ondas e pente-fino em repositórios inteiros:
 
 - **N especialistas de domínio (Read-Only):** cada um inspeciona um eixo concreto no disco (ex.: Governança, Testes/CI, Localidade, UI/Runtime, Segurança) com caminhos absolutos e restrição explícita `SOMENTE LEITURA`.
-- **1 Advogado do Diabo (Read-Only):** recebe a proposta completa com a missão explícita de apontar armadilhas reais, trade-offs escondidos e a trava exata para cada risco (sem bajulação).
+- **1 Revisor Adversarial (Read-Only):** recebe a proposta completa com a missão explícita de apontar armadilhas reais, trade-offs escondidos e a trava exata para cada risco (sem bajulação).
 
 ## 2. Wave-1: Execução Disjunta + Integrador Sequencial
 

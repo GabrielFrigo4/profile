@@ -15,10 +15,10 @@ Todo repositório organiza contexto cognitivo em três camadas complementares:
 2. **`.agents/rules/` (Restrições Invariantes):** Regras de domínio locais (ou globais transversais de tom e plataforma).
 3. **`.agents/skills/` (Runbooks sob Demanda):** Procedimentos ativados em 2 estágios via frontmatter YAML (`name` igual ao diretório + `description` de 25 a 45 palavras em terceira pessoa).
 
-| Artefato                     | Piso   | Sweet Spot Executivo  | Teto Máximo (Monólito) |
-| :--------------------------- | :----- | :-------------------- | :--------------------- |
-| `SKILL.md` / `AGENTS.md`     | `17` L | **`17 a 128` linhas** | `256` linhas           |
-| Arquivos em `.agents/rules/` | `17` L | **`<= 128` linhas**   | `256` linhas           |
+| Artefato                     | Piso   | Sweet Spot Executivo                      | Teto Máximo (Monólito) |
+| :--------------------------- | :----- | :---------------------------------------- | :--------------------- |
+| `SKILL.md` / `AGENTS.md`     | `16` L | **`16 a 128` linhas** (`AGENTS.md <= 64`) | `256` linhas           |
+| Arquivos em `.agents/rules/` | `16` L | **`16 a 128` linhas**                     | `256` linhas           |
 
 ## 2. Arquitetura em 2 Tiers, Precedência & Hermetismo
 

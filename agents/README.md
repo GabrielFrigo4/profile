@@ -123,7 +123,7 @@ agents/skills/<nome-da-skill>/
 └── resources/
 ```
 
-- **`SKILL.md` (obrigatório):** frontmatter YAML (`name`, `description` Trigger-First `≤ 360` chars) e workflow (`17` a `128` linhas, `≤ 6.144` B).
+- **`SKILL.md` (obrigatório):** frontmatter YAML (`name`, `description` Trigger-First `≤ 512` chars) e workflow (`16` a `128` linhas, `≤ 8.192` B).
 - **`references/` (opcional):** manuais técnicos lidos sob demanda.
 - **`scripts/`, `examples/`, `resources/` (opcionais):** scripts auxiliares determinísticos, exemplos práticos e templates.
 
@@ -150,7 +150,7 @@ cp -r "${HOME}/.local/share/profile/agents/skills/minha-skill" .agents/skills/
 
 Conforme estabelecido em [`../PRINCIPLES.md`](../PRINCIPLES.md):
 
-1. **Progressive Disclosure:** mantenha `SKILL.md` entre **17 e 128 linhas** (`≤ 6.144` B), movendo tabelas densas e exemplos longos para `references/`.
+1. **Progressive Disclosure:** mantenha `SKILL.md` entre **17 e 128 linhas** (`≤ 8.192` B), movendo tabelas densas e exemplos longos para `references/`.
 2. **Permissões Canônicas em 4 Dígitos:** documentos (`.md`, `.yaml`, `.json`) usam `chmod 0644`; scripts executáveis usam `chmod 0755`.
 3. **Ativações Determinísticas:** valide estado antes e depois de cada alteração.
 4. **Invariante do Hermetismo (`rm -rf .agents`):** código de produção nunca consome ou depende de skills de IA.

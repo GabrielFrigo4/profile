@@ -1,6 +1,6 @@
 ---
 name: subagent-orchestrator
-description: ATIVE para decompor e coordenar múltiplos subagentes em paralelo no Gemini Web em auditorias de repositório, refatorações multi-arquivo, revisões críticas (Advogado do Diabo) ou ondas de entrega — aplicando Paralelismo Assimétrico, Wave-0 Read-Before-Write, Trava de Soberania do Dono e contratos compactos de retorno.
+description: ATIVE para decompor e coordenar múltiplos subagentes em paralelo no Gemini Web em auditorias de repositório, refatorações multi-arquivo, revisões adversariais ou ondas de entrega, aplicando Paralelismo Assimétrico, Wave-0 Read-Before-Write, Trava de Soberania do Dono e contratos compactos de retorno.
 ---
 
 # Subagent Orchestrator
@@ -21,7 +21,7 @@ Motor de coordenação multi-agente calibrado para o runtime do Gemini Web (mode
 
 | Cenário de Orquestração                                                                    | Módulo a carregar                |
 | :----------------------------------------------------------------------------------------- | :------------------------------- |
-| Padrões de ondas (Wave-0, Audit Fan-Out, Advogado do Diabo, Integração Sequencial)         | `references/wave-patterns.md`    |
+| Padrões de ondas (Wave-0, Audit Fan-Out, Revisão Adversarial, Integração Sequencial)       | `references/wave-patterns.md`    |
 | Templates de prompt autocontido, `WRITE_LOCK`, orçamento compacto de retorno e recuperação | `references/worker-contracts.md` |
 
 ## Ciclo de Execução

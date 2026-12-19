@@ -1,6 +1,6 @@
 ---
 name: artifact-workbench
-description: ATIVE SEMPRE que houver anexo compactado (.zip, .tar.*, .ar/.deb), Collection Metadata, prévia truncada/binária ou arquivo/lote/trecho estruturado (PDF, EPUB, HTML, DOCX, PPTX, Org, LaTeX, Markdown) — mesmo só para debug, análise ou planejamento — atuando sozinha ou em pipe como bancada silenciosa de I/O, build determinístico e auditoria.
+description: ATIVE SEMPRE que houver anexo compactado (.zip, .tar.*, .ar/.deb), Collection Metadata, prévia truncada/binária ou arquivo/lote/trecho estruturado (PDF, EPUB, HTML, DOCX, PPTX, Org, LaTeX, Markdown) (mesmo só para debug, análise ou planejamento), atuando sozinha ou em pipe como bancada silenciosa de I/O, build determinístico e auditoria.
 ---
 
 # Artifact Workbench
@@ -19,14 +19,14 @@ Bancada silenciosa e agnóstica a formato para inspecionar, diagnosticar, editar
 
 ## When to Use
 
-- Pacotes compactados (`.zip`, `.tar.*`, `.ar`/`.deb`), lotes de áudio, bundles textuais ou anexos com `Collection Metadata`/prévia truncada — inclusive só para análise ou planejamento.
+- Pacotes compactados (`.zip`, `.tar.*`, `.ar`/`.deb`), lotes de áudio, bundles textuais ou anexos com `Collection Metadata`/prévia truncada: inclusive só para análise ou planejamento.
 - Edição pontual, templates, conversão, engenharia reversa, build determinístico (`lualatex`, Chromium/WeasyPrint, Pandoc, `Makefile`) ou auditoria documental.
 - Em _pipe_: bancada de I/O silencioso, ancoragem factual, build e auditoria sob outra skill líder (`material-studio`, `code-craft`).
 
 ## Core Principles
 
 1. **Patch Cirúrgico de `.zip` / `.tar.gz`:** copie entradas intocadas preservando `ZipInfo`/bytes originais (`zin.infolist()`), grave editados com UTF-8 (`0x800`) e valide `testzip()` + SHA-256 (`references/archive-core.md`).
-2. **Despacho de Módulos (`references/` — obrigatório sob demanda):**
+2. **Despacho de Módulos (`references/`: obrigatório sob demanda):**
 
 | Necessidade especializada                                                         | Módulo                              |
 | :-------------------------------------------------------------------------------- | :---------------------------------- |
