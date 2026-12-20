@@ -101,6 +101,7 @@ _profile_help() {
 		  --status, -s              Audita e compara divergencias (drift)
 		  --pull                    Reconcilia alteracoes do sistema para o Git
 		  --extensions, -e          Sincroniza extensoes declaradas de IDE
+		  --headless                Sincroniza apenas CLI, linters, multiplexadores e agentes
 	EOF
 }
 

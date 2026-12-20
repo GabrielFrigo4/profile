@@ -169,7 +169,7 @@ _profile_sync() {
 			;;
 	esac
 
-	_with_extensions=0
+	_with_extensions=0 _headless="${PROFILE_HEADLESS:-0}"
 	for _argument in "$@"; do
 		case "${_argument}" in
 			--help|-h)       _profile_help; return 0 ;;
@@ -178,12 +178,14 @@ _profile_sync() {
 			--status|-s)     _mode="status" ;;
 			--pull)          _mode="pull" ;;
 			--extensions|-e) _with_extensions=1 ;;
+			--headless)      _headless=1 ;;
 		esac
 	done
 
 	_sync() { _profile_item "${_PROFILE_ROOT}/$1" "$2" "${_mode}" "${_dry_run}" "${_backup}" "${_timestamp}"; }
 	_sync_copy() { _profile_item "${_PROFILE_ROOT}/$1" "$2" "${_mode}" "${_dry_run}" "${_backup}" "${_timestamp}" 1; }
-	_ui_step "Sincronizando ecossistema (${_os_type} - ${_mode}) a partir de: ${_PROFILE_ROOT}"
+	_hl_tag=""; [ "${_headless}" -eq 1 ] && _hl_tag=" headless"
+	_ui_step "Sincronizando ecossistema (${_os_type} - ${_mode}${_hl_tag}) a partir de: ${_PROFILE_ROOT}"
 	[ "${_dry_run}" -eq 1 ] && _ui_warn "Modo DRY-RUN ativado (nenhum arquivo sera modificado)."
 
 	_ui_step "Formatadores globais e linters..."
@@ -201,41 +203,38 @@ _profile_sync() {
 	[ "${_is_windows}" -eq 1 ] && _clangd_target="${_win_localappdata}/clangd/config.yaml" && _ruff_target="${_win_appdata}/ruff/ruff.toml" && _pandoc_target="${_win_appdata}/pandoc/filters/mermaid.lua"
 	_sync "tools/clangd.yaml" "${_clangd_target}" && _sync "tools/ruff.toml" "${_ruff_target}" && _sync "tools/mermaid.lua" "${_pandoc_target}"
 
-	_ui_step "Editores modernos (Zed, VSCode, VSCodium, Antigravity IDE)..."
-	_editor_dir="${_config_dir}" && [ "${_os_type}" = "Darwin" ] && _editor_dir="${HOME}/Library/Application Support"
-	[ "${_is_windows}" -eq 1 ] && _editor_dir="${_win_appdata}"
-	if [ "${_is_windows}" -eq 1 ]; then
-		_sync_copy "editors/zed/settings.json" "${_editor_dir}/Zed/settings.json"
-	else
-		_sync_copy "editors/zed/settings.json" "${_config_dir}/zed/settings.json"
-	fi
-	_sync_copy "editors/vscode/settings.json" "${_editor_dir}/Code/User/settings.json"
-	[ "${_os_type}" != "Darwin" ] && [ "${_is_windows}" -eq 0 ] && _sync_copy "editors/vscode/settings.json" "${_config_dir}/Code - OSS/User/settings.json"
-	_sync_copy "editors/vscodium/settings.json" "${_editor_dir}/VSCodium/User/settings.json" && _sync_copy "editors/antigravity/settings.json" "${_editor_dir}/Antigravity/User/settings.json"
-	{ [ -d "${_editor_dir}/Antigravity IDE/User" ] || [ -L "${_editor_dir}/Antigravity IDE/User/settings.json" ]; } && _sync_copy "editors/antigravity/settings.json" "${_editor_dir}/Antigravity IDE/User/settings.json"
-	_vimfiles_dir=""
-	if [ -d "${_win_home}/vimfiles" ]; then _vimfiles_dir="${_win_home}/vimfiles"; elif [ -d "${HOME}/vimfiles" ]; then _vimfiles_dir="${HOME}/vimfiles"; fi
-	if [ "${_is_windows}" -eq 1 ] && [ "${_mode}" != "pull" ] && [ -n "${_vimfiles_dir}" ]; then
-		_profile_win_vim_junction "${_vimfiles_dir}" "${_win_home}/.vim" "${_mode}" "${_dry_run}"
-		if [ "${HOME%/}" != "${_win_home%/}" ]; then
-			_profile_win_vim_junction "${_vimfiles_dir}" "${HOME}/.vim" "${_mode}" "${_dry_run}"
+	if [ "${_headless}" -eq 0 ]; then
+		_ui_step "Editores modernos (Zed, VSCode, VSCodium, Antigravity IDE)..."
+		_editor_dir="${_config_dir}"; [ "${_os_type}" = "Darwin" ] && _editor_dir="${HOME}/Library/Application Support"
+		[ "${_is_windows}" -eq 1 ] && _editor_dir="${_win_appdata}"
+		[ "${_is_windows}" -eq 1 ] && _sync_copy "editors/zed/settings.json" "${_editor_dir}/Zed/settings.json" || _sync_copy "editors/zed/settings.json" "${_config_dir}/zed/settings.json"
+		_sync_copy "editors/vscode/settings.json" "${_editor_dir}/Code/User/settings.json"
+		[ "${_os_type}" != "Darwin" ] && [ "${_is_windows}" -eq 0 ] && _sync_copy "editors/vscode/settings.json" "${_config_dir}/Code - OSS/User/settings.json"
+		_sync_copy "editors/vscodium/settings.json" "${_editor_dir}/VSCodium/User/settings.json" && _sync_copy "editors/antigravity/settings.json" "${_editor_dir}/Antigravity/User/settings.json"
+		{ [ -d "${_editor_dir}/Antigravity IDE/User" ] || [ -L "${_editor_dir}/Antigravity IDE/User/settings.json" ]; } && _sync_copy "editors/antigravity/settings.json" "${_editor_dir}/Antigravity IDE/User/settings.json"
+		_vimfiles_dir=""; [ -d "${_win_home}/vimfiles" ] && _vimfiles_dir="${_win_home}/vimfiles" || { [ -d "${HOME}/vimfiles" ] && _vimfiles_dir="${HOME}/vimfiles"; }
+		if [ "${_is_windows}" -eq 1 ] && [ "${_mode}" != "pull" ] && [ -n "${_vimfiles_dir}" ]; then
+			_profile_win_vim_junction "${_vimfiles_dir}" "${_win_home}/.vim" "${_mode}" "${_dry_run}"
+			[ "${HOME%/}" != "${_win_home%/}" ] && _profile_win_vim_junction "${_vimfiles_dir}" "${HOME}/.vim" "${_mode}" "${_dry_run}"
 		fi
 	fi
 
 	_ui_step "Emuladores de terminal e multiplexadores..."
 	_sync "terminals/tmux/tmux.conf" "${_config_dir}/tmux/tmux.conf" && _sync "terminals/tmux/tmux.conf" "${HOME}/.tmux.conf"
 	if [ "${_is_windows}" -eq 1 ]; then
-		_sync_copy "terminals/windows-terminal/settings.json" "${_win_localappdata}/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json"
+		[ "${_headless}" -eq 0 ] && _sync_copy "terminals/windows-terminal/settings.json" "${_win_localappdata}/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json"
 		_sync "terminals/zellij/config.kdl" "${_win_appdata}/zellij/config.kdl"
 	else
 		_sync "terminals/zellij/config.kdl" "${_config_dir}/zellij/config.kdl"
 		if [ "${_os_type}" != "Darwin" ]; then
-			_sync "terminals/foot/foot.ini" "${_config_dir}/foot/foot.ini"
-			for _xresources_file in .Xresources .Xdefaults; do _sync "terminals/xterm/Xresources" "${HOME}/${_xresources_file}"; done
-			for _konsole_profile in Bash Shell Zsh; do _sync_copy "terminals/konsole/${_konsole_profile}.profile" "${_data_dir}/konsole/${_konsole_profile}.profile"; done
 			[ -f "${_PROFILE_ROOT}/terminals/terminfo/linux.terminfo" ] && command -v tic > "/dev/null" 2>&1 && tic -o "${HOME}/.terminfo" "${_PROFILE_ROOT}/terminals/terminfo/linux.terminfo" 2> "/dev/null" || true
-			[ -n "${DISPLAY:-}" ] && [ -f "${HOME}/.Xresources" ] && command -v xrdb > "/dev/null" 2>&1 && xrdb -merge "${HOME}/.Xresources" 2> "/dev/null" || true
-			_display_sync_all; _desktop_sync_all
+			if [ "${_headless}" -eq 0 ]; then
+				_sync "terminals/foot/foot.ini" "${_config_dir}/foot/foot.ini"
+				for _xresources_file in .Xresources .Xdefaults; do _sync "terminals/xterm/Xresources" "${HOME}/${_xresources_file}"; done
+				for _konsole_profile in Bash Shell Zsh; do _sync_copy "terminals/konsole/${_konsole_profile}.profile" "${_data_dir}/konsole/${_konsole_profile}.profile"; done
+				[ -n "${DISPLAY:-}" ] && [ -f "${HOME}/.Xresources" ] && command -v xrdb > "/dev/null" 2>&1 && xrdb -merge "${HOME}/.Xresources" 2> "/dev/null" || true
+				_display_sync_all; _desktop_sync_all
+			fi
 		fi
 	fi
 
@@ -243,7 +242,7 @@ _profile_sync() {
 	_sync "agents/skills" "${HOME}/.gemini/config/skills" && _sync "agents/rules" "${HOME}/.gemini/config/rules"
 	[ "${_is_windows}" -eq 1 ] && [ "${_win_home}" != "${HOME}" ] && { _sync "agents/skills" "${_win_home}/.gemini/config/skills"; _sync "agents/rules" "${_win_home}/.gemini/config/rules"; }
 
-	if [ "${_with_extensions}" -eq 1 ] && command -v _profile_extensions > "/dev/null" 2>&1; then
+	if [ "${_headless}" -eq 0 ] && [ "${_with_extensions}" -eq 1 ] && command -v _profile_extensions > "/dev/null" 2>&1; then
 		_extension_flags="install"
 		[ "${_dry_run}" -eq 1 ] && _extension_flags="${_extension_flags} --dry-run"
 		[ "${_mode}" = "status" ] && _extension_flags="status"
