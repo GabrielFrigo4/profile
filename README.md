@@ -163,6 +163,7 @@ Após clonar no caminho canônico (`$HOME\.local\share\profile`), execute em qua
 - **Sincronização padrão:** `uprc` ou `sync-profile`
 - **Auditoria de divergências:** `sync-profile -Status` (ou `profile.sh sync --status`)
 - **Reconciliação reversa (Host ➔ Git):** `sync-profile -Pull` (ou `profile.sh sync --pull`)
+- **Modo headless (containers e servidores sem GUI):** `profile.sh sync --headless` (ou `PROFILE_HEADLESS=1`)
 
 > [!NOTE]
 > Caso o Modo Desenvolvedor não esteja ativado no Windows, o motor `profile.sh` realiza automaticamente um **fallback gracioso para cópia física** com avisos semânticos `_ui_warn`. Utilize `sync-profile -Pull` a qualquer momento para levar alterações feitas nos arquivos de configuração do Windows de volta ao repositório Git.
