@@ -56,7 +56,7 @@ def ok(msg: str) -> None:
 
 def warn(msg: str) -> None:
     """Emit a warning status line."""
-    _fmt("1;33", "  ", "  WARN", msg)
+    _fmt("1;33", "  ▲", "  WARN", msg)
 
 
 def err(msg: str) -> None:
@@ -66,4 +66,4 @@ def err(msg: str) -> None:
 
 def info(msg: str) -> None:
     """Emit an informational status line."""
-    _fmt("1;34", "  ", "  INFO", msg)
+    _fmt("1;34", "  •", "  INFO", msg)
