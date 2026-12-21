@@ -11,6 +11,9 @@ concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
 
+permissions:
+    contents: read
+
 env:
     FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
@@ -18,11 +21,12 @@ jobs:
     linux:
         name: 🐧 Linux (Ubuntu)
         runs-on: ubuntu-latest
+        timeout-minutes: 15
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
 
-            - name: Set up Python
+            - name: Setup Python
               uses: actions/setup-python@v7
               with:
                   python-version: "3.x"
@@ -38,6 +42,7 @@ jobs:
     freebsd:
         name: 😈 FreeBSD
         runs-on: ubuntu-latest
+        timeout-minutes: 20
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
@@ -46,6 +51,7 @@ jobs:
               uses: vmactions/freebsd-vm@v1
               with:
                   usesh: true
+                  cache-after-prepare: true
                   envs: "CI GITHUB_ACTIONS"
                   prepare: |
                       command -v python3 >/dev/null 2>&1 || pkg install -r FreeBSD-ports -y python3 || pkg install -y python3
@@ -58,6 +64,7 @@ jobs:
     openbsd:
         name: 🐡 OpenBSD
         runs-on: ubuntu-latest
+        timeout-minutes: 20
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
@@ -66,6 +73,7 @@ jobs:
               uses: vmactions/openbsd-vm@v1
               with:
                   usesh: true
+                  cache-after-prepare: true
                   envs: "CI GITHUB_ACTIONS"
                   prepare: |
                       command -v python3 >/dev/null 2>&1 || pkg_add -I python%3
@@ -78,6 +86,7 @@ jobs:
     netbsd:
         name: 🚩 NetBSD
         runs-on: ubuntu-latest
+        timeout-minutes: 20
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
@@ -86,6 +95,7 @@ jobs:
               uses: vmactions/netbsd-vm@v1
               with:
                   usesh: true
+                  cache-after-prepare: true
                   envs: "CI GITHUB_ACTIONS"
                   prepare: |
                       export PATH="/usr/pkg/bin:/usr/pkg/sbin:/usr/sbin:${PATH}"
@@ -129,14 +139,17 @@ jobs:
     illumos:
         name: ☀️ illumos (OmniOS)
         runs-on: ubuntu-latest
+        timeout-minutes: 20
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
 
-            - name: Validate POSIX Syntax & Dry-Run Sync in OmniOS
+            - name: Validate POSIX Syntax & Dry-Run Sync in illumos
               uses: vmactions/omnios-vm@v1
               with:
                   usesh: true
+                  cache-after-prepare: true
+                  envs: "CI GITHUB_ACTIONS"
                   prepare: |
                       export PATH="/usr/gnu/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
                       if ! command -v python3 >/dev/null 2>&1; then
@@ -154,16 +167,17 @@ jobs:
     macos:
         name: 🍎 macOS (Darwin)
         runs-on: macos-latest
+        timeout-minutes: 15
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
 
-            - name: Set up Python
+            - name: Setup Python
               uses: actions/setup-python@v7
               with:
                   python-version: "3.x"
 
-            - name: Validate POSIX Syntax & Dry-Run Sync
+            - name: Validate POSIX Syntax & Dry-Run Sync in macOS
               run: |
                   for _f in profile.sh install.sh core/*.sh; do
                     sh -n "${_f}" || exit 1
@@ -171,8 +185,9 @@ jobs:
                   sh profile.sh sync --dry-run
 
     windows:
-        name: 🪟 Windows (MSYS2)
+        name: 🪟 Windows
         runs-on: windows-latest
+        timeout-minutes: 15
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
@@ -181,10 +196,10 @@ jobs:
               uses: msys2/setup-msys2@v2
               with:
                   msystem: UCRT64
-                  update: true
+                  update: false
                   install: python
 
-            - name: Validate POSIX Syntax & Dry-Run Sync in MSYS2
+            - name: Validate POSIX Syntax & Dry-Run Sync in Windows
               shell: msys2 {0}
               run: |
                   for _f in profile.sh install.sh core/*.sh; do
