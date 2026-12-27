@@ -50,14 +50,21 @@ def check_script(full_path, repo_root, fix=False):
     with open(full_path, "r", encoding="utf-8", errors="ignore") as f:
         lines = [l.rstrip("\r\n") for l in f]
 
-    if not lines or lines[0].strip() != "#!/usr/bin/env sh":
-        first = lines[0] if lines else "Arquivo vazio"
-        issues.append(
-            f"Shebang não-canônico: '{first}' (esperado: '#!/usr/bin/env sh')")
+    parts = rel_path.replace("\\", "/").split("/")
+    is_sourced_lib = (
+        any(d in parts for d in ("core", "lib", "library"))
+        and not (lines and lines[0].startswith("#!"))
+    )
 
-    content = "\n".join(lines)
-    if "set -eu" not in content:
-        issues.append("Modo defensivo ausente (esperado: 'set -eu')")
+    if not is_sourced_lib:
+        if not lines or lines[0].strip() != "#!/usr/bin/env sh":
+            first = lines[0] if lines else "Arquivo vazio"
+            issues.append(
+                f"Shebang não-canônico: '{first}' (esperado: '#!/usr/bin/env sh')")
+
+        content = "\n".join(lines)
+        if "set -eu" not in content:
+            issues.append("Modo defensivo ausente (esperado: 'set -eu')")
 
     for idx, line in enumerate(lines, 1):
         if re.search(r">\s*/dev/null(?!\")", line) or re.search(r"2>\s*/dev/null(?!\")", line):
