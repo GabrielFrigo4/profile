@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import filecmp
+import json
 import os
 import shutil
 import subprocess
@@ -51,6 +52,33 @@ def _links_match(dst: Path, src: Path) -> bool:
         return False
 
 
+def _normalize_wt_settings(path: Path) -> dict[str, object] | None:
+    """Parse Windows Terminal settings ignoring dynamic WSL profiles."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    profiles = data.get("profiles")
+    if isinstance(profiles, dict) and isinstance(profiles.get("list"), list):
+        kept = [p for p in profiles["list"] if not (isinstance(p, dict) and p.get("source") == "Microsoft.WSL")]
+        data = {**data, "profiles": {**profiles, "list": kept}}
+    return data
+
+
+def _files_match(src: Path, dst: Path, copy_only: bool) -> bool:
+    """Return True when SRC and DST match, tolerating WT dynamic WSL JSON rewrites."""
+    if not (src.is_file() and dst.is_file()):
+        return False
+    if filecmp.cmp(src, dst, shallow=False):
+        return True
+    if copy_only and src.name == "settings.json" and "windows-terminal" in src.parts:
+        a, b = _normalize_wt_settings(src), _normalize_wt_settings(dst)
+        return a is not None and b is not None and a == b
+    return False
+
+
 def sync_item(src: Path, dst: Path, mode: str = "sync", dry_run: bool = False, backup: bool = False, timestamp: str = "", copy_only: bool = False) -> None:
     """Synchronize, audit, or pull a single file or directory item."""
     if not src.exists():
@@ -70,7 +98,7 @@ def sync_item(src: Path, dst: Path, mode: str = "sync", dry_run: bool = False, b
         if src.is_dir() and dst.is_dir():
             ui.ok(f"[IN-SYNC-DIR] {dst}") if dirs_equal(src, dst) else ui.warn(f"[DRIFT-DIR] {dst}")
             return
-        ok_f = src.is_file() and dst.is_file() and filecmp.cmp(src, dst, shallow=False)
+        ok_f = _files_match(src, dst, copy_only)
         ui.ok(f"[IN-SYNC] {dst}") if ok_f else ui.warn(f"[DRIFT] {dst}")
         return
 
@@ -107,7 +135,7 @@ def sync_item(src: Path, dst: Path, mode: str = "sync", dry_run: bool = False, b
         if src.is_dir() and dst.is_dir() and dirs_equal(src, dst):
             ui.sub(f"[OK-DIR] {dst}")
             return
-        if src.is_file() and dst.is_file() and filecmp.cmp(src, dst, shallow=False):
+        if _files_match(src, dst, copy_only):
             ui.sub(f"[OK] {dst}")
             return
         if backup:

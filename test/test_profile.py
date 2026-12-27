@@ -120,6 +120,26 @@ class TestProfileSync(unittest.TestCase):
             other.write_text("no\n", encoding="utf-8")
             self.assertFalse(fs._links_match(dst, other))
 
+    def test_windows_terminal_ignores_dynamic_wsl_only(self) -> None:
+        """WT status ignores formatting and Microsoft.WSL entries, catching real drift."""
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            src = base / "windows-terminal" / "settings.json"
+            dst = base / "LocalState" / "settings.json"
+            src.parent.mkdir(parents=True)
+            dst.parent.mkdir(parents=True)
+            src.write_text('{\n\t"initialCols": 110,\n\t"profiles": {"list": [{"name": "PowerShell"}]}\n}\n', encoding="utf-8")
+            dst.write_text(
+                '{\n    "initialCols": 110,\n    "profiles": {\n        "list": [\n'
+                '            {"name": "PowerShell"},\n'
+                '            {"name": "podman-machine-default", "source": "Microsoft.WSL"}\n'
+                "        ]\n    }\n}\n",
+                encoding="utf-8",
+            )
+            self.assertTrue(fs._files_match(src, dst, copy_only=True))
+            dst.write_text('{\n    "initialCols": 120,\n    "profiles": {"list": [{"name": "PowerShell"}]}\n}\n', encoding="utf-8")
+            self.assertFalse(fs._files_match(src, dst, copy_only=True))
+
     def test_extensions_freebsd_mapping(self) -> None:
         """FreeBSD maps code/vscode binary to vscodium declarative target."""
         self.assertEqual(extensions.target_from_cli("code", os_name="FreeBSD"), "vscodium")
