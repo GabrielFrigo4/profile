@@ -19,3 +19,7 @@ always_on: true
 4. **Testes Antifrágeis & Localidade de Comportamento:**
     - Trate testes como parte central do sistema: valide invariantes, fronteiras, contratos e domínios inteiros (nunca hardcode casos triviais só para bater cobertura).
     - Co-localize metadados e specs junto ao código de origem; gere artefatos derivados automaticamente. Regressões de latência de boot (`bsh`) são defeitos do código, nunca descartadas como culpa do SO.
+
+5. **Data-Driven Design & Zero Comentários Freestyle:**
+    - Dobre conhecimento, mapeamentos, regras e fluxos de _dispatch_ em tabelas e estruturas declarativas (**Data-Driven / Table-Driven Design**, _Rule of Representation_); em C e _hot paths_, aplique **Data-Oriented Design (DOD)** com layouts contíguos.
+    - Proibição objetiva de comentários narrativos, freestyle ou desalinhados em código, configs, engines, repositórios, sites VPS e exploits (sem quebrar o exploit); mantenha apenas diretivas de sistema, separadores estruturais padronizados e documentação formal de símbolos.

@@ -11,8 +11,9 @@ Todo código produzido ou revisado deve ser compreensível em uma leitura rápid
 - **Taxonomia tripartite de comentários (alinhada a projetos canônicos):**
     1. _Sistema (permitido):_ shebangs (`#!/bin/sh` genérico, `#!/usr/bin/env sh` quando a baseline exigir, `#!/usr/libexec/flua`), pragmas, cabeçalhos de linter e diretivas de runtime (`;;; -*- lexical-binding: t; -*-`, `;;;###autoload`).
     2. _Estrutural (permitido quando a baseline adotar):_ separadores de seção padronizados (ex.: réguas de 64 `-` ou `### ===` em `Makefile` e `.gitignore`).
-    3. _Explicativo/narrativo (proibido):_ comentários `#`, `//`, `--` ou `/* ... */` narrando linha a linha o que o código já expressa — proibidos em código-fonte, configs e blocos de código dentro de Markdown/LaTeX.
-- **Documentação formal de símbolos:** em qualquer linguagem que separe comentários narrativos de documentação formal (docstrings ou doc-comments), ela é documentação — não comentário. Aplique integralmente a seção 2 abaixo.
+    3. _Explicativo/narrativo/freestyle (proibido):_ comentários `#`, `//`, `--` ou `/* ... */` narrando linha a linha o que o código já expressa ou comentários desalinhados/soltos: proibidos em código-fonte, configs, engines, repositórios, sites VPS, exploits (sem quebrar o exploit) e blocos de código dentro de Markdown/LaTeX.
+- **Engenharia Orientada a Dados (Rule of Representation):** dobre regras, mapeamentos, rotas e _dispatch_ em tabelas/estruturas declarativas (**Data-Driven / Table-Driven Design**) reduzindo ramificações `if/elif/switch`. Em C e _hot paths_, priorize **Data-Oriented Design (DOD)** com dados contíguos e despacho por tabela. Aplique a engines, repositórios, sites VPS e exploits sem alterar o resultado funcional do exploit.
+- **Documentação formal de símbolos:** em qualquer linguagem que separe comentários narrativos de documentação formal (docstrings ou doc-comments), ela é documentação, não comentário. Aplique integralmente a seção 2 abaixo.
 
 ## 2. Documentação Formal de Símbolos (Docstrings e Doc-Comments)
 

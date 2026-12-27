@@ -35,3 +35,4 @@ ms-python.vscode-python-envs
 # --- Syntax Highlighting & Assembly ---
 dan-c-underwood.arm
 thegreyghost.nasm
+xaver.clang-format

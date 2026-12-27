@@ -14,10 +14,11 @@ Diretrizes para análise estática, padronização POSIX, remoção de resíduos
 3. **Taxonomia tripartite de comentários:**
     - _Sistema (permitido):_ shebangs, pragmas, diretivas de linter (`shellcheck`, `noqa`, `lexical-binding`) e `# template:sync`.
     - _Estrutural (permitido):_ cabeçalho de 64 hífens e réguas 32/64 conforme `rules/tone-and-economy.md`.
-    - _Narrativo (proibido):_ comentários explicativos em código, configs ou blocos de código dentro de Markdown.
-4. **Documentação formal de símbolos (agnóstica de linguagem):** em qualquer linguagem que separe comentários narrativos de documentação formal (Python, Lisp/Elisp, Rust `///`, Zig `///`, Elixir `@doc`, Julia, Go, JSDoc/TSDoc, Javadoc, Doxygen, C# XML, Ruby YARD), trate-a como documentação, nunca comentário. Permitida apenas no topo do módulo (uma curta), tipos e funções/métodos (sem _string literals_ soltas no corpo), com sintaxe idiomática, primeira frase no imperativo com ponto final e contrato de parâmetros, retorno, efeitos colaterais e erros. Em Python, priorize `stdlib`, `PYTHONDONTWRITEBYTECODE=1 python3 -B` e `PYTHONUTF8=1 PYTHONIOENCODING=utf-8` em _pipes_.
-5. **Nomenclatura:** `kebab-case` público, `_snake_case` privado, `SNAKE_CASE` global.
-6. **Elevação segura e shift protegido:** verifique `doas` apenas quando `doas.conf` existir antes de recair em `sudo`:
+    - _Narrativo/freestyle (proibido):_ comentários explicativos, desalinhados ou narrativos em código, configs, engines, sites VPS, exploits (sem quebrar o exploit) ou blocos de código dentro de Markdown.
+4. **Engenharia Orientada a Dados (Rule of Representation):** substitua cadeias `if/elif/switch` de configuração, rotas ou _dispatch_ por tabelas e estruturas declarativas (**Data-Driven / Table-Driven Design**); em C e _hot paths_, adote **Data-Oriented Design (DOD)** com memória contígua.
+5. **Documentação formal de símbolos (agnóstica de linguagem):** em qualquer linguagem que separe comentários narrativos de documentação formal (Python, Lisp/Elisp, Rust `///`, Zig `///`, Elixir `@doc`, Julia, Go, JSDoc/TSDoc, Javadoc, Doxygen, C# XML, Ruby YARD), trate-a como documentação, nunca comentário. Permitida apenas no topo do módulo (uma curta), tipos e funções/métodos (sem _string literals_ soltas no corpo), com sintaxe idiomática, primeira frase no imperativo com ponto final e contrato de parâmetros, retorno, efeitos colaterais e erros. Em Python, priorize `stdlib`, `PYTHONDONTWRITEBYTECODE=1 python3 -B` e `PYTHONUTF8=1 PYTHONIOENCODING=utf-8` em _pipes_.
+6. **Nomenclatura:** `kebab-case` público, `_snake_case` privado, `SNAKE_CASE` global.
+7. **Elevação segura e shift protegido:** verifique `doas` apenas quando `doas.conf` existir antes de recair em `sudo`:
 
 ```sh
 ELEVATE=""
@@ -31,7 +32,7 @@ fi
 [ "$#" -ge 1 ] && shift 1
 ```
 
-7. **Permissões octais em 4 dígitos:** `0755` para executáveis/hooks/diretórios, `0644` para configs/docs, `0700`/`0600` para cofres/chaves, `0440` para `sudoers.d`.
+8. **Permissões octais em 4 dígitos:** `0755` para executáveis/hooks/diretórios, `0644` para configs/docs, `0700`/`0600` para cofres/chaves, `0440` para `sudoers.d`.
 
 ## 2. Refatoração Clean-Break (Zero-Cruft)
 

@@ -42,6 +42,12 @@ Para consultar especificações detalhadas, implementações de referência e sn
 | **Multiplexação de I/O**        | [`references/io-multiplexing.md`](references/io-multiplexing.md) | Loops de eventos de alta performance com `kqueue(2)` no FreeBSD/macOS, `epoll(7)` no Linux e `poll(2)` portátil.   |
 | **Concorrência & Threads**      | [`references/concurrency.md`](references/concurrency.md)         | Pthreads defensivo com `PTHREAD_MUTEX_ERRORCHECK`, atômicos padronizados `<stdatomic.h>` e prevenção de deadlocks. |
 
+## Data-Oriented Design (DOD) & Table-Driven Dispatch
+
+- **Layout de memória primeiro:** organize dados de _hot paths_ em arrays contíguos (`SoA` ou `AoS` alinhados a cache line) para maximizar localidade espacial e previsibilidade de branch; evite cadeias de ponteiros dispersos quando um índice em array plano resolve.
+- **Table-Driven Dispatch:** substitua cadeias `if/else if` ou `switch` extensas de comandos, opcodes, rotas e estados por tabelas estáticas `static const` (struct de entrada + ponteiro de função) indexadas ou percorridas deterministicamente.
+- **Comentários limpos em C:** zero comentários narrativos, freestyle ou desalinhados; permita apenas pragmas/diretivas de compilador, separadores estruturais padronizados e doc-comments formais (ex.: Doxygen) em headers, tipos e funções públicas.
+
 ## Flags Canônicas de Compilação & Sanitizers
 
 Todo projeto em C Moderno deve compilar sem avisos com compiladores conformes a C23 (Clang ou GCC modernos):
