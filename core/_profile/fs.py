@@ -35,6 +35,22 @@ def normalize_pulled(path: Path) -> None:
         subprocess.run([prettier, "--write", str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
 
 
+def _links_match(dst: Path, src: Path) -> bool:
+    """Return True when symlink DST resolves to the same target as SRC."""
+    try:
+        raw = os.readlink(dst)
+        if raw == str(src):
+            return True
+        if os.name == "nt":
+            norm_raw = raw.removeprefix("\\\\?\\")
+            norm_src = str(src).removeprefix("\\\\?\\")
+            if os.path.normcase(os.path.normpath(norm_raw)) == os.path.normcase(os.path.normpath(norm_src)):
+                return True
+        return dst.resolve() == src.resolve()
+    except OSError:
+        return False
+
+
 def sync_item(src: Path, dst: Path, mode: str = "sync", dry_run: bool = False, backup: bool = False, timestamp: str = "", copy_only: bool = False) -> None:
     """Synchronize, audit, or pull a single file or directory item."""
     if not src.exists():
@@ -48,7 +64,7 @@ def sync_item(src: Path, dst: Path, mode: str = "sync", dry_run: bool = False, b
                 ui.warn(f"[DRIFT-LINK] {dst}")
                 return
         elif dst.is_symlink():
-            ok_link = os.readlink(dst) == str(src)
+            ok_link = _links_match(dst, src)
             ui.ok(f"[IN-SYNC] {dst}") if ok_link else ui.warn(f"[DRIFT] {dst}")
             return
         if src.is_dir() and dst.is_dir():
@@ -83,7 +99,7 @@ def sync_item(src: Path, dst: Path, mode: str = "sync", dry_run: bool = False, b
 
     dst.parent.mkdir(parents=True, exist_ok=True)
     if dst.is_symlink():
-        if not copy_only and os.readlink(dst) == str(src):
+        if not copy_only and _links_match(dst, src):
             ui.sub(f"[OK] {dst}")
             return
         dst.unlink()

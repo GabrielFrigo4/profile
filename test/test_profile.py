@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "core"))
 
-from _profile import desktop, display, extensions, sync
+from _profile import desktop, display, extensions, fs, sync
 
 
 class TestProfileSync(unittest.TestCase):
@@ -21,17 +21,23 @@ class TestProfileSync(unittest.TestCase):
     def test_headless_sync_skips_gui_and_links_cli(self) -> None:
         """Headless mode syncs CLI/linters/multiplexers/agents and omits GUI."""
         with tempfile.TemporaryDirectory() as tmp:
-            old_env = {k: os.environ.get(k) for k in ("HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "PROFILE_HEADLESS")}
+            env_keys = ("HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "PROFILE_HEADLESS")
+            old_env = {k: os.environ.get(k) for k in env_keys}
             try:
+                is_win = os.name == "nt" or os.environ.get("MSYSTEM", "") != ""
                 os.environ["HOME"] = tmp
                 os.environ["XDG_CONFIG_HOME"] = f"{tmp}/.config"
                 os.environ["XDG_DATA_HOME"] = f"{tmp}/.local/share"
+                os.environ["USERPROFILE"] = tmp
+                os.environ["APPDATA"] = f"{tmp}/AppData/Roaming"
+                os.environ["LOCALAPPDATA"] = f"{tmp}/AppData/Local"
                 os.environ.pop("PROFILE_HEADLESS", None)
                 rc = sync.run_sync(ROOT, ["--headless"])
                 self.assertEqual(rc, 0)
                 self.assertTrue((Path(tmp) / ".tmux.conf").is_symlink())
                 self.assertTrue((Path(tmp) / ".clang-format").is_symlink())
-                self.assertTrue((Path(tmp) / ".config/zellij/config.kdl").is_symlink())
+                zellij_cfg = Path(tmp) / ("AppData/Roaming/zellij/config.kdl" if is_win else ".config/zellij/config.kdl")
+                self.assertTrue(zellij_cfg.is_symlink())
                 self.assertTrue((Path(tmp) / ".gemini/config/skills").is_symlink())
                 for gui in (".config/zed", ".config/Code", ".config/gtk-3.0", ".Xresources", ".xserverrc"):
                     self.assertFalse((Path(tmp) / gui).exists(), f"Unexpected GUI path: {gui}")
@@ -88,13 +94,31 @@ class TestProfileSync(unittest.TestCase):
         self.assertIn("gtk-sound-theme-name=ocean", out)
 
     def test_xauthority_permissions(self) -> None:
-        """Xauthority is created with strict 0600 permissions."""
+        """Xauthority is created with strict 0600 permissions on POSIX."""
         with tempfile.TemporaryDirectory() as tmp:
             h = Path(tmp)
             display.ensure_xauthority(h, "sync", False)
             xa = h / ".Xauthority"
             self.assertTrue(xa.is_file())
-            self.assertEqual(stat.S_IMODE(xa.stat().st_mode), 0o600)
+            if os.name != "nt":
+                self.assertEqual(stat.S_IMODE(xa.stat().st_mode), 0o600)
+
+    def test_links_match_handles_equivalent_paths(self) -> None:
+        """Symlink comparison succeeds when target resolves via an alias or alt path."""
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            real_dir = base / "real"
+            real_dir.mkdir()
+            target = real_dir / "item.txt"
+            target.write_text("ok\n", encoding="utf-8")
+            alias_dir = base / "alias"
+            alias_dir.symlink_to(real_dir, target_is_directory=True)
+            dst = base / "link.txt"
+            dst.symlink_to(target)
+            self.assertTrue(fs._links_match(dst, alias_dir / "item.txt"))
+            other = base / "other.txt"
+            other.write_text("no\n", encoding="utf-8")
+            self.assertFalse(fs._links_match(dst, other))
 
     def test_extensions_freebsd_mapping(self) -> None:
         """FreeBSD maps code/vscode binary to vscodium declarative target."""
