@@ -1,23 +1,21 @@
 ---
 name: latex-typesetting
-description: "ATIVE para criar ou compilar documentos científicos, relatórios e monografias em LuaLaTeX (LuaHBTeX) com PDF 2.0, fontspec/microtype, build isolado em build/ e redação acadêmica; para Markdown, READMEs e Mermaid, use technical-writing-standards."
+description: "ATIVE para criar, diagramar ou compilar documentos científicos, livros técnicos, mini-livros didáticos e relatórios em LuaLaTeX (LuaHBTeX) com PDF 2.0, Inter nativo, paginação 100% até o rodapé, 10 caixas canônicas, 6 famílias vetoriais, QA determinístico de PDF e redação rigorosa; para Markdown e Mermaid, use technical-writing-standards."
 ---
 
-# LaTeX Typesetting — Padrão Canônico LuaLaTeX & Redação Rigorosa
+# LaTeX Typesetting — Padrão Canônico LuaLaTeX, Paginação 100% & QA Editorial
 
-Diretrizes para documentos científicos, relatórios técnicos e monografias em **LuaLaTeX (`LuaHBTeX`)** mantendo diretórios `.tex` limpos, compilação determinística e tipografia moderna.
+Diretrizes para documentos científicos, relatórios técnicos, livros e mini-livros em **LuaLaTeX (`LuaHBTeX`)** mantendo fontes `.tex` limpos, compilação determinística em `build/`, preenchimento integral de página e QA vetorial rigoroso.
 
 ## 1. Motor Padrão Canônico (`LuaLaTeX`) & Isolamento (`-outdir=build`)
 
-**LuaLaTeX é o padrão canônico oficial e único default do ecossistema.** Todo projeto novo e existente deve ser escrito nativamente para LuaLaTeX desde o preâmbulo (Clean-Break, sem retrocompatibilidade ou fallback para `pdflatex`).
+**LuaLaTeX é o padrão canônico oficial e único default do ecossistema.** Todo projeto novo e existente deve ser escrito nativamente para LuaLaTeX desde o preâmbulo (Clean-Break, sem fallback para `pdflatex`).
 
-- **Invariante Clean Outdir:** Compiladores TeX (`lualatex`, `bibtex`, `biber`) geram dezenas de auxiliares (`.aux`, `.bbl`, `.blg`, `.log`, `.out`, `.toc`, `.fls`, `.synctex.gz`). Toda compilação deve redirecionar saídas intermediárias e PDFs para `build/` (ignorado no Git), preservando intacto o diretório-fonte `.tex`.
-- **Pipeline Canônico:** Fontes (`main.tex`, `referencias.bib`, `figuras/`) → `latexmk -lualatex -outdir=build` (ou fallback `lualatex`/`bibtex`) → `build/main.pdf`.
-- **Exceções Externas Raras:** Motores legados (`pdflatex` ou `xelatex`) só devem ser usados quando uma plataforma, editora ou repositório de terceiros explicitamente rejeitar `lualatex` ou `\directlua`. Mesmo nesses casos raros, prefira preâmbulos limpos sem dependências desnecessárias e sinalize a exceção.
+- **Invariante Clean Outdir:** redirecione auxiliares (`.aux`, `.bbl`, `.blg`, `.log`, `.out`, `.toc`, `.fls`, `.synctex.gz`) e intermediários para `build/` (ignorado no Git), preservando intacto o diretório-fonte `.tex`.
+- **Pipeline Canônico:** Fontes (`main.tex`, `style/`, `chapters/`, `referencias.bib`) → `latexmk -lualatex -outdir=build` (ou `lualatex` em múltiplas passadas) → `build/` → `dist/`.
+- **Exceções Externas Raras:** use `pdflatex` ou `xelatex` apenas quando uma editora ou plataforma externa rejeitar `lualatex` ou `\directlua`.
 
-## 2. Poder Nativo do LuaLaTeX (Sem Over-Engineering)
-
-Aproveite as capacidades intrínsecas do motor LuaHBTeX onde geram ganho real de qualidade e manutenção:
+## 2. Poder Nativo do LuaLaTeX & Paginação Editorial 100%
 
 - **PDF 2.0 & Compressão Nativa (Antes de `\documentclass`):**
     ```latex
@@ -28,26 +26,26 @@ Aproveite as capacidades intrínsecas do motor LuaHBTeX onde geram ganho real de
       pdf.setobjcompresslevel(3)
     }
     ```
-- **Tipografia OpenType & Unicode Nativo (`fontspec`):** Use `\usepackage{fontspec}` + `\defaultfontfeatures{Ligatures=TeX}` com fontes OpenType (`TeX Gyre Heros`, `Fira Sans`, `Roboto`, `DejaVu Sans Mono`, `Latin Modern Roman`). **Nunca** use `\usepackage[utf8]{inputenc}`, `\usepackage[T1]{fontenc}`, `fix-cm`, `glyphtounicode`, `\pdfgentounicode=1`, `[pdftex]` em `graphicx` ou `\DeclareUnicodeCharacter`.
-- **Microtipografia Completa (`microtype`):** Carregue `\usepackage{microtype}` — em LuaLaTeX, tanto protrusão de margem quanto expansão de glifos operam nativamente sobre fontes OpenType.
-- **Controle de Viúvas e Órfãs (`lua-widow-control`):** Em livros e monografias longas (`book.tex`, handbooks), inclua `\usepackage{lua-widow-control}` para eliminar linhas viúvas/órfãs automaticamente via Lua sem alterar a mancha gráfica.
-- **Grafos em Lua & Memória Dinâmica:** Use `\usetikzlibrary{graphdrawing}` para posicionamento algorítmico automático em TikZ e aproveite a alocação dinâmica de memória do LuaTeX sem estouros em livros densos.
-- **Lua Pragmática (`\directlua` / `luacode`):** Use Lua embutida para utilidades tipográficas reais e cálculos determinísticos dentro do documento; não duplique em Lua pipelines externos que já possuem geradores próprios (como scripts Python de benchmarks).
+- **Fontes OpenType Portáveis (`fontspec`, zero `Inter Display`):** use `\usepackage{fontspec}` + `\defaultfontfeatures{Ligatures=TeX}` com **`Inter` nativo do TeX Live** (Regular/Bold/Italic/BoldItalic; nunca `Inter Display`) e `DejaVu Sans Mono` para código (`TeX Gyre Pagella` / `Latin Modern Roman` para corpo serifado). **Nunca** use `inputenc`, `fontenc`, `fix-cm`, `glyphtounicode`, `\pdfgentounicode=1` ou `[pdftex]`.
+- **Microtipografia + Preenchimento 100% da Página:** carregue `\usepackage{microtype}`, `geometry` com **`heightrounded`**, **`\flushbottom`** com micro-elasticidade vertical, figuras/diagramas sempre em **`figure[htbp]`** protegidos por `flafter` e `placeins` (`\FloatBarrier`), tabelas longas em `xltabular` e **`\usepackage{lua-widow-control}`** ao final do preâmbulo (instalado de verdade no TeX Live, sem contornos).
+- **Determinismo e Segurança:** fixe a data de capa por metadado + `SOURCE_DATE_EPOCH`; use `listings` (nunca `minted`/`-shell-escape`) e `\directlua` para diagnósticos reais (como medição exata de escala de diagramas no `.log`).
 
-## 3. Sincronização de Código com Listagens (`Listings` / `Minted`)
+## 3. Sincronização de Código com Listagens (`listings`)
 
-Para trechos de implementação apresentados em documentos científicos:
+Para trechos de implementação apresentados em documentos técnicos:
 
-1. Mantenha o código-fonte compilável e testável em seu diretório original (ex.: `src/algoritmo.cpp`).
-2. Inclua dinamicamente via `\lstinputlisting[language=C++]{../src/algoritmo.cpp}` ou script acionado antes da compilação no `Makefile`.
-3. Valide no `pre-commit` ou CI que listagens e artefatos embarcados não divergem da fonte original.
+1. Mantenha o código-fonte compilável e testável em seu diretório original (ex.: `src/algoritmo.cpp`) ou em blocos `codewalk` auditáveis.
+2. Inclua dinamicamente via `\lstinputlisting[language=C++]{../src/algoritmo.cpp}` quando vinculado a código de repositório.
+3. Valide no `pre-commit` ou CI que listagens embarcadas não divergem da fonte original e que `literate` preserva operadores copiáveis (`-`, `=`).
 
 ## 4. Módulos de Referência
 
-| Subdomínio                     | Conteúdo Coberto                                                               | Referência                                                                     |
-| :----------------------------- | :----------------------------------------------------------------------------- | :----------------------------------------------------------------------------- |
-| **Makefile & `.gitignore`**    | Receita POSIX silenciosa (`bmake`/`gmake`) com `-lualatex` e `-outdir=build`   | [`references/makefile-and-gitignore.md`](references/makefile-and-gitignore.md) |
-| **Redação Acadêmica No-Fluff** | Teste do leitor não-nativo, voz impessoal, precisão terminológica e Math-First | [`references/academic-writing.md`](references/academic-writing.md)             |
+| Subdomínio                           | Conteúdo Coberto                                                                                    | Referência                                                                     |
+| :----------------------------------- | :-------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------- |
+| **Paginação 100% & Catálogo Visual** | `\flushbottom`, floats, `lua-widow-control`, 10 caixas, 6 famílias vetoriais (zero print), HTML/CSS | [`references/editorial-layout.md`](references/editorial-layout.md)             |
+| **QA Determinístico & Selo Ouro**    | Gates `.log`, `%PDF-2.0`, UPM de `Inter` no `PyMuPDF`, branco `<= 28%`, 240 DPI e loop recursivo    | [`references/pdf-qa-and-seal.md`](references/pdf-qa-and-seal.md)               |
+| **Makefile & `.gitignore`**          | Receita POSIX silenciosa (`bmake`/`gmake`) com `-lualatex` e `-outdir=build`                        | [`references/makefile-and-gitignore.md`](references/makefile-and-gitignore.md) |
+| **Redação Acadêmica No-Fluff**       | Teste do leitor não-nativo, voz impessoal, precisão terminológica e Math-First                      | [`references/academic-writing.md`](references/academic-writing.md)             |
 
 ## 5. Fontes Oficiais & Referências Seminais
 

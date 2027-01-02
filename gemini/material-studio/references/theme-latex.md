@@ -1,79 +1,68 @@
-# Módulo — Catálogo Opt-In de Temas Visuais em LuaLaTeX (PDF 2.0)
+# Módulo — Catálogo Opt-In de Temas Visuais e Paginação Editorial em LuaLaTeX (PDF 2.0)
 
-Catálogo de temas visuais pré-definidos da `material-studio` para documentos LaTeX. **Regra de ativação: 100% OPT-IN.** Nunca aplique um tema deste catálogo automaticamente em pedidos genéricos; use-o somente quando o usuário solicitar o tema pelo nome (ou pedir explicitamente para reutilizar o padrão de uma coleção anterior).
+Catálogo de temas visuais e base de diagramação editorial da `material-studio` para documentos LuaLaTeX. **Regra de ativação dos temas nomeados: 100% OPT-IN** (use um tema nomeado somente sob pedido explícito ou ao reutilizar o padrão de uma coleção). A **Base Universal de Paginação Editorial 100%** abaixo vale para todo livro, monografia ou mini-livro em LuaLaTeX.
 
-## 1. Base Universal LuaLaTeX (Comum a Todos os Temas)
+## 1. Base Universal LuaLaTeX & Paginação Editorial 100%
 
-Todo documento LaTeX gerado adota **`lualatex`** como motor padrão (dispensando `inputenc` e `fontenc` legados):
+Todo documento LaTeX adota **`lualatex`** como motor padrão (sem `inputenc` nem `fontenc` legados), emitindo **PDF 2.0 nativo** antes de `\documentclass` via `\directlua{pdf.setmajorversion(2); pdf.setminorversion(0); pdf.setcompresslevel(9); pdf.setobjcompresslevel(3)}` (não habilite `\DocumentMetadata{pdfversion=2.0}` em TeX Live Debian/Ubuntu devido a conflito de `pdfmanagement-testphase` com `tcolorbox` + `hyperref`):
 
-- **Fontes modernas e cautela com PDF 2.0:** carregue `fontspec` e `microtype`; **não** habilite `\DocumentMetadata{pdfversion=2.0}` por padrão em TeX Live Debian/Ubuntu (`pdfmanagement-testphase` pode entrar em loop infinito no `\end{document}` ao combinar com `tcolorbox` + `hyperref`) — use-o apenas após validar com `timeout 15s` no `probe-first`, e prefira fontes limpas disponíveis no ambiente (ex.: `Inter` ou `TeX Gyre Heros` para sans-serif, `TeX Gyre Pagella` ou `Latin Modern` para serifado, `DejaVu Sans Mono` para código).
-- **Datas dinâmicas nativas em PT-BR (sem depender de locale do SO):** utilize macros baseadas em `\day`, `\month` e `\year` (ou `\directlua{}`) para capa e edição atual, preservando datas históricas fixas no corpo do texto.
-- **Proteção contra quebras e estouros:**
-    - Quebra segura de URLs longas: `\def\UrlBreaks{\do\/\do-\do_\do.\do=\do?\do&}` + `\sloppy` em URLs/monoespaçados longos.
-    - Notas de rodapé íntegras: `\interfootnotelinepenalty=10000`.
-    - Proteção anti-órfão em títulos de seção: `\needspace{4\baselineskip}` antes de `\section` e `\needspace{3\baselineskip}` antes de `\subsection` (com `\nopagebreak` antes da régua horizontal).
-    - Listagens copiáveis: em `listings`, mapeie `literate={-}{{-}}1 {=}{{=}}1` para evitar corrupção de operadores ao copiar do PDF.
-    - Auto-numeração de banners e referências dinâmicas: faça `\chapterbanner` prefixar automaticamente `Capítulo \thechapter` após `\refstepcounter{chapter}` (nunca passe número literal de capítulo no argumento do banner) e referencie capítulos/seções sempre via `\label{...}`/`\ref{...}` (nunca `Seção~8.2` hardcoded), garantindo renumeração segura sem dessincronização.
-    - Rodapé sem dependência frágil: use `\AtEndDocument{\label{DocLastPage}}` quando `lastpage.sty` não estiver instalado.
-    - **Hiperlinks, cabeçalho e sumário sem colisões:** ao reiniciar `\setcounter{section}{0}` em documentos `article` com múltiplos capítulos, redefina também `\renewcommand{\theHsection}{\thechapter.\arabic{section}}` para evitar `duplicate destination` no `hyperref`; use `headheight=20pt` no `geometry` com `fontspec` (`Inter`) para evitar warnings do `fancyhdr`; e ajuste `\usepackage{tocloft}` (`\setlength{\cftsecnumwidth}{2.6em}`) para evitar sobreposição entre números/rótulos e títulos no Sumário.
+- **Fontes nativas portáveis do TeX Live (zero `Inter Display`):** use **`Inter`** (Regular/Bold/Italic/BoldItalic do pacote `inter` do TeX Live) para corpo e títulos (`\DisplayFont` sobre `Inter` em peso `Bold`/`SemiBold`), `DejaVu Sans Mono` para código e `TeX Gyre Pagella` / `Latin Modern` quando serifado for solicitado. Nunca declare `Inter Display`, pois não acompanha o TeX Live nem o `ubuntu-latest`.
+- **Aproveitamento de 100% da página até o rodapé (`\flushbottom` + `heightrounded`):**
+    - Declare `\usepackage[a4paper, ..., heightrounded]{geometry}` para que `\textheight` seja múltiplo exato de `\baselineskip`, acompanhado de `\flushbottom`.
+    - Forneça micro-elasticidade vertical controlada (sem abrir vazios entre parágrafos): `\setlength{\parskip}{5.5pt plus 2.5pt minus 1pt}`, `\titlespacing*{\section}{0pt}{11pt plus 4pt minus 2pt}{5pt plus 1.5pt minus 1pt}`, `\titlespacing*{\subsection}{0pt}{8pt plus 3pt minus 1.5pt}{3pt plus 1pt minus 0.5pt}`, `before skip=7pt plus 3pt minus 1.5pt` e `after skip=7pt plus 3pt minus 1.5pt` nas `tcolorbox`, e `\textfloatsep`/`\intextsep` em `10pt plus 4pt minus 2pt`.
+    - **Diagramas sempre como float (`figure[htbp]`):** nunca renderize `diagrama` como bloco não-flutuante indivisível. Envolva o container `tcolorbox` (sem `breakable`) dentro de `figure[htbp]`, carregue `\usepackage{flafter}` e `\usepackage{placeins}` (`\FloatBarrier` antes de cada capítulo/parte) e recalibre frações de float para evitar páginas com figura isolada: `\topfraction=0.85`, `\bottomfraction=0.75`, `\textfraction=0.12`, `\floatpagefraction=0.78`, `topnumber=2`, `bottomnumber=2`, `totalnumber=3`.
+    - **Caixas quebráveis + tabelas longas + `lua-widow-control`:** todas as caixas de texto/prova/código usam `breakable` (apenas `colamental`, de 3–5 linhas, permanece `unbreakable`); tabelas com mais de ~12 linhas usam `xltabular` (quebrável com cabeçalho repetido) e tabelas curtas usam `table[htbp]`. Carregue `\usepackage{lua-widow-control}` ao **final do preâmbulo** (após `geometry`, `microtype`, `fancyhdr`, `hyperref`) com `\lwcsetup{disablecmds={chapterbanner,partbanner,colamental}}` e `before upper={\lwcdisable}` em pills `breakable` se houver conflito de altura.
+    - **Quebra de capítulo adaptativa:** use `\clearpage` apenas em aberturas de `\part` (obras longas) ou quando solicitado explicitamente; em capítulos comuns, use `\FloatBarrier\needspace{14\baselineskip}\vspace{14pt plus 6pt minus 4pt}` para eliminar páginas intermediárias semi-vazias.
+- **Determinismo e higiene técnica:**
+    - **Data determinística:** prefira `\BookEditionDate` fixa vinda do metadado/selo e `SOURCE_DATE_EPOCH` no build (evite data mutável do relógio em coleções versionadas).
+    - Quebra de URLs: `\def\UrlBreaks{\do\/\do-\do_\do.\do=\do?\do&}`; notas íntegras: `\interfootnotelinepenalty=10000`; `listings` com `literate={-}{{-}}1 {=}{{=}}1` (zero `minted` / zero `-shell-escape`).
+    - Auto-numeração segura: `\chapterbanner` chama `\refstepcounter` (nunca número literal), `\renewcommand{\theHsection}{\thechapter.\arabic{section}}` para evitar `duplicate destination` no `hyperref`, `headheight=20pt` no `geometry`, `\usepackage{tocloft}` calibrado e `\AtEndDocument{\immediate\write\@auxout{\string\newlabel{DocLastPage}{{}{\thepage}{}{}{}}}}`.
+    - **Medidor de escala via Lua no `diagrama`:** meça a largura natural do conteúdo contra `\linewidth` dentro de `diagrama` e emita `[SYNTH-QA] fig=X.Y scale=...` no `.log` antes de aplicar `adjustbox`, permitindo barrar reduções excessivas (`< 0.72`) sem depender de heurística frágil de fonte.
 
-## 2. Os 4 Temas Visuais Genéricos (Nomes Agnósticos a Assunto)
+## 2. Catálogo Canônico de 10 Caixas (3 Camadas) & 6 Famílias 100% Vetoriais
 
-Qualquer tema abaixo pode ser aplicado a qualquer disciplina ou domínio (engenharia, matemática, direito, negócios, bioquímica).
+Em livros técnicos e mini-livros didáticos, mantenha o vocabulário visual fechado (máximo de **1 a 2 caixas consecutivas** sem prosa fluida entre elas):
+
+1. **Camada Narrativa & Pedagógica (6 pills `breakable`, 6 acentos controlados):** `problema` (azul — motivação/pergunta central), `intuicao` (teal — modelo mental e tradução de jargão/notação, absorve `traduzindo`), `autocontida` (roxo — pré-requisito no ponto de uso), `passoapasso` (verde — derivação numérica, execução ou estudo de caso), `desafio` (âmbar — pergunta ativa / ideia-"eureka" de exercício com `\dica{...}` embutida, evolui `parepense`) e `pegadinha` (carmim — contraexemplo, UB, falha clássica ou vulnerabilidade).
+2. **Camada de Domínio Técnico (3 ambientes `breakable` sóbrios na paleta da trilha/ardósia):** `proofbox` (teoremas, lemas e demonstrações com `\qedsymbol`), `codewalk` (sobre `listings`, cobrindo C/C++/Python/SQL/VHDL/Shell e Assembly via perfil de linguagem) e `tradeoff` (matriz de decisão, invariante arquitetural ou contraste pontual de evolução histórica quando pedagogicamente essencial).
+3. **Camada de Fechamento (1 cartão escuro `unbreakable`):** `colamental` (`#0F172A` + rótulo claro, 3–5 linhas de síntese por capítulo).
+4. **6 Famílias de Imagens 100% Vetoriais e Autorais (zero print/extração raster de livros originais):**
+    - **Conceitual / Arquitetural:** `tikz` (`positioning`, `fit`, `backgrounds`, `arrows.meta`, `shapes.multipart`).
+    - **Grafos, Árvores & Autômatos:** `tikz` (`graphs`, `automata`, `calc`) + `forest`.
+    - **Quantitativo & Geométrico:** `pgfplots` (`compat=1.18`) + `tikz` geométrico.
+    - **Memória, Bits, Pacotes & Hex (`\memlayout` / `\bitfield`):** macros em `tikz` (`matrix`) + `tabular` monoespaçado (sem depender de `bytefield.sty`).
+    - **Sequência & Protocolos:** `pgf-umlsd` ou macro enxuta em `tikz`.
+    - **Hardware, Circuitos & Timing:** `circuitikz` + `tikz-timing`.
+
+## 3. Os 4 Temas Visuais Genéricos (Opt-In, Nomes Agnósticos a Assunto)
+
+Qualquer tema abaixo aplica-se a qualquer disciplina quando solicitado explicitamente:
 
 ### Tema 1: `slate-cards` (Cartões Estruturados Serifados)
 
-- **Perfil visual:** rigor acadêmico de referência e consulta rápida (inspirado em compêndios de definições e glossários).
-- **Tipografia:** corpo serifado (`TeX Gyre Pagella` / `mathpazo`), títulos e rótulos em sans-serif (`Inter` / `TeX Gyre Heros`).
+- **Perfil:** rigor acadêmico de referência e consulta rápida (`TeX Gyre Pagella` no corpo, `Inter` nos títulos).
 - **Paleta:** `navy` `#1B365D`, `boxbg` `#F5F7FA`, `muted` `#475569`, `teal` `#246A73`, `tealbg` `#F2F8F9`, `rulegray` `#CBD5E1`.
-- **Componentes característicos:**
-    - `chapterbanner`: cartão sólido azul-marinho (`arc=3pt`), rótulo superior pequeno em caixa alta, título branco grande e subtítulo suave (`navy!15!white`).
-    - `defbox{Título}{Referência}`: caixa `breakable` com borda esquerda de `3pt` em `navy`, barra superior sólida `navy` com título à esquerda e referência de seção/página alinhada à direita (`\hfill`).
-    - `notebox{Título}`: caixa complementar em `teal`/`tealbg` para notas, observações e alertas.
-    - Cabeçalho superior minimalista cinza (`\headrulewidth=0.4pt`) e rodapé centralizado `Página X de Y`.
+- **Componentes:** `chapterbanner` sólido azul-marinho, `defbox{Título}{Ref}` `breakable` com barra esquerda de `3pt`, `notebox{Título}`, cabeçalho minimalista cinza e rodapé `Página X de Y`.
 
 ### Tema 2: `cobalt-pills` (Pílulas Flutuantes Sans-Serif)
 
-- **Perfil visual:** moderno, limpo e de alta escaneabilidade para resumos autocontidos e apostilas visuais.
-- **Tipografia:** corpo integralmente sans-serif (`TeX Gyre Heros` / `Inter`, `linespread=1.14`, `parskip=5pt`) com matemática limpa.
-- **Paleta:** `navy` `#1B365D` (`navybg` `#F4F7FA`), `teal` `#0F766E` (`tealbg` `#F0FDFA`), `amber` `#B45309` (`amberbg` `#FFFBEB`), `slate` `#475569`, `border` `#CBD5E1`, `algframe` `#76869E` (`algbg` `#F8FAFC`).
-- **Componentes característicos:**
-    - `bannerbox` (`navy`) seguido imediatamente de `mapbox` (bloco leve de visão geral / `Mapa do capítulo`).
-    - Caixas com **pílula flutuante** (`attach boxed title to top left={xshift=8pt, yshift=-2mm}`) e barra esquerda de `3pt` em 3 famílias semânticas: `conceptbox` (`navy`), `toolbox` (`teal`) e `alertbox` (`amber`).
-    - `algobox`: caixa dedicada para algoritmos/pseudocódigo com barra de título suave (`#E8EBEF`).
+- **Perfil:** moderno e escaneável para resumos autocontidos (`Inter`, `linespread=1.14`, `parskip=5.5pt plus 2.5pt minus 1pt`).
+- **Paleta:** `navy` `#1B365D`, `teal` `#0F766E`, `amber` `#B45309`, `slate` `#475569`, `border` `#CBD5E1`.
+- **Componentes:** `bannerbox` + `mapbox`, pílulas flutuantes (`conceptbox`, `toolbox`, `alertbox`) e `algobox`.
 
 ### Tema 3: `emerald-socratic` (Trilha Socrática em Caixas Semânticas)
 
-- **Perfil visual:** didático, vibrante e guiado passo a passo para resoluções comentadas e tutoriais ativos.
-- **Tipografia:** sans-serif limpa (`Inter` / `DejaVu Sans`), espaçamento generoso, tabelas leves sem grades verticais com cabeçalho menta.
-- **Paleta:** gradiente/barra esmeralda (`#047857` → `#10B981`), cinza-ardósia (`#475569`), menta (`#ECFDF5`), índigo (`#EEF2FF`), coral (`#FEF2F2`), ciano (`#ECFEFF`), lilás (`#F5F3FF`) e ardósia escuro (`#0F172A`).
-- **Componentes característicos:**
-    - Banner superior esmeralda com _badge_ arredondado de categoria/nível.
-    - Sistema de **8 caixas semânticas** padronizadas em Title Case: _O Problema_, _Traduzindo os Termos_, _Pare e Pense (Antes de Olhar!)_ (com dica interna destacada), _Caixinha Autocontida_, _Alerta de Pegadinha_, _Por que Não Usamos Isso Aqui?_, _Passo a Passo Sem Saltos_ e cartão escuro `#0F172A` _Cola Mental em 3 Linhas_.
+- **Perfil:** didático e guiado passo a passo para resoluções comentadas e tutoriais ativos (`Inter` + `DejaVu Sans Mono`).
+- **Paleta:** esmeralda (`#047857` → `#10B981`), azul `#1D4ED8`, teal `#0F766E`, roxo `#6D28D9`, âmbar `#B45309`, carmim `#BE123C` e ardósia escuro `#0F172A`.
+- **Componentes:** banner esmeralda com _badge_ de nível e o catálogo das 10 caixas canônicas (ou 9 camadas de `problem-guided.md`).
 
-### Tema 4: `editorial-matrix` (Livro Técnico Híbrido Publicável — Base Visual V6)
+### Tema 4: `editorial-matrix` (Livro Técnico Híbrido Publicável)
 
-- **Perfil visual:** livro técnico multi-capítulo combinando autoridade editorial e ritmo pedagógico ativo, inteiramente parametrizado por macros genéricas em TikZ puro (zero `tcolorbox`) para edição futura sem risco de deriva.
-- **Tipografia:** `Inter` no corpo, `\MatrizDisplayFont` (`Inter Display`) em títulos/banners e `DejaVu Sans Mono` em código; capa executiva com arte vetorial genérica (`\MatrizCoverArt`), data dinâmica em PT-BR, front matter em algarismos romanos (`Página i`) e corpo com `Página X de Y`.
-- **Macros genéricas obrigatórias (Base V6):**
-    - `\chapterbanner[tema]{ato}{tag}{título}{subtítulo}` apoiada por `\MatrizSetBannerTheme{tema}` (temas por ato: `navy`, `onda1`, `onda2`, `estrategia`) + `Mapa do capítulo`.
-    - `\cardbadge{cor}{rótulo}` nos cabeçalhos das 8 caixas pedagógicas unificadas (`cenario`, `traduzindo`, `parepense`, `autocontida`, `pegadinha`, `descartado`, `walkthrough` e cartão escuro `colamental`).
-    - Tabelas leves com zebra automática via `etoolbox` (`\AtBeginEnvironment{tabularx}{\rowcolors{2}{white}{ZebraRow}}`) + `\arrayrulecolor{SlateBorder!55}` e cabeçalho menta.
-    - Siglas clicáveis `\sigla[alvo]{texto}` (`\hyperref[gloss:#1]{#2}`) ligadas diretamente às âncoras `\phantomsection\label{gloss:...}` no Glossário.
+- **Perfil:** livro técnico/mini-livro multi-capítulo combinando autoridade editorial e ritmo pedagógico ativo sobre `Inter` nativo + `DejaVu Sans Mono` (capa executiva vetorial, selo de fidelidade, front matter limpo e corpo `Página X de Y`).
+- **Componentes:** `\partbanner`, `\chapterbanner` adaptativo com paletas por trilha, catálogo das 10 caixas canônicas, tabelas zebra via `etoolbox` (`\aboverulesep=0pt`, `\belowrulesep=0pt`, `\extrarowheight=2.8pt`) e siglas clicáveis `\sigla[alvo]{texto}` ligadas a `\phantomsection\label{gloss:...}`.
 
-## 3. Acabamento de Precisão em Cartões (`tcolorbox` e TikZ Puro)
+## 4. Acabamento de Precisão em Cartões (`tcolorbox` e TikZ Puro)
 
-1. **Barra lateral recortada na curva + sombra sem `Overfull \hbox`:**
-    - **TikZ puro (ambientes TeX enxutos sem `tcolorbox`, 100% portável):** declare `\pgfdeclarelayer{cardbg}` e `\pgfsetlayers{cardbg,main}` e desenhe fundo + barra esquerda dentro de `\begin{scope}\clip[rounded corners=5.5pt] (box.south west) rectangle (box.north east); ... \end{scope}` na camada `cardbg`, fechando por fora com `\draw[borda, line width=0.45pt, rounded corners=5.5pt]`. Ao adicionar sombra deslocada (`xshift=1.1pt, yshift=-1.4pt`) na camada `cardbg`, envolva o `\fill` da sombra em `\begin{pgfinterruptboundingbox}...\end{pgfinterruptboundingbox}` para impedir que o deslocamento gere `Overfull \hbox` de `~1.0pt`. Nunca desenhe `\fill rectangle` ancorado em `box.north west` sem `\clip`.
-    - **Com `tcolorbox` (`\usepackage[most]{tcolorbox}` + `breakable`):** desenhe a faixa esquerda dentro de `underlay={\begin{tcbclipframe}\fill[cor] (frame.north west) rectangle ([xshift=3.8pt]frame.south west);\end{tcbclipframe}}` (nunca `borderline west` solto sobre `arc`).
-2. **Contraste de hiperlinks dentro de cartões escuros (`colorlinks=true`):** `\color{white}` não sobrescreve `linkcolor` global do `hyperref`. Dentro de cartões escuros (como `colamental` `#0F172A`), inclua localmente `\hypersetup{linkcolor=MintHeader}` (ou cor clara equivalente) dentro do `minipage`/`lrbox` para manter siglas e links legíveis sem alterar o restante do documento.
-3. **Sub-blocos internos arredondados:** nunca use `\colorbox` ou `\fcolorbox` sem cantos arredondados para blocos internos como _Dica_ ou _Fórmula_; envolva-os em nós TikZ ou mini-`tcolorbox` com `rounded corners=4pt`, borda fina (`0.45pt`) e padding interno generoso (`inner xsep=9pt, inner ysep=5.5pt`).
-4. **Ordem semântica de títulos e capitalização técnica:** integre o título ao topo interno do cartão (evitando pílulas desenhadas após o corpo que invertem a ordem de extração de texto no PDF) e aplique `\MakeUppercase` apenas ao rótulo da categoria (`\cardbadge`), preservando a capitalização técnica do subtítulo (ex.: `mDeBERTa-v3`, `int8`, `LFM2.5-350M`).
-5. **Alinhamento exato à margem direita sem `Overfull \hbox`:** fixe `minimum width=\dimexpr\linewidth - 1pt\relax` e `text width=\dimexpr\linewidth - 27pt\relax` no nó do cartão para alinhar à régua dos banners e tabelas com zero overflow.
-
-## 4. Quebra por Capítulo, Tabelas Limpas e Higiene Editorial (`book` / `article`)
-
-- **Quebra de página por capítulo como padrão:** inicie cada capítulo/apêndice em nova página (`\clearpage` no banner), salvo pedido explícito de modo compacto.
-- **Tabelas `booktabs` + `\rowcolor` sem fresta branca:** zere `\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}` e compense com `\setlength{\extrarowheight}{2.5pt}` para manter o cabeçalho colorido contínuo.
-- **Recuo pendente seguro em listas compactas (`Cola Mental`):** ao usar `\everypar{\hangindent=1.15em\hangafter=1\relax}`, **sempre** feche `\hangafter=1` com `\relax` (sem `\relax`, itens iniciados por dígito como `1.` são absorvidos pelo parser numérico do TeX).
-- **Sumário, bookmarks, diagramas e URLs:** estilize `\@makeschapterhead` na classe `book` para integrar o Sumário à paleta (sem vão branco excessivo); envolva setas/matemática em títulos de seção com `\texorpdfstring{...}{...}` (`0` warnings de `hyperref`); evite hifenização dentro de nós de diagramas TikZ; aplique `\raggedright` em apêndices de URLs longas.
+1. **Barra lateral recortada na curva + sombra sem `Overfull \hbox`:** em `tcolorbox`, desenhe a barra esquerda via `underlay={\begin{tcbclipframe}\fill[cor] (frame.north west) rectangle ([xshift=3.8pt]frame.south west);\end{tcbclipframe}}`. Em TikZ puro, use camada `cardbg` com `\clip[rounded corners=5.5pt]` e envolva sombras em `pgfinterruptboundingbox`.
+2. **Contraste em cartões escuros (`colorlinks=true`):** aplique localmente `\hypersetup{linkcolor=MintHeader}` dentro de `colamental` (`#0F172A`) para preservar contraste de links.
+3. **Sub-blocos arredondados e ordem semântica:** envolva `\dica{...}` em mini-`tcolorbox` arredondado (`arc=4pt`, borda `0.45pt`); aplique `\MakeUppercase` apenas ao rótulo da categoria, preservando capitalização técnica do título; feche `\everypar{\hangindent=1.15em\hangafter=1\relax}` com `\relax`; envolva matemática/setas em títulos com `\texorpdfstring{...}{...}` e evite hifenização em nós TikZ.

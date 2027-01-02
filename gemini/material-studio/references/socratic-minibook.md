@@ -1,30 +1,28 @@
-# Módulo — Mini-Livro Didático Autocontido (Destilação de Livros, Notas e Slides)
+# Módulo — Mini-Livro Didático Autocontido (Destilação de Obras Técnicas)
 
-Especialização modular da `material-studio` para transformar fontes longas ou densas — livros técnicos (200 a 1000+ páginas, inclusive em inglês e PDFs acima de 45 MB), notas de aula extensas ou conjuntos de slides Beamer — em um **mini-livro em português fluido, autocontido e prazeroso de ler**, preservando rigor conceitual e inserindo pausas ativas nos pontos difíceis.
+Especialização modular da `material-studio` para transformar obras longas ou densas — livros técnicos (de artigos de 10 páginas até tratados de 2.500+ páginas, inclusive em inglês, EPUB, DjVu ou PDFs escaneados), notas de aula extensas ou slides Beamer — em um **mini-livro em português brasileiro (`pt-BR`) fluido, autocontido e com qualidade de livro publicado**, absorvendo 90%–100% do valor intelectual efetivo da obra sem perder o prazer da leitura.
 
-**Fronteira de escopo:** use `study-digest.md` para resumos curtos de 10–15 min ou glossários de definições; use `problem-guided.md` para listas de exercícios resolvidos; use `reference-compendium.md` para livros matriz arquiteturais de longa vida. Use **`socratic-minibook.md`** quando o leitor quer absorver uma obra longa ou coleção de aulas com didática ativa em 1 volume (ou dupla de volumes sobre base compartilhada).
+**Fronteira de escopo:** use `study-digest.md` para resumos curtos de 10–15 min ou glossários; `problem-guided.md` para listas de exercícios resolvidos; `reference-compendium.md` para livros matriz arquiteturais. Use **`socratic-minibook.md`** quando o objetivo for destilar uma obra completa em 1 volume autocontido (usando `\part{...}` internas em tratados extensos).
 
-## 1. Ingestão Segura de Fontes Longas (Regime 3 / VM)
+## 1. Ingestão Fiel de Fontes Longas e Heterogêneas
 
-1. **PDFs grandes (> 45 MB) e livros de centenas de páginas:** nunca tente ler o PDF inteiro em contexto puro; use Python (`pypdf` / `pdfplumber` / `pdftotext`) em _pipe_ com `artifact-workbench` para extrair primeiro o Sumário, depois indexar cabeçalhos (`Capítulo`, `Seção`, `Definição`, `Teorema`, `Lema`, `Proposição`, `Algoritmo`, `Exemplo`) e fatiar a leitura por capítulo.
-2. **Slides Beamer com revelações incrementais (`\pause` / `\onslide`):** antes de destilar, rode desduplicação de overlays (mantendo o último/maior quadro por título consecutivo) para eliminar 40%–60% de ruído sem perder nenhuma fórmula.
-3. **Fontes em inglês ou outro idioma:** faça tradução didática natural para português brasileiro, preservando nomes canônicos de algoritmos/teoremas e notação matemática original do autor.
+1. **Extração determinística fatiada contra _context rot_ (`E0`):** nunca injete um livro inteiro no contexto bruto. Use **`PyMuPDF` (`fitz`)** para PDFs (com bookmarks ou via heurística tipográfica descartando 8% topo/rodapé em PDFs sem bookmarks), parser XHTML para EPUB e `djvutxt` para DjVu, fatiando o livro por capítulo/seção em workspace temporário (`build/`).
+2. **PDFs escaneados tortos/amassados (zero Tesseract):** quando a camada de texto for ausente ou corrompida, **não** rode OCR comum (destrói fórmulas e sumário); encaminhe diretamente para leitura multimodal (`vision-hi`) sobre páginas renderizadas.
+3. **Slides Beamer com overlays (`\pause`/`\onslide`):** desduplique quadros consecutivos mantendo o último/mais completo por título.
+4. **Idioma 100% `pt-BR` com fidelidade à melhor fonte:** redija texto, título na capa e nome do PDF sempre em **português brasileiro**, partindo da edição mais recente disponível (geralmente EN) e consultando eventual edição PT apenas como apoio terminológico com bom senso. Registre título original, edição e autor nos metadados do PDF e na capa.
 
-## 2. Arquitetura Pedagógica do Mini-Livro
+## 2. Leitura Fluida, Atualização Orgânica e 10 Caixas + 6 Famílias Vetoriais
 
-Estruture o volume com **quebra de página por capítulo como padrão** (`\clearpage` em LaTeX; `page-break-before: always` em HTML/CSS — fluxo contínuo apenas se o usuário pedir modo compacto) e **Anatomia Canônica uniforme** do primeiro ao último capítulo (mesmo contrato de abertura, blocos semânticos e fechamento, sem variar o layout no improviso):
+1. **Ritmo cognitivo constante (sem teto arbitrário de páginas):** dimensione a extensão pelas Unidades Conceituais Efetivas (UCEs) da obra, sem amputar tratados longos nem inflar artigos curtos. Proíba estilo telegráfico seco: escreva prosa contínua, clara e instigante.
+2. **Atualização direta no texto corrido (zero apêndice de erratas):** preserve clássicos atemporais intactos e incorpore **diretamente no texto corrido** erratas oficiais, revisões de edições recentes e o estado da arte da área, citando o legado apenas quando tiver valor pedagógico explícito. **Nunca** crie apêndice burocrático de erratas ou evolução no final do livro.
+3. **Absorção de exercícios-"eureka":** ideias centrais escondidas em exercícios de livros densos devem migrar para a narrativa ou para a caixa `desafio` com `\dica{...}` embutida.
+4. **Catálogo fechado de 10 caixas (máx. 1–2 consecutivas sem prosa entre elas):**
+    - _Narrativas/Pedagógicas (`breakable`):_ `problema`, `intuicao`, `autocontida`, `passoapasso`, `desafio` (com `\dica{...}`), `pegadinha`.
+    - _Domínio técnico (`breakable`, sóbrias):_ `proofbox` (provas/teoremas com QED), `codewalk` (`listings`, incluindo Assembly como perfil), `tradeoff` (decisões arquiteturais ou contraste pontual histórico).
+    - _Fechamento (`unbreakable`):_ `colamental` (cartão escuro de 3–5 linhas por capítulo).
+5. **6 famílias de imagens 100% vetoriais e autorais (zero print de livro):** toda figura é criada do zero em vetor (`tikz` conceitual, grafos/árvores/`forest`, `pgfplots`/geometria, `\memlayout`/bits/hex em TikZ `matrix`, sequência/protocolos e hardware/`circuitikz`/`tikz-timing`). **Nunca** copie, extraia ou tire print de imagem idêntica de livro original.
 
-1. **Capa Executiva + Sumário Clicável:** título claro, fonte destilada, data dinâmica e mapa de capítulos (em LuaLaTeX, use `\tableofcontents` com `tocloft` calibrado para evitar colisão de números).
-2. **Abertura de Capítulo (`Por que este capítulo existe?`):** 2–4 linhas em português humano situando o problema real antes de qualquer definição formal.
-3. **Desenvolvimento Fluido + Blocos Semânticos Sob Demanda:**
-    - **`Pare e Pense (Antes de Olhar!)` + `Dica`:** posicione exatamente antes das passagens mais densas (provas-chave, acoplamentos, transformações ou trade-offs) para forçar raciocínio ativo.
-    - **`Caixinha Autocontida`:** definições, lemas e fórmulas exatamente no ponto de uso (localidade linear, zero teoria órfã).
-    - **`Alerta de Pegadinha`:** erros clássicos de hipótese, casos de borda e confusões recorrentes.
-    - **Tabelas Comparativas / Decisórias:** contraste métodos lado a lado e, quando útil, feche o volume com um guia _"Qual ferramenta usar em cada cenário?"_.
-4. **`Cola Mental do Capítulo` (Cartão Escuro `#0F172A`):** síntese ultracompacta em 3 pontos no fechamento de cada capítulo.
+## 3. Paginação 100% e Selo Ouro Obrigatório em Loop Recursivo
 
-## 3. Escolha de Motor e Layout
-
-- **WeasyPrint (HTML/CSS → PDF):** ideal para geração rápida de mini-livros de leitura imediata sem necessidade de código-fonte editável.
-- **LuaLaTeX (`Template.tex` compartilhado + `Makefile` POSIX):** padrão quando o usuário quer editar/recompilar a coleção localmente, gerar múltiplos volumes sobre a mesma base visual ou exige tipografia matemática de publicação.
-- **Identidade visual livre de PDFs de referência:** o sistema de banners coloridos por capítulo e cartões semânticos acima é o padrão natural deste módulo — aplique-o diretamente sem precisar de modelos anexados, salvo se o usuário pedir outra estética.
+1. **Aproveitamento integral da página:** siga `references/theme-latex.md` (`\flushbottom`, `geometry[heightrounded]`, micro-elasticidade, `diagrama` como `figure[htbp]` + `flafter` + `placeins`, `xltabular`, `\chapterbanner` adaptativo sem `\clearpage` cego, `lua-widow-control` e `Inter` nativo) ou `references/theme-html.md` (sem `break-inside: avoid` em caixas longas). Em séries consecutivas, compartilhe protocolo de notação e referências cruzadas entre volumes.
+2. **Selo Ouro como meta única (nunca falsificado):** valide cada obra em ciclo recursivo fatiado: arquitetura estrutural travando tabela de símbolos e âncoras (`E1`) → redação isolada por capítulo (`E2`) → integração determinística de referências/glossário (`E3`) → QA determinístico (`document-audit.md`) → **Juiz cego independente** (amostragem estratificada nos 3 terços com teste de reconstrução cega anti-_name-drop_) → **Auditor visual** sobre PNGs em 240 DPI. Corrija lacunas conceituais, fluidez ou geometria (incluindo branco de rodapé > 28%) até conquistar **Selo Ouro** legitimamente; atingindo o teto de iterações sem merecer Ouro, registre honestamente o selo real alcançado (`Prata`/`Bronze`/`Pedra`) para refinamento futuro.

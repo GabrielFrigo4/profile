@@ -20,7 +20,7 @@ Especialização modular da `material-studio` que concentra o sistema completo d
 | **Org Mode (`.org`)**                        | Materiais estruturados no ecossistema Emacs (componha com `org-workflow.md`).                                                                                                 |
 | **Slides / DOCX / Markdown**                 | Apresentações, edição colaborativa direta ou pedidos explícitos.                                                                                                              |
 
-## 3. Os 5 Eixos Narrativos e Rigor com Retenção
+## 3. Os 5 Eixos Narrativos, Rigor e Invariantes Editoriais
 
 1. **Leitura Única Contínua ↔ Consulta/Compêndio:** unidades autocontidas lineares vs. obras multi-capítulo indexadas.
 2. **Expositivo/Conceitual ↔ Orientado a Problemas/Decisões:** do conceito ao exemplo vs. do problema à ferramenta mínima necessária.
@@ -28,7 +28,12 @@ Especialização modular da `material-studio` que concentra o sistema completo d
 4. **Terreno Novo ↔ Revisão Consolidada:** intuição e exemplos guiados vs. síntese e pontos de falha.
 5. **Autocontido ↔ Companheiro da Fonte:** por padrão, produza materiais autocontidos.
 
-**Rigor, ancoragem e estilo:** preserve definições, hipóteses, condições de validade e notação unificada no idioma pedido (em português natural, evite travessões `—` em prosa quando pontuação comum resolver com mais fluidez, salvo convenção explícita). Ancore saltos abstratos em micro-testes numéricos, tabelas de casos ou rastros curtos. Separe visualmente a camada explicativa do núcleo mínimo de execução e feche com síntese ultracompacta em tópicos.
+**Invariantes transversais de qualidade:**
+
+- **Rigor com fluidez:** preserve definições, hipóteses, condições de validade e notação unificada no idioma pedido em prosa contínua e agradável (nunca telegráfica). Em português natural, evite travessões `—` em prosa quando pontuação comum resolver com mais fluidez, salvo convenção explícita.
+- **Zero prints de figuras de livros:** todo diagrama, gráfico ou esquema nasce 100% autoral e vetorial (TikZ, PGFPlots, SVG) — nunca copie, extraia ou tire print de imagem idêntica de livro original, garantindo compartilhamento limpo.
+- **Atualização orgânica sem apêndice de erratas:** incorpore correções de erratas oficiais e evoluções técnicas diretamente no texto corrido onde o conceito é tratado, citando o obsoleto apenas quando tiver função didática explícita.
+- **Selo honesto separado de meta:** em obras avaliadas por selo de fidelidade, separe explicitamente a meta (`Selo Ouro`) do veredito validado por revisão independente — nunca falsifique o selo ao esgotar iterações.
 
 ## 4. Documentos Estratégicos e Defensivos Derivados de Pesquisa Densa
 
@@ -45,6 +50,6 @@ Ao gerar PDFs, dossiês ou planos estratégicos derivados de relatórios de pesq
 
 ## 6. Base Compartilhada, Entrega e Execução por Regime
 
-- **Base compartilhada por família:** em séries homogêneas (capítulos, exercícios), compartilhe `Template.tex` ou CSS comum para eliminar deriva visual.
+- **Base compartilhada por família:** em séries homogêneas (capítulos, exercícios, volumes de série), compartilhe `Template.tex` ou CSS comum e convenções de notação para eliminar deriva visual.
 - **Interface proporcional:** item único descartável → solto no chat; item único mantível → solto para preview + `.zip` com fontes e `Makefile`; lotes/coleções → `.zip` limpo; obra longa com estilo em aberto → valide 1 amostra antes de escalar.
 - **Execução por regime:** no Regime 2 (Sandbox), avance em sub-lotes com checkpoints confortáveis; no Regime 3 (VM), execute ponta a ponta salvando `style-contract.md` em pasta persistente para resistir à compactação de contexto.
